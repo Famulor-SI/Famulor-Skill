@@ -4,7 +4,7 @@ description: Read Famulor assistant configurations, versions, catalogs, and omni
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.14"
+  version: "2.8.15"
   homepage: https://www.famulor.io
 ---
 

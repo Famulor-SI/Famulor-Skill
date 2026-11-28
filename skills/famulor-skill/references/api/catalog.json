@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-27",
+  "reviewedAt": "2026-11-29",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "0d030b5d86fd8964036974fa505b3e855c810d0777a45589ebc2b2097bb1999b",
+  "openapiSha256": "be7ce229c5bc181a4cba434dbc69cc577ad5565b123ac0c1a4221438f8e934e3",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -1725,6 +1725,44 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "cancelPlan",
+      "method": "POST",
+      "path": "/billing/plan/cancel",
+      "group": "Billing",
+      "summary": "Cancel plan at period end",
+      "documentation": "https://docs.famulor.io/api-reference/billing/cancel-plan-at-period-end",
+      "cli": {
+        "command": "cancel-plan",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.cancelPlan",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
           "application/json"
         ]
       },
@@ -6485,6 +6523,16 @@
               "14d",
               "30d",
               "90d"
+            ]
+          },
+          {
+            "name": "range_mode",
+            "flag": "--range-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "dashboard",
+              "fixed"
             ]
           },
           {
@@ -30207,6 +30255,41 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listPlanInvoices",
+      "method": "GET",
+      "path": "/billing/plan/invoices",
+      "group": "Billing",
+      "summary": "List plan invoices",
+      "documentation": "https://docs.famulor.io/api-reference/billing/list-plan-invoices",
+      "cli": {
+        "command": "list-plan-invoices",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPlanInvoices",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listPlatformCustomPayments",
       "method": "GET",
       "path": "/platform/custom-payments",
@@ -38104,6 +38187,44 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resumePlan",
+      "method": "POST",
+      "path": "/billing/plan/resume",
+      "group": "Billing",
+      "summary": "Resume plan renewal",
+      "documentation": "https://docs.famulor.io/api-reference/billing/resume-plan-renewal",
+      "cli": {
+        "command": "resume-plan",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resumePlan",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
           "application/json"
         ]
       },
@@ -46932,6 +47053,16 @@
               "14d",
               "30d",
               "90d"
+            ]
+          },
+          {
+            "name": "range_mode",
+            "flag": "--range-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "dashboard",
+              "fixed"
             ]
           },
           {
@@ -57392,6 +57523,13 @@
           "minLength": 1,
           "type": "string"
         },
+        "range_mode": {
+          "enum": [
+            "dashboard",
+            "fixed"
+          ],
+          "type": "string"
+        },
         "rate_range": {
           "enum": [
             "7d",
@@ -62745,6 +62883,18 @@
           "minimum": 0,
           "type": "integer"
         },
+        "card_call_text": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "card_chat_text": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "card_title": {
+          "maxLength": 60,
+          "type": "string"
+        },
         "chat_attachments_enabled": {
           "type": "boolean"
         },
@@ -62885,6 +63035,13 @@
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "launcher_style": {
+          "enum": [
+            "classic",
+            "card"
+          ],
+          "type": "string"
         },
         "launcher_text": {
           "type": "string"

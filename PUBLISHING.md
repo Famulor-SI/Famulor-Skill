@@ -44,6 +44,8 @@ The source application repository is not required to install or validate a relea
 5. Open a pull request, wait for **Validate skill** to pass, review and merge the exact tested changes.
 6. Tag the merged commit and publish a GitHub release with `famulor.skill`, `famulor-skill.zip` and `SHA256SUMS`. Confirm the release is public and the downloaded assets match the checksums.
 
+To update the skill served by the first-party workspace MCP, sync the reviewed tag with `scripts/sync-famulor-mcp-skill.py` in the Famulor platform repository. The platform takes an exact copy of the released archive and publishes it in its own deployment. A GitHub upload does not update the running server by itself.
+
 The generator uses fixed ZIP metadata and stable ordering so packaging is reproducible. Never edit or overwrite an existing release's versioned assets silently; publish a new patch release for corrections.
 
 ## Discoverability
