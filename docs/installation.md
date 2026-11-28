@@ -20,6 +20,14 @@ https://app.famulor.io/mcp
 
 Choose the correct workspace and approve only the groups needed. To keep discovery focused, use `https://app.famulor.io/mcp?toolsets=assistants,calls`. Filtering narrows access; it cannot add permissions to an existing token.
 
+## Skills over MCP in Claude
+
+When the Famulor connector offers Skills over MCP, Claude can load the skill on demand after you authenticate to the first-party workspace endpoint, [app.famulor.io/mcp](https://app.famulor.io/mcp). Claude Code requires **2.1.331 or later**, a supported interactive session, and an account with Skills over MCP enabled. Add Famulor as a custom MCP server, then check `/skills` for `famulor:famulor-skill`. In Claude chat, check the connector and ask a Famulor workflow question.
+
+On a custom or white-label domain, connect your workspace domain and install the skill using the ZIP or repository plugin. Use the same installation options if your Claude account or connector does not offer the skill. The public Assistants & History connector uses its own 11-tool profile.
+
+[Anthropic’s MCP skills guide](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers)
+
 ## Claude Code
 
 Install the full plugin from this repository's marketplace:
@@ -153,4 +161,4 @@ Confirm the client returned actual workspace data. A successful installation, OA
 | Write timed out | Read current state before retrying; the first action may have completed |
 | Skill ZIP rejected | Upload `famulor-skill.zip`, check organization skill settings and verify its checksum |
 
-Client instructions were reviewed on 21 October 2026. Refer to the linked official documentation when controls change.
+Claude MCP skill instructions were reviewed on 29 November 2026. Refer to the linked official documentation when controls change.

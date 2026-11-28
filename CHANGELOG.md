@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.15 · 2026-11-29
+
+- Document Skills over MCP in Claude for the first-party Famulor connector.
+- Refresh the reference catalogs to 604 MCP tools and 606 REST operations.
+
 ## 2.8.14 — 2026-11-27
 
 - Guide agents through two built-in assistant tools that use a connected channel during a conversation:

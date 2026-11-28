@@ -53,8 +53,8 @@ Each includes a filled business brief, complete prompt, setting placement, requi
 
 | Client | Setup |
 | --- | --- |
-| **Claude Code** | `/plugin marketplace add Famulor-SI/Famulor-Skill`, then `/plugin install famulor@famulor`; authenticate in `/mcp` |
-| **Claude web / desktop** | Upload the release's `famulor-skill.zip` in **Customize → Skills**, then connect Famulor separately |
+| **Claude Code** | Connect Famulor and check for the skill in `/skills`. The repository plugin also bundles the skill and connection. |
+| **Claude web / desktop** | Connect Famulor. If your connector does not offer Skills over MCP, upload `famulor-skill.zip` under **Customize → Skills**. |
 | **ChatGPT** | Install the [Famulor plugin](https://chatgpt.com/plugins/plugin_asdk_app_6a8a46791ed08191a79aa4c98f34d772) for assistant/history review; use a separate custom MCP connection for broader authorized actions |
 | **Codex** | Install the skill, run `codex mcp add famulor --url https://app.famulor.io/mcp`, then `codex mcp login famulor` |
 | **Cursor** | Install the skill and add the remote server in MCP settings |
@@ -70,7 +70,7 @@ See the [step-by-step guide](docs/installation.md) for prerequisites, exact comm
 - Channel-specific assistant design, voice prompting, messaging, campaign sequence and evaluation guides grounded in Famulor's implementation.
 - Adaptable prompts for reception, booking, qualification, WhatsApp, website chat and email.
 - Four complete demo-inspired assistant designs, with expected conversations, failure paths and a model deliverable.
-- **601 MCP tools in 14 groups** and **603 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **27 November 2026**.
+- **604 MCP tools in 14 groups** and **606 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **29 November 2026**.
 - An offline operation lookup, deterministic catalog generation and package validation.
 - Portable Agent Skills plus Claude Code, Cursor and Gemini packaging; a separate restricted Claude Store package.
 - Versioned ZIP and `.skill` downloads with SHA-256 checksums.
