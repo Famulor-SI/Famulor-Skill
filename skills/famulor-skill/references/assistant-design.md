@@ -69,6 +69,21 @@ Once a default path is set, use **Test path** with a clear reply, an ambiguous r
 
 Full Duplex is a Realtime variant, not another engine value: `realtime_variant` is `standard` or `full_duplex`. Discover its current availability and cost. Full Duplex manages conversational turns itself; ordinary announcements can be rephrased, and speaking over an action does not prove its cancellation. Do not assume output-text filters can screen native speech. Use the product's supported consent settings and test the actual language and tool workflow. See [engine modes](https://docs.famulor.io/assistants/engine-modes).
 
+### Configure Pipeline LLM backups
+
+Read the assistant and its fallback settings before changing them. Use
+`get_models` with type `llm` and mode `pipeline`, then use the returned catalog
+UUIDs. Choose up to three distinct alternatives to the primary model in the
+desired order and save with `update_assistant_llm_backups`. When fallback
+chains are enabled, the assistant tries its primary model first and uses the
+custom order as its LLM backup chain. Pass `model_ids: null` to use the
+platform order. Read back the saved configuration with
+`get_assistant_llm_backups`.
+
+The custom chain applies to Pipeline voice and website text chat. Read engine
+availability before configuring an assistant that uses native speech. For REST,
+CLI and TypeScript SDK examples, see the [model and voice guide](https://docs.famulor.io/assistants/models-and-voices#custom-llm-backups).
+
 ## Separate behavior, knowledge and actions
 
 Keep the system prompt focused on identity, goals, conversation policy, tool decisions and boundaries. Put substantial reference material in maintained knowledge sources. Use a live tool for changing facts such as inventory, customer account status or appointment availability. A knowledge document containing a price is not evidence of current calendar availability.

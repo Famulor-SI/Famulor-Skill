@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-11-30",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "be7ce229c5bc181a4cba434dbc69cc577ad5565b123ac0c1a4221438f8e934e3",
+  "openapiSha256": "1437ad34329e8307285d017dc4e1c2adc82ee79d457d5e76697cad92598c2714",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -15622,6 +15622,68 @@
       },
       "responses": {
         "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getAssistantLlmBackups",
+      "method": "GET",
+      "path": "/assistants/{id}/llm-backups",
+      "group": "Assistants",
+      "summary": "Get assistant LLM backups",
+      "documentation": "https://docs.famulor.io/api-reference/assistants/get-assistant-llm-backups",
+      "cli": {
+        "command": "get-assistant-llm-backups",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getAssistantLlmBackups",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
           "application/json"
         ],
         "401": [
@@ -44847,6 +44909,89 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateAssistantLlmBackups",
+      "method": "PATCH",
+      "path": "/assistants/{id}/llm-backups",
+      "group": "Assistants",
+      "summary": "Update assistant LLM backups",
+      "documentation": "https://docs.famulor.io/api-reference/assistants/update-assistant-llm-backups",
+      "cli": {
+        "command": "update-assistant-llm-backups",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "model_ids",
+            "flag": "--model-ids",
+            "required": false,
+            "type": "array",
+            "nullable": true,
+            "itemType": "string"
+          },
+          {
+            "name": "fallbacks_enabled",
+            "flag": "--fallbacks-enabled",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateAssistantLlmBackups",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/AssistantLlmBackupsUpdate"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateAssistantTest",
       "method": "PATCH",
       "path": "/assistants/{id}/tests/{testId}",
@@ -54071,6 +54216,28 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    "#/components/schemas/AssistantLlmBackupsUpdate": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "fallbacks_enabled": {
+          "type": "boolean"
+        },
+        "model_ids": {
+          "maxItems": 3,
+          "minItems": 1,
+          "type": [
+            "array",
+            "null"
+          ],
+          "uniqueItems": true,
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
         }
       }
     },
