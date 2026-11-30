@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-11-29",
+  "reviewedAt": "2026-11-30",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "be7ce229c5bc181a4cba434dbc69cc577ad5565b123ac0c1a4221438f8e934e3",
+  "openapiSha256": "5478510210c0d564ea86c83b9708632cb98c02d3a3264a70edde057f5abe554b",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -18843,6 +18843,54 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLeadImport",
+      "method": "GET",
+      "path": "/lead-imports/{id}",
+      "group": "Leads",
+      "summary": "Get Audience import status",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-lead-import",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLeadImport",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [],
+        "403": [],
+        "404": [],
+        "503": []
       },
       "binaryResponse": false
     },
@@ -42142,6 +42190,123 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "submitLeadImportChunk",
+      "method": "POST",
+      "path": "/lead-imports",
+      "group": "Leads",
+      "summary": "Submit an Audience import chunk",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "submit-lead-import-chunk",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "index",
+            "flag": "--index",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "count",
+            "flag": "--count",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "leads",
+            "flag": "--leads",
+            "required": true,
+            "type": "array",
+            "itemType": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.submitLeadImportChunk",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "id",
+              "index",
+              "count",
+              "leads"
+            ],
+            "type": "object",
+            "properties": {
+              "count": {
+                "maximum": 5000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "index": {
+                "maximum": 4999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "leads": {
+                "maxItems": 200,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "required": [
+                    "phone"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "custom_fields": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "email": {
+                      "format": "email",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "202": [
+          "application/json"
+        ],
+        "401": [],
+        "403": [],
+        "404": [],
+        "409": [],
+        "422": [],
+        "503": []
       },
       "binaryResponse": false
     },
