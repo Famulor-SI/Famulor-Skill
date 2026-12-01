@@ -69,6 +69,24 @@ Once a default path is set, use **Test path** with a clear reply, an ambiguous r
 
 Full Duplex is a Realtime variant, not another engine value: `realtime_variant` is `standard` or `full_duplex`. Discover its current availability and cost. Full Duplex manages conversational turns itself; ordinary announcements can be rephrased, and speaking over an action does not prove its cancellation. Do not assume output-text filters can screen native speech. Use the product's supported consent settings and test the actual language and tool workflow. See [engine modes](https://docs.famulor.io/assistants/engine-modes).
 
+### Configure assistant LLM backups
+
+Read the assistant and its fallback settings before changing them. Use
+`get_models` with type `llm` and mode `pipeline` for Pipeline, or type
+`realtime` and the assistant’s mode for Standard Realtime or Half-Cascade.
+For speech models, use compatible catalog choices from the primary model’s
+provider in the workspace’s AI region. Save up to three distinct catalog
+UUIDs in the desired order with `update_assistant_llm_backups`.
+Pass `model_ids: null` to clear the current mode’s custom list. Pipeline
+then uses the platform order. Read the saved list back with
+`get_assistant_llm_backups`.
+
+Pipeline uses its chain for voice and website text chat. Standard Realtime
+and Half-Cascade apply their custom lists to voice. Full Duplex has a separate
+runtime. After testing failover, check that the next turn preserves the
+conversation context and that interrupted tools were not repeated. For REST,
+CLI and TypeScript SDK examples, see the [model and voice guide](https://docs.famulor.io/assistants/models-and-voices#custom-llm-backups).
+
 ## Separate behavior, knowledge and actions
 
 Keep the system prompt focused on identity, goals, conversation policy, tool decisions and boundaries. Put substantial reference material in maintained knowledge sources. Use a live tool for changing facts such as inventory, customer account status or appointment availability. A knowledge document containing a price is not evidence of current calendar availability.
