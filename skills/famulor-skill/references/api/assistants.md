@@ -1,6 +1,6 @@
 # Assistants API operations
 
-Reviewed 2026-11-29. 25 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-01. 27 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -20,6 +20,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getAssistantComplianceReview` | `GET /assistants/{id}/compliance-review` | `famulor get-assistant-compliance-review` | [Get assistant compliance review](https://docs.famulor.io/api-reference/assistants/get-assistant-compliance-review) |
 | `getAssistantDemoLink` | `GET /assistants/{id}/demo-link` | `famulor get-assistant-demo-link` | [Get assistant demo link status](https://docs.famulor.io/api-reference/assistants/get-assistant-demo-link-status) |
 | `getAssistantFallbackVoices` | `GET /assistants/{id}/fallback-voices` | `famulor get-assistant-fallback-voices` | [Get assistant backup voices](https://docs.famulor.io/api-reference/assistants/get-assistant-backup-voices) |
+| `getAssistantLlmBackups` | `GET /assistants/{id}/llm-backups` | `famulor get-assistant-llm-backups` | [Get assistant LLM backups](https://docs.famulor.io/api-reference/assistants/get-assistant-llm-backups) |
 | `getAssistantVariables` | `GET /assistants/{id}/variables` | `famulor get-assistant-variables` | [Get assistant variables](https://docs.famulor.io/api-reference/assistants/get-assistant-variables) |
 | `listAssistantAvatarGallery` | `GET /assistants/avatar-gallery` | `famulor list-assistant-avatar-gallery` | [List assistant picture gallery](https://docs.famulor.io/api-reference/introduction) |
 | `listAssistants` | `GET /assistants` | `famulor list-assistants` | [List assistants](https://docs.famulor.io/api-reference/assistants/list-assistants) |
@@ -32,4 +33,5 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `tidyAssistantFlow` | `POST /assistants/{id}/flow/layout` | `famulor tidy-assistant-flow` | [Tidy up an assistant flow](https://docs.famulor.io/api-reference/assistants/tidy-up-an-assistant-flow) |
 | `updateAssistant` | `PATCH /assistants/{id}` | `famulor update-assistant` | [Update an assistant](https://docs.famulor.io/api-reference/assistants/update-an-assistant) |
 | `updateAssistantFallbackVoices` | `PATCH /assistants/{id}/fallback-voices` | `famulor update-assistant-fallback-voices` | [Update assistant backup voices](https://docs.famulor.io/api-reference/assistants/update-assistant-backup-voices) |
+| `updateAssistantLlmBackups` | `PATCH /assistants/{id}/llm-backups` | `famulor update-assistant-llm-backups` | [Update assistant LLM backups](https://docs.famulor.io/api-reference/assistants/update-assistant-llm-backups) |
 | `updateAssistantVariables` | `PATCH /assistants/{id}/variables` | `famulor update-assistant-variables` | [Update assistant variables](https://docs.famulor.io/api-reference/assistants/update-assistant-variables) |
