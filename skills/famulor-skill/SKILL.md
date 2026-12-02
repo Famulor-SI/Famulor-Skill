@@ -51,7 +51,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | Toolset | Use for | Tools | Reference |
 | --- | --- | ---: | --- |
 | `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 138 | [Assistants](references/toolsets/assistants.md) |
-| `calls` | Unified history, transcripts, quality review and permitted call control | 55 | [Calls](references/toolsets/calls.md) |
+| `calls` | Unified history, transcripts, quality review and permitted call control | 56 | [Calls](references/toolsets/calls.md) |
 | `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
 | `telephony` | Numbers, own carriers, routing and team calling | 74 | [Telephony](references/toolsets/telephony.md) |
@@ -65,7 +65,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | `tasks` | Durable exports, crawls, simulations and preparation | 4 | [Tasks](references/toolsets/tasks.md) |
 | `milian` | Workspace questions and voice sessions using additional credits | 2 | [Milian](references/toolsets/milian.md) |
 
-The dated snapshot contains **608 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+The dated snapshot contains **609 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
 
 ### Twilio regional number import
 
@@ -107,7 +107,7 @@ For a concrete target, use one [worked example](references/examples/README.md) a
 
 ## Channel and outcome checks
 
-**History:** `list_history` is an omnichannel index. Use a detail tool when available; a preview is not a full transcript. Use `get_call` for call detail and `get_email_history_item` for a native email thread. Do not infer active speech processing from a text-chat configuration's voice settings.
+**History:** `list_history` is an omnichannel index. Use a detail tool when available; a preview is not a full transcript. Use `get_call` for call detail and `get_email_history_item` for a native email thread. Do not infer active speech processing from a text-chat configuration's voice settings. For a requested bulk Inbox status change, use `update_history_inbox_statuses` with the selected History IDs and kinds. Use `solved` to mark them as done or `open` to reopen them. Check each result and retry only entries that still need a change.
 
 **Voice and messaging:** customer assistant handoff supports voice, web chat, messaging and native email; Milian is the separate platform copilot. Distinguish assistant handoff, transfer to a human, pause for human takeover and conversation end. Confirm a booking, send or transfer only from its successful tool result. A transfer tool can refuse outside its own hours while the call continues. Quick replies stay off until enabled; one assistant setting covers the website widget, Test Chat and WhatsApp Cloud and Coexistence conversations ([quick replies](references/messaging-and-channels.md#whatsapp-quick-replies)). A voice test can run real tools; review its effects before execution. A caller who never spoke is not scored.
 
