@@ -52,7 +52,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | --- | --- | ---: | --- |
 | `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 138 | [Assistants](references/toolsets/assistants.md) |
 | `calls` | Unified history, transcripts, quality review and permitted call control | 55 | [Calls](references/toolsets/calls.md) |
-| `campaigns` | Campaigns, audience, leads, consent and suppression | 43 | [Campaigns](references/toolsets/campaigns.md) |
+| `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
 | `telephony` | Numbers, own carriers, routing and team calling | 74 | [Telephony](references/toolsets/telephony.md) |
 | `knowledge` | Documents, FAQs, websites and connected knowledge sources | 28 | [Knowledge](references/toolsets/knowledge.md) |

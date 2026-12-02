@@ -289,3 +289,7 @@ Resolve the requested native booking IDs in the active workspace. Confirm the ex
 ## Permanently delete Audience contacts
 
 For permanent Audience contact deletion, list the matching contacts and ask the user to confirm the exact workspace and IDs. Use `deleteAudienceContacts` with up to 100 explicit IDs and `confirmed: true` only after that confirmation. A user-owned workspace owner or admin credential with `leads:write` is required. Report `active_ids` separately because contacts with active campaign attempts remain.
+
+## Import Audience contacts in the background
+
+Use a user credential with lead write access. Submit up to 200 rows per request with `submitLeadImportChunk` in the SDK or `famulor submit-lead-import-chunk`. Each chunk uses the same client-generated UUID and total chunk count. Send zero-based indices in order. If a response is lost, repeat the same ID and index. The final chunk queues the job. Read the import with `getLeadImport` or `famulor get-lead-import`. Check the final result before retrying rows after a conflict. Contacts committed before the conflict are already in Audience.
