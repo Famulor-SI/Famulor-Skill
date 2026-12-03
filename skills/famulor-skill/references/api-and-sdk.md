@@ -144,6 +144,10 @@ Use returned error codes and recovery guidance: reconnect on authentication fail
 | Automate a workflow | [Automations](api/automations.md), [Missions](api/milian-missions.md), [Webhooks](api/webhook-subscriptions.md) | Reviewed scope, run status and resulting resources |
 | Manage telephony, teams or billing | [All API areas](api/index.md) | Explicit target/workspace, allowed operation and resulting state |
 
+## Verify plan credits after a paid change
+
+After a paid change to a plan with more included credits, inspect the workspace's **Plan credits** and transactions. The plan balance receives the prorated increase for the remaining credit period. A move to a plan with fewer credits uses the lower allowance at the next reset. Review the current balance with MCP `get_balance`, REST `GET /api/v1/balance`, CLI `famulor get-balance` or TypeScript `client.api.getBalance()`. Use `list_transactions` to verify the plan credit entry and distinguish it from a purchased top-up. [How usage is billed](https://docs.famulor.io/billing/minutes#the-prepaid-model)
+
 ## Contribute a connector or automation template
 
 To use a service in one workspace, add a custom MCP connector in **Agent Tools → Agent Connectors** or create a custom agent tool there. To list an app for every Famulor workspace, its vendor or developer opens a pull request in the public [Famulor Marketplace](https://github.com/Famulor-SI/famulor-marketplace) repository: a connector (`connectors/<slug>/connector.json`, kind `mcp` for a remote MCP server or `api_tool` for one HTTPS request) or an automation template (an unchanged `famulor.automation` export plus `listing.json`). The Famulor team reviews each one and adds merged entries to the app with the next release, so a merged pull request alone is not a live entry. For fields, checks and review, follow the repository's [CONTRIBUTING.md](https://github.com/Famulor-SI/famulor-marketplace/blob/main/CONTRIBUTING.md) instead of guessing the format. A missing app can be [requested](https://github.com/Famulor-SI/famulor-marketplace/issues/new?template=request-app.yml).
