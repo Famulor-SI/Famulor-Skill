@@ -12,6 +12,10 @@
 
 [Famulor](https://www.famulor.io) builds AI assistants for phone calls, websites and messaging. This open-source skill teaches your AI client how to design their prompts, configure their tools, test their behavior and work with your Famulor workspace.
 
+## Try a complete example without signing in
+
+Open the [hotel front desk example](skills/famulor-skill/references/examples/hotel-front-desk.md) for a sample brief, a complete prompt, an illustrative conversation, and checks for availability and booking confirmation. Review or adapt the design without a Famulor connection. For templates you can import into a workspace, see [Famulor Examples](https://github.com/Famulor-SI/examples).
+
 **Start with a business task.** The skill selects the relevant channel guide and current tools, instead of loading hundreds of endpoint descriptions into every conversation.
 
 ```bash
