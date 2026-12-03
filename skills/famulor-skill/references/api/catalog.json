@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-04",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "dc8672b36e19ea730ea8885d6abe1f008733eb83aec7a945986c6d5b7129cdee",
+  "openapiSha256": "e65db2f571c9aed857e5f8e004d8251a93bcce17bb46881582b00cad3fe93ae5",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -9944,7 +9944,8 @@
             "enum": [
               "api",
               "mcp",
-              "builtin"
+              "builtin",
+              "code"
             ]
           },
           {
@@ -38088,6 +38089,9 @@
         "200": [
           "application/json"
         ],
+        "403": [
+          "application/json"
+        ],
         "409": [
           "application/json"
         ],
@@ -43251,13 +43255,23 @@
       "method": "POST",
       "path": "/tools/test",
       "group": "Tools",
-      "summary": "Test HTTP tool",
-      "documentation": "https://docs.famulor.io/api-reference/tools/test-http-tool",
+      "summary": "Test HTTP or code tool",
+      "documentation": "https://docs.famulor.io/api-reference/tools/test-http-or-code-tool",
       "cli": {
         "command": "test-tool",
         "hidden": false,
         "parameters": [],
         "bodyFields": [
+          {
+            "name": "type",
+            "flag": "--type",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "api",
+              "code"
+            ]
+          },
           {
             "name": "tool_id",
             "flag": "--tool-id",
@@ -43281,6 +43295,18 @@
             "flag": "--call-values",
             "required": false,
             "type": "object"
+          },
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "variables",
+            "flag": "--variables",
+            "required": false,
+            "type": "object"
           }
         ]
       },
@@ -43290,28 +43316,41 @@
         "required": true,
         "content": {
           "application/json": {
-            "required": [
-              "config"
-            ],
-            "type": "object",
-            "properties": {
-              "call_values": {
+            "oneOf": [
+              {
+                "required": [
+                  "config"
+                ],
                 "type": "object",
-                "additionalProperties": true
+                "properties": {
+                  "call_values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "tool_id": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "api"
+                    ],
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
               },
-              "config": {
-                "type": "object",
-                "additionalProperties": true
-              },
-              "tool_id": {
-                "format": "uuid",
-                "type": "string"
-              },
-              "values": {
-                "type": "object",
-                "additionalProperties": true
+              {
+                "$ref": "#/components/schemas/CodeToolTestRequest"
               }
-            }
+            ]
           }
         }
       },
@@ -48002,6 +48041,110 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateHistoryInboxStatuses",
+      "method": "PATCH",
+      "path": "/history/triage/status",
+      "group": "History",
+      "summary": "Change Inbox status for multiple conversations",
+      "documentation": "https://docs.famulor.io/api-reference/history/change-inbox-status-for-multiple-conversations",
+      "cli": {
+        "command": "update-history-inbox-statuses",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "records",
+            "flag": "--records",
+            "required": true,
+            "type": "array",
+            "itemType": "object"
+          },
+          {
+            "name": "inbox_status",
+            "flag": "--inbox-status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "on_hold",
+              "solved",
+              "closed"
+            ]
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateHistoryInboxStatuses",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "records",
+              "inbox_status"
+            ],
+            "type": "object",
+            "properties": {
+              "inbox_status": {
+                "enum": [
+                  "open",
+                  "pending",
+                  "on_hold",
+                  "solved",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              "records": {
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "required": [
+                    "kind",
+                    "id"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "call",
+                        "email",
+                        "messaging"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateHistoryRoutingRule",
       "method": "PATCH",
       "path": "/history/routing-rules/{id}",
@@ -51777,7 +51920,8 @@
             "enum": [
               "api",
               "mcp",
-              "builtin"
+              "builtin",
+              "code"
             ]
           },
           {
@@ -57063,6 +57207,163 @@
               }
             }
           }
+        }
+      }
+    },
+    "#/components/schemas/CodeToolConfig": {
+      "required": [
+        "code"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "maxLength": 50000,
+          "type": "string"
+        },
+        "credentials": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CodeToolCredentialRef"
+          }
+        },
+        "filler_phrase": {
+          "maxLength": 200,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputs": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CodeToolInput"
+          }
+        },
+        "speak_after": {
+          "type": "boolean"
+        },
+        "timeout_ms": {
+          "maximum": 30000,
+          "minimum": 1000,
+          "type": "integer"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolCredentialRef": {
+      "required": [
+        "name",
+        "connection_id"
+      ],
+      "type": "object",
+      "properties": {
+        "connection_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$",
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolInput": {
+      "required": [
+        "name",
+        "type",
+        "source"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "enum": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "name": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "llm",
+            "fixed",
+            "variable",
+            "secret"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "variable": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_.]{0,63}$",
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolTestRequest": {
+      "required": [
+        "type",
+        "config"
+      ],
+      "type": "object",
+      "properties": {
+        "config": {
+          "$ref": "#/components/schemas/CodeToolConfig"
+        },
+        "name": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "tool_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "code"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "variables": {
+          "type": "object",
+          "additionalProperties": true
         }
       }
     },
@@ -63069,7 +63370,8 @@
       "type": "object",
       "properties": {
         "config": {
-          "type": "object"
+          "type": "object",
+          "additionalProperties": true
         },
         "description": {
           "maxLength": 1000,
@@ -63090,7 +63392,8 @@
           "enum": [
             "api",
             "mcp",
-            "builtin"
+            "builtin",
+            "code"
           ],
           "type": "string"
         }
