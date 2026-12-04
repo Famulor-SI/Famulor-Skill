@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.15"
+  version: "2.8.16"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 

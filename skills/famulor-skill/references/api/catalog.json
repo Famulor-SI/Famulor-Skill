@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-04",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "e65db2f571c9aed857e5f8e004d8251a93bcce17bb46881582b00cad3fe93ae5",
+  "openapiSha256": "696535d8b621c4b83807e9a84605daf0e14407049ba3705f4f057a4d8daab8dd",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -24083,6 +24083,13 @@
             "type": "string"
           },
           {
+            "name": "contact_fields",
+            "in": "query",
+            "flag": "--contact-fields",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "display_status",
             "in": "query",
             "flag": "--display-status",
@@ -24180,6 +24187,20 @@
             "type": "string"
           },
           {
+            "name": "next_attempt_from",
+            "in": "query",
+            "flag": "--next-attempt-from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "next_attempt_to",
+            "in": "query",
+            "flag": "--next-attempt-to",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "attempts_min",
             "in": "query",
             "flag": "--attempts-min",
@@ -24257,6 +24278,14 @@
       "parameters": [
         {
           "name": "search",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "contact_fields",
           "in": "query",
           "required": false,
           "schema": {
@@ -24375,6 +24404,24 @@
         },
         {
           "name": "created_to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        {
+          "name": "next_attempt_from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        {
+          "name": "next_attempt_to",
           "in": "query",
           "required": false,
           "schema": {
@@ -61933,6 +61980,68 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/SegmentContactFieldCondition": {
+      "oneOf": [
+        {
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object",
+          "properties": {
+            "field": {
+              "enum": [
+                "name",
+                "phone",
+                "email"
+              ],
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "equals",
+                "not_equals",
+                "contains",
+                "not_contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 254,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "field",
+            "op"
+          ],
+          "type": "object",
+          "properties": {
+            "field": {
+              "enum": [
+                "name",
+                "phone",
+                "email"
+              ],
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "is_set",
+                "is_empty"
+              ],
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
     "#/components/schemas/SegmentFilters": {
       "type": "object",
       "properties": {
@@ -62012,6 +62121,13 @@
             "type": "string"
           }
         },
+        "contact_fields": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SegmentContactFieldCondition"
+          }
+        },
         "created_at": {
           "type": "object",
           "properties": {
@@ -62041,6 +62157,19 @@
         },
         "dnc": {
           "type": "boolean"
+        },
+        "next_attempt_at": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "to": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
         },
         "qa": {
           "required": [

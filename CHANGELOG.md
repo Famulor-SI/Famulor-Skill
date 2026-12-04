@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.16 · 2026-12-04
+
+- Set up code tools and Run Code modules. The guide covers sample inputs, saved credentials and review before a live test.
+- Refresh the skill references for Audience contact and segment filters. The current snapshot covers 609 MCP tools and 611 REST operations.
+
 ## 2.8.15 · 2026-11-29
 
 - Document Skills over MCP in Claude for the first-party Famulor connector.
