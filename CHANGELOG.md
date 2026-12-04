@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.17 · 2026-12-04
+
+- Use all or any conditions when listing Audience contacts or creating stored segments. The examples cover REST, MCP, CLI and TypeScript SDK.
+
 ## 2.8.16 · 2026-12-04
 
 - Set up code tools and Run Code modules. The guide covers sample inputs, saved credentials and review before a live test.

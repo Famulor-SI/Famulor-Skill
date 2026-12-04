@@ -8,6 +8,8 @@ Building a campaign does not authorize contacting anyone. Creating, filling or e
 
 Use the `contact_fields` array with `list_audience_contacts` for independent name, phone or email rules. For example, pass `[{ "field": "phone", "op": "starts_with", "value": "+49" }, { "field": "email", "op": "ends_with", "value": "@example.com" }]` to find contacts that match both rules. Negative comparisons require a populated field. Use `is_empty` when you need contacts without a value. Include the country code in an exact phone comparison.
 
+Set `match: "any"` to find contacts that match at least one of the conditions. For the example above, a German phone prefix or an email ending in `@example.com` is enough. Use `match=any` for REST, `--match any` for CLI, or `match: "any"` in the SDK query. Include the same mode in `filters` when saving a segment.
+
 Save the same array under `filters.contact_fields` with `create_segment`, `POST /segments`, `famulor create-segment` or `client.api.createSegment`. For a live REST or CLI list, send it as a single JSON query value with `GET /leads?contact_fields=…` or `famulor list-audience-contacts --contact-fields`. In the TypeScript SDK, pass the array to `client.contacts.list({ contact_fields })`.
 
 Use `next_attempt_from` and `next_attempt_to` to preview a range for scheduled campaign calls. Save either or both bounds under `filters.next_attempt_at` as `from` and `to`. Segment membership is recalculated from the current contacts whenever you use the segment.
