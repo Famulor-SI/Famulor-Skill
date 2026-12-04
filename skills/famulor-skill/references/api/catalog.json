@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-04",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "696535d8b621c4b83807e9a84605daf0e14407049ba3705f4f057a4d8daab8dd",
+  "openapiSha256": "4ec05e5f44d0f8be487a29756c57ff12fd1430f7a7ad4e890bf12a07e4c3e58f",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -24076,6 +24076,17 @@
         "hidden": false,
         "parameters": [
           {
+            "name": "match",
+            "in": "query",
+            "flag": "--match",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ]
+          },
+          {
             "name": "search",
             "in": "query",
             "flag": "--search",
@@ -24276,6 +24287,18 @@
       },
       "sdkMethod": "client.api.listAudienceContacts",
       "parameters": [
+        {
+          "name": "match",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "all",
+              "any"
+            ],
+            "type": "string"
+          }
+        },
         {
           "name": "search",
           "in": "query",
@@ -62157,6 +62180,13 @@
         },
         "dnc": {
           "type": "boolean"
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "type": "string"
         },
         "next_attempt_at": {
           "type": "object",
