@@ -4,6 +4,14 @@ Use this guide to plan, build, launch, change and measure an outreach campaign t
 
 Building a campaign does not authorize contacting anyone. Creating, filling or editing a draft is not a launch. Launch, start, resume and scheduling reach real people and need the human's explicit go-ahead.
 
+## Filter contacts and save a segment
+
+Use the `contact_fields` array with `list_audience_contacts` for independent name, phone or email rules. For example, pass `[{ "field": "phone", "op": "starts_with", "value": "+49" }, { "field": "email", "op": "ends_with", "value": "@example.com" }]` to find contacts that match both rules. Negative comparisons require a populated field. Use `is_empty` when you need contacts without a value. Include the country code in an exact phone comparison.
+
+Save the same array under `filters.contact_fields` with `create_segment`, `POST /segments`, `famulor create-segment` or `client.api.createSegment`. For a live REST or CLI list, send it as a single JSON query value with `GET /leads?contact_fields=…` or `famulor list-audience-contacts --contact-fields`. In the TypeScript SDK, pass the array to `client.contacts.list({ contact_fields })`.
+
+Use `next_attempt_from` and `next_attempt_to` to preview a range for scheduled campaign calls. Save either or both bounds under `filters.next_attempt_at` as `from` and `to`. Segment membership is recalculated from the current contacts whenever you use the segment.
+
 ## Classic or sequence
 
 A **sequence** decides what happens to each contact of a phone campaign: how often to call, which outcome leads where, when to send an SMS & RCS message, a WhatsApp template or an email, and when to stop.

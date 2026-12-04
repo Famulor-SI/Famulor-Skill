@@ -2,7 +2,7 @@
 
 Calls, unified history, transcripts, QA, callbacks, and live control. Connect only this group with `https://app.famulor.io/mcp?toolsets=calls`.
 
-This 2026-12-01 snapshot covers all 55 tools assigned to `calls` in the canonical 608-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
+This 2026-12-04 snapshot covers all 56 tools assigned to `calls` in the canonical 609-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
 
 Toolsets limit discovery context; they do not grant access. OAuth/API scopes and workspace roles are enforced separately. The Effect column reflects MCP risk annotations: `Delete/destructive` also covers overwrites or changes that can remove data or safeguards.
 
@@ -59,6 +59,7 @@ Toolsets limit discovery context; they do not grant access. OAuth/API scopes and
 | `start_translation_session` | Write/action | `calls:write` | Immediate | Start the shared interpreter session when Translate is included in the workspace plan, with each participant using the browser or phone. Phone participants incur the actual cost of each telephone connection. Guest browser participation uses the invitation link. |
 | `test_history_routing` | Read-only | `settings:read` | Immediate | Dry run: which routing rule an example conversation would hit and what it would set. Nothing is stored or counted and no real conversation is read. Pass unsaved drafts in rules to test a change before saving it. Same as POST /api/v1/history/routing-rules/test. |
 | `update_history_category` | Write/action | `settings:write` | Immediate | Rename, describe, recolor or reorder an Inbox category. Requires workspace owner or admin access. Same as PATCH /api/v1/history/categories/{id}. |
+| `update_history_inbox_statuses` | Write/action | `calls:write` | Immediate | Set the same Inbox status on up to 100 History entries. Calls, email threads and messaging conversations can be mixed. The result gives success and failure for each entry. Same as PATCH /api/v1/history/triage/status. |
 | `update_history_routing_rule` | Write/action | `settings:write` | Immediate | Change a routing rule. Omitted fields stay as they are; conditions replace the whole list. A rule never moves between sets. Requires workspace owner or admin access. Same as PATCH /api/v1/history/routing-rules/{id}. |
 | `update_history_sla_policy` | Write/action | `settings:write` | Immediate | Change an SLA policy. Omitted fields stay as they are. Switching it off removes its timers from open conversations; changed targets apply to new conversations and later triage changes. Use position to reorder. Requires workspace owner or admin access. Same as PATCH /api/v1/history/sla-policies/{id}. |
 | `update_history_triage` | Write/action | `calls:write` | Immediate | Change the Inbox status, priority, severity, assignee, group or Inbox categories of one History entry. Omitted fields stay unchanged; severity, assignee_id and group_id accept null to clear. Every change is recorded in the activity timeline. Same as PATCH /api/v1/history/triage/{kind}/{id}. |

@@ -1,6 +1,6 @@
 # Tools API operations
 
-Reviewed 2026-12-01. 26 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-04. 26 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -31,6 +31,6 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `restoreToolVersion` | `POST /tools/{id}/versions/{revision}/restore` | `famulor restore-tool-version` | [Restore a tool version](https://docs.famulor.io/api-reference/tools/restore-a-tool-version) |
 | `setAssistantTools` | `PUT /assistants/{id}/tools` | `famulor set-assistant-tools` | [Replace assigned tools](https://docs.famulor.io/api-reference/tools/replace-assigned-tools) |
 | `testAppActionTool` | `POST /tools/app-actions/{toolId}/test` | `famulor test-app-action-tool` | [Test an app action tool](https://docs.famulor.io/api-reference/tools/test-an-app-action-tool) |
-| `testTool` | `POST /tools/test` | `famulor test-tool` | [Test HTTP tool](https://docs.famulor.io/api-reference/tools/test-http-tool) |
+| `testTool` | `POST /tools/test` | `famulor test-tool` | [Test HTTP or code tool](https://docs.famulor.io/api-reference/tools/test-http-or-code-tool) |
 | `updateAppActionTool` | `PATCH /tools/app-actions/{toolId}` | `famulor update-app-action-tool` | [Update an app action tool](https://docs.famulor.io/api-reference/tools/update-an-app-action-tool) |
 | `updateTool` | `PATCH /tools/{id}` | `famulor update-tool` | [Update a tool](https://docs.famulor.io/api-reference/tools/update-a-tool) |
