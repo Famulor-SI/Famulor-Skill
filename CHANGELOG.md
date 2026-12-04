@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.18 · 2026-12-04
+
+- Set separate desktop and mobile spacing for floating web widgets and find voice presence under General.
+
 ## 2.8.17 · 2026-12-04
 
 - Use all or any conditions when listing Audience contacts or creating stored segments. The examples cover REST, MCP, CLI and TypeScript SDK.

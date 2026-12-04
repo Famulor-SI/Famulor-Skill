@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-04",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "4ec05e5f44d0f8be487a29756c57ff12fd1430f7a7ad4e890bf12a07e4c3e58f",
+  "openapiSha256": "e65c5ff7edfc4f1aeb1eeca07654e9334a8f909aa44c6b00ee61a74babcc4e05",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -63828,6 +63828,31 @@
           "type": "object",
           "additionalProperties": {
             "type": "string"
+          }
+        },
+        "launcher_offsets": {
+          "type": "object",
+          "properties": {
+            "desktop_bottom": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "desktop_side": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mobile_bottom": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mobile_side": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            }
           }
         },
         "launcher_style": {
