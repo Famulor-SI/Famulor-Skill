@@ -1,6 +1,6 @@
 # History API operations
 
-Reviewed 2026-12-01. 40 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-04. 41 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -42,6 +42,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `testHistoryRouting` | `POST /history/routing-rules/test` | `famulor test-history-routing` | [Test routing](https://docs.famulor.io/api-reference/history/test-routing) |
 | `updateBusinessHours` | `PUT /business-hours` | `famulor update-business-hours` | [Set the workspace business hours](https://docs.famulor.io/api-reference/history/set-the-workspace-business-hours) |
 | `updateHistoryCategory` | `PATCH /history/categories/{id}` | `famulor update-history-category` | [Update an Inbox category](https://docs.famulor.io/api-reference/history/update-an-inbox-category) |
+| `updateHistoryInboxStatuses` | `PATCH /history/triage/status` | `famulor update-history-inbox-statuses` | [Change Inbox status for multiple conversations](https://docs.famulor.io/api-reference/history/change-inbox-status-for-multiple-conversations) |
 | `updateHistoryRoutingRule` | `PATCH /history/routing-rules/{id}` | `famulor update-history-routing-rule` | [Update a routing rule](https://docs.famulor.io/api-reference/history/update-a-routing-rule) |
 | `updateHistorySlaPolicy` | `PATCH /history/sla-policies/{id}` | `famulor update-history-sla-policy` | [Update an SLA policy](https://docs.famulor.io/api-reference/history/update-an-sla-policy) |
 | `updateHistoryTriage` | `PATCH /history/triage/{kind}/{id}` | `famulor update-history-triage` | [Change triage of a History entry](https://docs.famulor.io/api-reference/history/change-triage-of-a-history-entry) |
