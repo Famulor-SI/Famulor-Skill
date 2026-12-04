@@ -26,6 +26,22 @@ Some connectors require Beta Features or a plan entitlement. Read the current av
 
 In Slack, Teams, Discord, Google Chat, Mattermost, Webex, Lark, Linear, Notion and Twitch, one @mention opens the thread: later messages in the same thread reach the assistant without a new mention. Everyone in that thread can read the replies, so keep private customer data out of shared threads.
 
+### Test a real WhatsApp callback
+
+Choose the active WhatsApp sender assigned to the assistant for outbound calls. Enable outbound calling and use your own WhatsApp number in international format with its leading `+`. The test checks the recipient’s current permission to receive calls from this sender. Grant or renew permission in WhatsApp if prompted. The sender’s calling-readiness status alone cannot confirm permission for an individual recipient.
+
+An authorized workspace owner, admin or service account with `calls:write` can start the callback. With the CLI, preview the request using the IDs from the workspace and your number:
+
+```sh
+famulor start-whatsapp-outbound-call --connector-id "$CONNECTOR_ID" \
+  --assistant-id "$ASSISTANT_ID" --to-number "$MY_WHATSAPP_NUMBER" \
+  --test-call --dry-run
+```
+
+To place the call, remove `--dry-run`. The MCP tool `start_whatsapp_outbound_call` and `POST /api/v1/calls/whatsapp-outbound` take the same fields with `test_call: true`. Each accepted request places a real call at the workspace’s normal WhatsApp voice rate. Answer it, then use its call ID to check the outcome and usage in History. If dialing was unconfirmed, check History before trying again.
+
+To test WhatsApp text, send a message from your own WhatsApp account to the connected assistant number, then verify the reply in that conversation. A voice note follows this messaging path. For a live voice conversation, use a WhatsApp call.
+
 ### Why a successful test on one channel is insufficient
 
 Website text chat runs a text-only assistant session. Messaging and native email assemble a text reply from the shared prompt, current conversation context, channel rules, and the tools supported by that channel. A Conversational flow is added to that reply prompt as a step-by-step guide; it is not the voice state machine. Phone-only steps (transfer, warm transfer, keypad) and tool steps without an assigned tool are skipped, and edge rules are checked against the known conversation variables by the model rather than enforced. A flow without any chat-relevant step leaves the reply on the base prompt. Keep the shared business policy in the base (system) prompt if the same assistant must answer on these channels, and test each text channel separately.

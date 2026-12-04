@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.18 · 2026-12-04
+
+- Test the assigned outbound WhatsApp assistant with a real callback. The guide covers recipient permission, normal voice charges and how to verify the call in History.
+
 ## 2.8.17 · 2026-12-04
 
 - Use all or any conditions when listing Audience contacts or creating stored segments. The examples cover REST, MCP, CLI and TypeScript SDK.
