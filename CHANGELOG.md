@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.19 · 2026-12-04
+
+- Document when card replies appear in the website widget and Test Chat, and the order in which WhatsApp sends the reply and individual cards.
+
 ## 2.8.18 · 2026-12-04
 
 - Set separate desktop and mobile spacing for floating web widgets and find voice presence under General.
