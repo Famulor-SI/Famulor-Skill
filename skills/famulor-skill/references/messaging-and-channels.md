@@ -237,10 +237,10 @@ Cards let the assistant show several items, such as products, rooms or courses, 
 
 | Channel | What the customer sees |
 | --- | --- |
-| Website widget, Test Chat | Up to 10 cards side by side, with image and up to two buttons. A link button opens a page in a new tab; a message button sends a prepared message as the visitor's next message. |
+| Website widget, Test Chat | The reply text and up to 10 cards appear together once the reply and cards are ready. Cards sit side by side and can include an image and up to two buttons. A link button opens a page in a new tab. A message button sends a prepared message as the visitor's next message. |
 | Messenger, Slack, Microsoft Teams, Google Chat, Discord | Up to 5 cards after the reply, with image, title, price and up to two link buttons |
 | Telegram | Up to 5 cards as text with up to two link buttons, without image |
-| WhatsApp Cloud and Coexistence | Up to 5 messages with title, text and one link button, without image, only while the 24-hour service window is open |
+| WhatsApp Cloud and Coexistence | During the open 24-hour service window, Famulor waits for `show_cards` and the assistant’s reply to finish and prepares all cards before sending the first message. It sends the reply first, then up to five separate card messages in order. Each card can include a title, text and one link button. Images are omitted. |
 
 Other channels and web voice calls keep listing items as text. Image and link URLs must come from a tool result, such as a product search, or from the assistant's instructions; anything else is left out, and a card without an image shows a placeholder. Never tell the assistant to build product or checkout URLs from a guessed pattern. In History the tool call appears as **Show cards**, and a tap on a message button appears as the visitor's message. To test, ask a question that should return several items. The cards should carry the tool's real URLs. With the setting off, the same answer comes as text.
 
@@ -376,7 +376,8 @@ Use synthetic customer data and an explicitly authorized test recipient or owned
 | Mailbox Draft mode | Draft visible, not reported as delivered. |
 | Native email | Body-only reply, correct thread, no duplicated signature or subject. |
 | Website pre-chat and upload | Actual supplied values/content used, no claim of invisible page access. |
-| Website cards | A question with several matching items shows cards whose images and links come from the tool result. With Cards off, the answer is text. |
+| Website widget and Test Chat cards | Ask for several matching items. Check that the reply text and cards appear together and that the images and links match the tool result. With Cards off, the answer is text. |
+| WhatsApp cards | With the service window open, use a test conversation that returns two items. Check that the first send follows tool completion and that the reply is followed by two separate cards in the same order as the items. |
 | Website terms of use | Cancel starts nothing; Accept starts the call or chat, and `metadata.terms_accepted` is on the record. |
 | Website visitor source and context | A campaign URL's allowlisted parameters and the landing page are in History and `metadata.attribution`. Without consent, nothing is remembered across pages. `setContext` values are variables, not contact fields. |
 | Inactivity and conversation-ended automation | Correct final history/outcome and expected automation event; a test webhook remains labeled a test. |
