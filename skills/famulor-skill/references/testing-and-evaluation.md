@@ -10,7 +10,10 @@ Use this after changing prompts, tools, flows, models, languages or channel sett
 | Chat simulation | Multi-turn behavior, criterion checks and expected tool use against test responses | Real external writes, full flow execution or voice quality |
 | Test Chat | Behavior and available integrations on the actual text conversation path | Microphone, telephony or spoken pronunciation |
 | Voice test / voice simulation | The configured speech path, turn taking, language and tool behavior | Every future carrier, caller environment or conversation |
+| Live channel test | An exchange on the assigned channel, including sender routing, delivery or a saved draft, and normal usage | An unopened client link or a call that only started ringing does not establish a completed exchange |
 | History + external read-back | Recorded conversation outcome and confirmed external state | Anything missing from the returned evidence |
+
+For a real channel test, use the saved assistant and a connected inbox, sender or number. Send the test message or place the call, then match it to the conversation in History. For a WhatsApp callback, follow the [sender and permission checks](messaging-and-channels.md#test-a-real-whatsapp-callback).
 
 Chat simulations retrieve real knowledge when a knowledge base is attached. Other external actions use simulated responses, and flow branches are simplified. Some built-in workflows report unsupported-tool errors instead of simulating success. Voice simulations execute configured tools: bookings, messages and other side effects can be real. Test Chat is also not a promise that connected actions are simulated. Use authorized test recipients and test resources, and agree on any costs or side effects within the user's requested scope before execution.
 
