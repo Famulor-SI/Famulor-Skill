@@ -260,6 +260,8 @@ Cards let the assistant show several items, such as products, rooms or courses, 
 
 Other channels and web voice calls keep listing items as text. Image and link URLs must come from a tool result, such as a product search, or from the assistant's instructions; anything else is left out, and a card without an image shows a placeholder. Never tell the assistant to build product or checkout URLs from a guessed pattern. In History the tool call appears as **Show cards**, and a tap on a message button appears as the visitor's message. To test, ask a question that should return several items. The cards should carry the tool's real URLs. With the setting off, the same answer comes as text.
 
+For widget voice, turn on **Voice calls** under **General → Channels** to reveal **Voice presence**. Choose the visualizer style or configure an avatar there.
+
 ### Domains, style, texts, terms and branding
 
 These widget settings are on the widget (`update_widget_connector`, `PATCH /api/v1/widget-connectors/{id}`, `famulor update-widget-connector`), not on the assistant. Read the widget first. Domain settings are top-level fields; everything else is inside `theme`, which replaces the saved theme.
@@ -270,6 +272,7 @@ These widget settings are on the widget (`update_widget_connector`, `PATCH /api/
 | **Allow all domains** | `allow_all_origins` | Anyone could embed the widget. Use it only when the customer explicitly wants that. |
 | **Include www variants** | `origin_include_www` | On by default: `example.com` also covers `www.example.com`, and the other way round. |
 | **Allow http** | `origin_allow_http` | Off for new widgets. Voice needs HTTPS anyway; turn it on only for a text chat on an http page. Older widgets allow http for entries without `https://` until it is turned off. |
+| **Appearance → Position** | `theme.position` and `theme.launcher_offsets` | Choose the lower corner and add whole pixels from 0 to 160 using `desktop_bottom`, `desktop_side`, `mobile_bottom` and `mobile_side`. Mobile applies below 768 px. Use 0 for default spacing. Inline widgets ignore the offsets. |
 | **Style** | `theme.color_scheme` (`light`, `dark`, `auto`), `background_color`, `text_color`, `border_color`, `accent_text_color` (hex), `corner_radius` (0–32), `button_radius` (0–24, empty = fully round) | Empty fields keep the defaults. If the editor shows **Low contrast**, the text on accent is hard to read. |
 | **Texts by language** | `theme.text_overrides`, e.g. `{"de": {"Start call": "Jetzt anrufen"}}` | Up to 300 characters per text. Keep placeholders such as `{{name}}`. A text set for a language wins over the Messages fields for that language. Other languages keep the built-in translation, which covers more than 80 languages. |
 | **Terms of use** | `theme.terms_enabled`, `terms_text` (Markdown, up to 5,000 characters), `terms_storage_key` (optional, letters, digits, `_ . : -`) | The visitor accepts with **Accept** before a call or the first chat message; **Cancel** starts nothing. With a storage key, returning visitors are not asked again until the text changes; without one, they are asked on each page visit. The accepted version and time are stored as `metadata.terms_accepted` on the call. |

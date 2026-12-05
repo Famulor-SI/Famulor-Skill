@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.8.18 · 2026-12-04
+## 2.8.19 · 2026-12-05
 
 - Test the assigned outbound WhatsApp assistant with a real callback. The guide covers recipient permission, normal voice charges and how to verify the call in History.
+
+## 2.8.18 · 2026-12-04
+
+- Set separate desktop and mobile spacing for floating web widgets and find voice presence under General.
 
 ## 2.8.17 · 2026-12-04
 
