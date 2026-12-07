@@ -54,3 +54,5 @@ the caller is finished. Avoid repeating its configured farewell.
 ```
 
 Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, unsupported cancellation.
+
+Run the [offline voice-agent test cases](https://github.com/Famulor-SI/voice-agent-test-cases#run-the-examples) to check that the assistant confirms a booking only after the booking tool reports success, and offers an alternative if the tool fails.
