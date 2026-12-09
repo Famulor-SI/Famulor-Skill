@@ -1,6 +1,6 @@
 # Appointment-booking voice assistant
 
-Adapt this for a One Prompt assistant, or move each task into the corresponding Agent node of a flow. Replace every bracketed label before saving. Configure greeting, supported languages, timezone, calendar connection, booking tools and the unavailable path separately. This template does not configure an integration.
+Adapt this for a One Prompt assistant, or move each task into the corresponding Agent node of a flow. Replace every bracketed label before saving. Configure a greeting with a short AI disclosure, for example “Hello, you've reached [business]. I'm [name], the AI assistant. Which appointment can I book for you?”, and configure supported languages, timezone, calendar connection, booking tools and the unavailable path separately. This template does not configure an integration.
 
 ## System prompt template
 

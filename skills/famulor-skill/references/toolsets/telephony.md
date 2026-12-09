@@ -6,7 +6,7 @@ This 2026-12-04 snapshot covers all 74 tools assigned to `telephony` in the cano
 
 Toolsets limit discovery context; they do not grant access. OAuth/API scopes and workspace roles are enforced separately. The Effect column reflects MCP risk annotations: `Delete/destructive` also covers overwrites or changes that can remove data or safeguards.
 
-**Caution:** Buying numbers or placing calls can incur charges; releasing numbers and changing routing can disrupt service. Confirm the number, target, cost, and intended action first.
+**Caution:** Buying numbers or placing calls can incur charges; releasing numbers and changing routing can disrupt service. Confirm the number, target, cost, and intended action first. Start a call recording (`set_loop_recording`) only after the other party has been informed and has consented (§ 201 StGB, GDPR); the customer is responsible for that consent.
 
 | Tool | Effect | Accepted scope | Execution | Purpose snapshot |
 | --- | --- | --- | --- | --- |

@@ -217,7 +217,7 @@ Use the [WhatsApp support template](../assets/prompts/whatsapp-support.md) for t
 
 Read the existing widget before changing it. Confirm its assigned assistant, Text chat toggle, allowed domains and their www/http switches, pre-chat form, upload settings, greeting, visitor verification, terms of use, and visitor-source switches. Preserve the full saved theme when updating a theme object; do not overwrite unrelated presentation settings with a partial example.
 
-The widget greeting, headline, and launcher bubble are UI copy. They do not grant tools or define the assistant's business policy. Avoid a second introduction on every turn. Automatic greeting translation covers configured greeting content; it does not prove that every custom UI string or business answer has been localized.
+The widget greeting, headline, and launcher bubble are UI copy. They do not grant tools or define the assistant's business policy. Include a short AI disclosure in the first visible greeting, for example “Hi, I'm the AI assistant of [business]. How can I help?” Avoid a second introduction on every turn. Automatic greeting translation covers configured greeting content; it does not prove that every custom UI string or business answer has been localized.
 
 Use approved URLs returned by knowledge or tools. Do not invent links from a guessed page title. The assistant cannot assume it sees the visitor's screen: use only supplied attachments or explicitly shared screen context. Screen sharing has separate availability, consent, and usage controls.
 

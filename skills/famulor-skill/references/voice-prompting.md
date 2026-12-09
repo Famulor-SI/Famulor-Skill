@@ -17,7 +17,7 @@ Keep business logic shared across channels. Place voice-only rules in a voice ch
 - **Uploaded greeting audio:** the recording takes precedence over text. Keep the accompanying text consistent with the recording and test playback.
 - **Conversational flow:** ensure the Start greeting and entry behavior agree with the intended opening.
 
-Do not repeat a full greeting inside the system prompt and the greeting field. Tell the assistant to continue from what the caller says after the configured opening. A useful introduction gives the business identity, any requested AI disclosure and one invitation to speak. Required consent belongs in the dedicated consent configuration, with the appropriate accepted and declined paths.
+Do not repeat a full greeting inside the system prompt and the greeting field. Tell the assistant to continue from what the caller says after the configured opening. A useful introduction gives the business identity, a short AI disclosure and one invitation to speak, for example “Hello, you've reached [business]. I'm [name], the AI assistant. How can I help?” With the EU AI region, the platform deactivates an assistant whose opening has no clear AI disclosure ([privacy and data processing](privacy-and-legal.md)). Required consent belongs in the dedicated consent configuration, with the appropriate accepted and declined paths.
 
 Full Duplex can rephrase ordinary generated greetings and tool announcements. Use the product's supported exact-audio or consent mechanisms when exact wording matters; prompt wording alone is not a playback guarantee.
 
