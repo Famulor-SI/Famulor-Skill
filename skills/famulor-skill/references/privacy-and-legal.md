@@ -32,7 +32,7 @@ Famulor does not use conversation or message content to train or improve AI mode
 - **Directly connected providers** (for example OpenAI and Google realtime models, ElevenLabs voices, Soniox and Gladia speech recognition, the Anam avatar): their own retention terms apply, unless the Enterprise workspace is limited to models with zero data retention. The no-training commitment still applies to them.
 - **Enterprise:** on request, Famulor limits a workspace on an Enterprise plan to models with zero data retention; zero data retention then applies to all model requests of that workspace. Ask the [Enterprise team](https://www.famulor.io/enterprise).
 
-Do not claim zero data retention for every model. Zero data retention at the model provider is separate from how long Famulor stores workspace data (see Retention).
+Do not claim zero data retention for every model, except for an Enterprise workspace that Famulor has limited to models with zero data retention. Zero data retention at the model provider is separate from how long Famulor stores workspace data (see Retention).
 
 ## Retention
 
