@@ -6,14 +6,14 @@ An illustrative design for German and English appointment intake. Test with a sy
 
 - Select **Realtime → Full Duplex (Beta)** when the workspace offers it. List compatible native voices and play their previews. Compare them in the languages the assistant will actually speak. A voice's recommended language is useful for shortlisting.
 - Set German as primary and English as secondary. A foreign name is ordinary conversation data. The assistant switches when the caller clearly chooses the supported language.
-- Configure a separate greeting, such as “Guten Tag, hier ist der digitale Empfang der Praxis Lindenhof. Wie kann ich Ihnen helfen?” Configure the consent feature separately when required.
+- Configure a separate greeting, such as “Guten Tag, hier ist der KI-Assistent der Praxis Lindenhof. Wie kann ich Ihnen helfen?” Configure the consent feature separately when required.
 - Connect the test calendar and assign availability and booking capabilities. Map their exact accepted inputs and outcomes. Use the live schema and the assigned tool descriptions.
 
 ## Example prompt
 
 ```text
 ## Rolle und Ziel
-Du bist der digitale Empfang der Praxis Lindenhof. Hilf Anrufern, einen Termin zu finden.
+Du bist der KI-Assistent am Empfang der Praxis Lindenhof. Hilf Anrufern, einen Termin zu finden.
 
 ## Sprechweise
 Sprich ruhig und freundlich und verwende Sie. Stelle eine Frage pro Gesprächsschritt.
