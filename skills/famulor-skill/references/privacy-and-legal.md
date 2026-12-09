@@ -24,13 +24,26 @@ The workspace AI region (`get_ai_inference_settings`) decides where AI processin
 
 Do not claim that every processing step stays in one region. Which models are available where: [AI regions](https://docs.famulor.io/settings/ai-regions) and the [model overview](https://www.famulor.io/ai-models). The models and regions a workspace actually used are in the data overview under **Settings → Legal**, which can be saved as a PDF as a basis for the customer's own transfer assessment.
 
-## No training
+## No training and provider retention
 
 Famulor does not use conversation or message content to train or improve AI models or for its own purposes, apart from anonymized usage statistics that cannot identify a person. It uses only speech-recognition, language-model and speech providers that have committed not to train on the data.
 
+- **Famulor's managed voice AI infrastructure:** model requests are processed with zero data retention on every plan. The provider processes the data only to run the request and does not keep it afterwards.
+- **Directly connected providers** (for example OpenAI and Google realtime models, ElevenLabs voices, Soniox and Gladia speech recognition, the Anam avatar): their own retention terms apply. The no-training commitment still applies to them.
+
+Do not claim zero data retention for every model. Zero data retention at the model provider is separate from how long Famulor stores workspace data (see Retention).
+
 ## Retention
 
-Set deletion periods under **Settings → Data Retention** (`get_retention_settings`): 1 to 24 months per category (calls with recordings and transcripts, campaign leads, chats and messages, emails, SMS). The plan default is 24 months. A period of 0 days is available on Enterprise plans only. Support deletes a single record on request when the customer cannot delete it in the platform.
+Set deletion periods under **Settings → Data Retention** (`get_retention_settings`): 1 to 24 months per category (calls with recordings and transcripts, campaign leads, chats and messages, emails, SMS). The plan default is 24 months. Enterprise plans can also set 0 days for stored workspace data. Support deletes a single record on request when the customer cannot delete it in the platform.
+
+## Privacy controls per assistant
+
+Under **Assistant Settings → Advanced → Privacy** ([consent and privacy](https://docs.famulor.io/assistants/conversation-quality#consent)):
+
+- **Call recording:** on or off for this assistant.
+- **Consent prompt:** asks for consent at the start of the call, by voice or keypad. Choose what happens on refusal, for example continuing without recording.
+- **PII redaction:** selected categories are replaced with `[REDACTED:type]` in the transcript before it is stored. Categories: identity (name, date of birth), contact details, government IDs and tax numbers, financial (bank and card data), credentials, and health (condition, medication, insurance ID). Custom regex patterns are possible. Redaction applies to calls that end after it is switched on; earlier transcripts stay unchanged.
 
 ## AI disclosure
 
@@ -40,4 +53,4 @@ With the **EU** region, the platform checks the consent announcement, the greeti
 
 ## Recording
 
-Before you start a recording, including with `set_loop_recording`, make sure the other party has been informed and has consented. Recording a conversation without consent can be a criminal offence (in Germany § 201 StGB) and breaches the GDPR. The customer is responsible for obtaining that consent. If you cannot confirm it, do not start the recording.
+Before you start a recording, including with `set_loop_recording`, make sure the other party has been informed and has consented. Recording a conversation without consent can be a criminal offence (in Germany § 201 StGB) and breaches the GDPR. The customer is responsible for obtaining that consent; the assistant's consent prompt can collect it at call start. If you cannot confirm it, do not start the recording.
