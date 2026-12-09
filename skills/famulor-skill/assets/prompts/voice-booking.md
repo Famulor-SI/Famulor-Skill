@@ -53,4 +53,6 @@ Use [actual end-call tool] only when the booking or fallback is settled and
 the caller is finished. Avoid repeating its configured farewell.
 ```
 
-Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, unsupported cancellation.
+For Magicline Connect trial sessions, confirm the total participant count before booking. Confirm it from the booking receipt. If a repeat requests a different count, or the existing receipt does not verify that count, explain that the studio needs to check or change the existing booking.
+
+Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, changed participant count on a repeated booking, unsupported cancellation.
