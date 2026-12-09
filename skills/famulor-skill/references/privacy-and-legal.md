@@ -29,7 +29,8 @@ Do not claim that every processing step stays in one region. Which models are av
 Famulor does not use conversation or message content to train or improve AI models or for its own purposes, apart from anonymized usage statistics that cannot identify a person. It uses only speech-recognition, language-model and speech providers that have committed not to train on the data.
 
 - **Famulor's managed voice AI infrastructure:** model requests are processed with zero data retention on every plan. The provider processes the data only to run the request and does not keep it afterwards.
-- **Directly connected providers** (for example OpenAI and Google realtime models, ElevenLabs voices, Soniox and Gladia speech recognition, the Anam avatar): their own retention terms apply. The no-training commitment still applies to them.
+- **Directly connected providers** (for example OpenAI and Google realtime models, ElevenLabs voices, Soniox and Gladia speech recognition, the Anam avatar): their own retention terms apply, unless the Enterprise workspace is limited to models with zero data retention. The no-training commitment still applies to them.
+- **Enterprise:** on request, Famulor limits a workspace on an Enterprise plan to models with zero data retention; zero data retention then applies to all model requests of that workspace. Ask the [Enterprise team](https://www.famulor.io/enterprise).
 
 Do not claim zero data retention for every model. Zero data retention at the model provider is separate from how long Famulor stores workspace data (see Retention).
 

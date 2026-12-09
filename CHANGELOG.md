@@ -2,7 +2,7 @@
 
 ## 2.8.19 · 2026-12-09
 
-- New guide **Privacy and data processing**: roles, where to request the DPA (**Settings → Legal**), Trust Center, AI region, no training, zero data retention on Famulor's managed voice AI infrastructure (directly connected providers keep their own terms), retention, breach and sub-processor notices. It is not legal advice.
+- New guide **Privacy and data processing**: roles, where to request the DPA (**Settings → Legal**), Trust Center, AI region, no training, zero data retention on Famulor's managed voice AI infrastructure (directly connected providers keep their own terms unless an Enterprise workspace is limited to zero-data-retention models on request), retention, breach and sub-processor notices. It is not legal advice.
 - Per-assistant privacy controls under **Assistant Settings → Advanced → Privacy**: call recording, consent prompt at call start and PII redaction in transcripts.
 - Start a recording, including with `set_loop_recording`, only after the other party has been informed and has consented. The customer is responsible for that consent.
 - Data read through MCP or the API flows into your own AI client and is your responsibility there.
