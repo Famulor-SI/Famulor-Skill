@@ -28,14 +28,38 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 611)
-        self.assertEqual(len({op["operationId"] for op in operations}), 611)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 611)
+        self.assertEqual(len(operations), 615)
+        self.assertEqual(len({op["operationId"] for op in operations}), 615)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 615)
         self.assertEqual(len({op["group"] for op in operations}), 41)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])
             self.assertFalse(op["path"].startswith(("/api/", "/admin/", "/internal/")))
+
+    def test_loop_post_call_and_triage_workflow(self):
+        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        guide = (SKILL / "references/loop-history.md").read_text()
+        telephony = (SKILL / "references/toolsets/telephony.md").read_text()
+        for action, method in (("get", "GET"), ("update", "PATCH")):
+            for resource, suffix, tool, field in (
+                ("Preferences", "", "preferences", "transcription_enabled"),
+                ("Config", "/config", "config", "fields"),
+            ):
+                op = operations[action + "LoopPostCall" + resource]
+                self.assertEqual((op["method"], op["path"]), (method, "/loop/post-call" + suffix))
+                self.assertIn("famulor " + op["cli"]["command"], guide)
+                name = action + "_loop_post_call_" + tool
+                self.assertIn(name, guide)
+                self.assertIn(name, telephony)
+                if method == "PATCH":
+                    self.assertEqual([f["name"] for f in op["cli"]["bodyFields"] if f["required"]], [field])
+            triage = operations[action + "HistoryTriage"]
+            kind = next(p for p in triage["cli"]["parameters"] if p["name"] == "kind")
+            self.assertIn("loop", kind["enum"])
+            self.assertIn("famulor " + triage["cli"]["command"] + " loop", guide)
+        for term in ("get_loop_call", "recording_id", "assignable_user_ids", "loop.call.completed"):
+            self.assertIn(term, guide)
 
     def test_mission_failure_check_is_optional_and_bounded(self):
         spec = self.catalog["definitions"]["#/components/schemas/MissionVersionSpec"]

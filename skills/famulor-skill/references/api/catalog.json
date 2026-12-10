@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-04",
+  "reviewedAt": "2026-12-10",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "e65c5ff7edfc4f1aeb1eeca07654e9334a8f909aa44c6b00ee61a74babcc4e05",
+  "openapiSha256": "4b27cab2f8e306ff7d4a89266fdc30e67b40ff6d50c8e0ceb69830d4b6dc1e2f",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -275,7 +275,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -305,7 +306,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -4780,6 +4782,15 @@
               },
               "trigger": {
                 "type": "object",
+                "properties": {
+                  "trigger_config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               }
             },
@@ -10182,7 +10193,8 @@
               "booking.requested",
               "booking.rejected",
               "booking.cancelled",
-              "booking.rescheduled"
+              "booking.rescheduled",
+              "loop.call.completed"
             ],
             "itemType": "string"
           },
@@ -14853,7 +14865,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -14887,7 +14900,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -16220,7 +16234,7 @@
       "method": "POST",
       "path": "/automations/trigger-test-data",
       "group": "Automations",
-      "summary": "Preview or capture conversation trigger data",
+      "summary": "Preview conversation and Loop trigger data",
       "documentation": "https://docs.famulor.io/api-reference/introduction",
       "cli": {
         "command": "get-automation-trigger-test-data",
@@ -16301,9 +16315,13 @@
                   "platform": {
                     "type": "string"
                   },
+                  "trigger_config": {
+                    "$ref": "#/components/schemas/LoopCompletedTriggerFilters"
+                  },
                   "type": {
                     "enum": [
-                      "conversation.started"
+                      "conversation.started",
+                      "loop.call.completed"
                     ],
                     "type": "string"
                   }
@@ -18472,7 +18490,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -18495,7 +18514,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -19208,6 +19228,82 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLoopPostCallConfig",
+      "method": "GET",
+      "path": "/loop/post-call/config",
+      "group": "Famulor Loop",
+      "summary": "Get workspace Loop analysis fields",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-workspace-loop-analysis-fields",
+      "cli": {
+        "command": "get-loop-post-call-config",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopPostCallConfig",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLoopPostCallPreferences",
+      "method": "GET",
+      "path": "/loop/post-call",
+      "group": "Famulor Loop",
+      "summary": "Get my Loop post-call preferences",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-my-loop-post-call-preferences",
+      "cli": {
+        "command": "get-loop-post-call-preferences",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopPostCallPreferences",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
           "application/json"
         ],
         "429": [
@@ -37514,6 +37610,24 @@
             "required": false,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "location",
+            "flag": "--location",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "request_location",
+            "flag": "--request-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "location_button_label",
+            "flag": "--location-button-label",
+            "required": false,
+            "type": "string"
           }
         ]
       },
@@ -37566,6 +37680,40 @@
                   "messaging"
                 ],
                 "type": "string"
+              },
+              "location": {
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "maxLength": 300,
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  },
+                  "name": {
+                    "maxLength": 100,
+                    "type": "string"
+                  }
+                }
+              },
+              "location_button_label": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "request_location": {
+                "type": "boolean"
               },
               "text": {
                 "maxLength": 8000,
@@ -45651,6 +45799,15 @@
               },
               "trigger": {
                 "type": "object",
+                "properties": {
+                  "trigger_config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               }
             },
@@ -48185,7 +48342,8 @@
                       "enum": [
                         "call",
                         "email",
-                        "messaging"
+                        "messaging",
+                        "loop"
                       ],
                       "type": "string"
                     }
@@ -48529,7 +48687,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -48619,7 +48778,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -49365,6 +49525,107 @@
         "404": [
           "application/json"
         ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopPostCallConfig",
+      "method": "PATCH",
+      "path": "/loop/post-call/config",
+      "group": "Famulor Loop",
+      "summary": "Update workspace Loop analysis fields",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-workspace-loop-analysis-fields",
+      "cli": {
+        "command": "update-loop-post-call-config",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "fields",
+            "flag": "--fields",
+            "required": true,
+            "type": "array",
+            "itemType": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopPostCallConfig",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopPostCallConfig"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopPostCallPreferences",
+      "method": "PATCH",
+      "path": "/loop/post-call",
+      "group": "Famulor Loop",
+      "summary": "Update my Loop post-call preferences",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-my-loop-post-call-preferences",
+      "cli": {
+        "command": "update-loop-post-call-preferences",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "transcription_enabled",
+            "flag": "--transcription-enabled",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopPostCallPreferences",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopPostCallPreferenceInput"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "422": [],
         "429": [
           "application/json"
         ],
@@ -55683,6 +55944,38 @@
           "format": "uuid",
           "type": "string"
         },
+        "branches": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "required": [
+              "name",
+              "latitude",
+              "longitude"
+            ],
+            "type": "object",
+            "properties": {
+              "address": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "latitude": {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              "longitude": {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              "name": {
+                "maxLength": 100,
+                "type": "string"
+              }
+            }
+          }
+        },
         "briefing_ask_first": {
           "type": "boolean"
         },
@@ -55816,6 +56109,21 @@
               "type": "null"
             }
           ]
+        },
+        "location_button_label": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "location_request": {
+          "type": "boolean"
+        },
+        "location_share": {
+          "enum": [
+            "fixed",
+            "dynamic",
+            "off"
+          ],
+          "type": "string"
         },
         "login": {
           "oneOf": [
@@ -55971,6 +56279,7 @@
             "send_email",
             "send_whatsapp_template",
             "notify_team",
+            "location",
             "check_business_hours",
             "schedule_callback",
             "collect_payment_card",
@@ -59674,6 +59983,26 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/LoopCompletedTriggerFilters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "inbound",
+            "outbound"
+          ],
+          "type": "string"
+        },
+        "membership_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "ring_group_id": {
+          "format": "uuid",
+          "type": "string"
+        }
+      }
+    },
     "#/components/schemas/LoopDeviceRenameInput": {
       "required": [
         "label"
@@ -59725,6 +60054,131 @@
             "assistant"
           ],
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopPostCallConfig": {
+      "required": [
+        "fields"
+      ],
+      "type": "object",
+      "properties": {
+        "fields": {
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "required": [
+              "name",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "allow_multiple": {
+                "type": "boolean"
+              },
+              "choices": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "description": {
+                "maxLength": 500,
+                "type": "string"
+              },
+              "fallback_value": {
+                "type": "string"
+              },
+              "fields": {
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "allow_multiple": {
+                      "type": "boolean"
+                    },
+                    "choices": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "description": {
+                      "maxLength": 500,
+                      "type": "string"
+                    },
+                    "fallback_value": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "enum": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "enum"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "enum",
+                  "object",
+                  "list",
+                  "json"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopPostCallPreferenceInput": {
+      "required": [
+        "transcription_enabled"
+      ],
+      "type": "object",
+      "properties": {
+        "transcription_enabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -63617,7 +64071,7 @@
       "type": "object",
       "properties": {
         "events": {
-          "maxItems": 5,
+          "maxItems": 8,
           "minItems": 1,
           "type": "array",
           "items": {
@@ -63628,7 +64082,8 @@
               "booking.requested",
               "booking.rejected",
               "booking.cancelled",
-              "booking.rescheduled"
+              "booking.rescheduled",
+              "loop.call.completed"
             ],
             "type": "string"
           }

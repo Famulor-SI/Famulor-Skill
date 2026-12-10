@@ -1,6 +1,6 @@
 # Famulor Loop API operations
 
-Reviewed 2026-12-04. 38 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-10. 42 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -21,6 +21,8 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getLoopCall` | `GET /loop/calls/{id}` | `famulor get-loop-call` | [Get a Loop call](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call) |
 | `getLoopDialingPreferences` | `GET /loop/preferences` | `famulor get-loop-dialing-preferences` | [Get personal Loop dialing preferences](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-dialing-preferences) |
 | `getLoopNumberRoute` | `GET /loop/number-routes/{id}` | `famulor get-loop-number-route` | [Get a Loop phone number route](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-phone-number-route) |
+| `getLoopPostCallConfig` | `GET /loop/post-call/config` | `famulor get-loop-post-call-config` | [Get workspace Loop analysis fields](https://docs.famulor.io/api-reference/famulor-loop/get-workspace-loop-analysis-fields) |
+| `getLoopPostCallPreferences` | `GET /loop/post-call` | `famulor get-loop-post-call-preferences` | [Get my Loop post-call preferences](https://docs.famulor.io/api-reference/famulor-loop/get-my-loop-post-call-preferences) |
 | `getLoopPresence` | `GET /loop/presence` | `famulor get-loop-presence` | [Get personal Loop presence](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-presence) |
 | `getLoopQueue` | `GET /loop/queues/{id}` | `famulor get-loop-queue` | [Get a Loop call queue](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call-queue) |
 | `getLoopRecording` | `GET /loop/recording` | `famulor get-loop-recording` | [Get Loop call recording](https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-recording) |
@@ -42,6 +44,8 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `setLoopRecording` | `POST /loop/recording` | `famulor set-loop-recording` | [Start or stop Loop recording](https://docs.famulor.io/api-reference/famulor-loop/start-or-stop-loop-recording) |
 | `updateLoopAvailability` | `PATCH /loop/availability` | `famulor update-loop-availability` | [Update personal Loop availability](https://docs.famulor.io/api-reference/famulor-loop/update-personal-loop-availability) |
 | `updateLoopDialingPreferences` | `PATCH /loop/preferences` | `famulor update-loop-dialing-preferences` | [Update personal Loop dialing preferences](https://docs.famulor.io/api-reference/famulor-loop/update-personal-loop-dialing-preferences) |
+| `updateLoopPostCallConfig` | `PATCH /loop/post-call/config` | `famulor update-loop-post-call-config` | [Update workspace Loop analysis fields](https://docs.famulor.io/api-reference/famulor-loop/update-workspace-loop-analysis-fields) |
+| `updateLoopPostCallPreferences` | `PATCH /loop/post-call` | `famulor update-loop-post-call-preferences` | [Update my Loop post-call preferences](https://docs.famulor.io/api-reference/famulor-loop/update-my-loop-post-call-preferences) |
 | `updateLoopQueue` | `PATCH /loop/queues/{id}` | `famulor update-loop-queue` | [Update a Loop call queue](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-call-queue) |
 | `updateLoopRingGroup` | `PATCH /loop/ring-groups/{id}` | `famulor update-loop-ring-group` | [Update a Loop ring group](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-ring-group) |
 | `updateLoopRoutingRule` | `PATCH /loop/routing-rules/{id}` | `famulor update-loop-routing-rule` | [Update a Loop routing rule](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-routing-rule) |

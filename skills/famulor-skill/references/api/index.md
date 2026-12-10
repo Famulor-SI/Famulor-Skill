@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-04: **611 operations across 41 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-10: **615 operations across 41 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -31,7 +31,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Carrier Connections | 12 | [Carrier Connections](carrier-connections.md) |
 | Catalog | 3 | [Catalog](catalog.md) |
 | Dashboards | 12 | [Dashboards](dashboards.md) |
-| Famulor Loop | 38 | [Famulor Loop](famulor-loop.md) |
+| Famulor Loop | 42 | [Famulor Loop](famulor-loop.md) |
 | History | 41 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
 | Knowledge Bases | 31 | [Knowledge Bases](knowledge-bases.md) |
