@@ -1,6 +1,6 @@
 # History API operations
 
-Reviewed 2026-12-11. 41 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-11. 42 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -38,6 +38,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `reorderHistoryRoutingRules` | `PUT /history/routing-rules/order` | `famulor reorder-history-routing-rules` | [Set the order of a rule set](https://docs.famulor.io/api-reference/history/set-the-order-of-a-rule-set) |
 | `reorderHistorySlaPolicies` | `PUT /history/sla-policies/order` | `famulor reorder-history-sla-policies` | [Set the order of the SLA policies](https://docs.famulor.io/api-reference/history/set-the-order-of-the-sla-policies) |
 | `replyToHistoryConversation` | `POST /history/reply` | `famulor reply-to-history-conversation` | [Reply to a conversation](https://docs.famulor.io/api-reference/introduction) |
+| `resetLoopHistoryCategories` | `DELETE /history/categories` | `famulor reset-loop-history-categories` | [Reset Loop categories to the workspace default](https://docs.famulor.io/api-reference/history/reset-loop-categories-to-the-workspace-default) |
 | `runHistoryActions` | `POST /history/actions` | `famulor run-history-actions` | [Run history actions on any channel](https://docs.famulor.io/api-reference/history/run-history-actions-on-any-channel) |
 | `testHistoryRouting` | `POST /history/routing-rules/test` | `famulor test-history-routing` | [Test routing](https://docs.famulor.io/api-reference/history/test-routing) |
 | `updateBusinessHours` | `PUT /business-hours` | `famulor update-business-hours` | [Set the workspace business hours](https://docs.famulor.io/api-reference/history/set-the-workspace-business-hours) |

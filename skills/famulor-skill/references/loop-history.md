@@ -75,7 +75,7 @@ famulor request-loop-call-transcription 00000000-0000-4000-8000-000000000001 --r
 
 ## Assign a follow-up
 
-Use `get_history_triage` with `{"kind":"loop","id":"CALL_ID"}` or `GET /history/triage/loop/{id}`. Loop triage also requires `calls:read` for reads or `calls:write` for changes. Respect Inbox category restrictions. Review the current status, activity and any Milian suggestions. A suggestion is not evidence of an assignment. When automatic triage is enabled, a completed transcript can trigger analysis. Use the app to run Milian manually or review a pending suggestion.
+Use `get_history_triage` with `{"kind":"loop","id":"CALL_ID"}` or `GET /history/triage/loop/{id}`. Loop triage also requires `calls:read` for reads or `calls:write` for changes. Respect Inbox category restrictions. Review the current status, activity and any Milian suggestions. A suggestion is not evidence of an assignment. When automatic Loop triage is enabled, Milian can sort the call once its transcript, summary and configured fields are ready. Use the app to run Milian manually or review a pending suggestion.
 
 Resolve the requested teammate with `list_team_members` and verify their user ID appears in `assignable_user_ids`. Resolve the workspace group with `list_workspace_groups`. Loop ring groups control call routing and have separate IDs. Assigning a person or group grants no additional access to recordings, transcripts or notes.
 
@@ -86,6 +86,14 @@ famulor update-history-triage loop CALL_ID --assignee-id USER_ID --group-id GROU
 ```
 
 Read the entry again after saving. Use `add_history_comment` for a requested internal note. Report assignment separately from any actual callback. Placing a call requires separate authorization.
+
+### Configure automatic Loop triage
+
+Workspace owners and admins can manage **Triage new Loop calls** under **Settings → Data → Triage**. It is independent of the setting for assistant conversations. For a recording that can be transcribed, Loop can route and triage after the transcript, summary and configured fields are ready. Keep the existing recording policy and permissions in place.
+
+Read `get_history_triage_settings` before updating it. Use `update_history_triage_settings` with `{"loop_triage_enabled":true}` or `famulor update-history-triage-settings --loop-triage-enabled true` to change only Loop. These settings use workspace admin authorization with `settings:read` and `settings:write`.
+
+Create an Inbox category or History routing rule with `loop_only: true` and omit the assistant ID. The workspace defaults apply when Loop has no set of its own. Use `list_history_routing_fields` with `{"scope":"loop"}` and test a sample with `test_history_routing` using `"kind":"loop"`. These rules handle the recorded conversation in History. The telephone routing rules under the Loop numbers settings control how a call connects.
 
 ## Reuse a team group
 
