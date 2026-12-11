@@ -354,6 +354,8 @@ Do not ask all channels to “speak” email addresses or punctuation. Written c
 
 Use operation-specific IDs and parameters from the schema. Messaging detail currently includes up to 500 messages in chronological order and temporary media links. A capped result is not proof of complete unlimited history; refresh the detail when a media link expires. Native email detail and connected mailbox messaging detail are different records.
 
+For outbound email and appointment emails in History, inspect the envelope icon by the thread or read optional `messages[].delivery` using the email detail tools above. `accepted` indicates the sending service accepted the message. `delivered` indicates the recipient’s mail server accepted it. Inbox or spam placement remains unknown. Report only the provided recipient-side reason for failures. An absent receipt leaves delivery unconfirmed.
+
 Use `reply_to_conversation` / `POST /api/v1/history/reply` / `famulor reply-to-history-conversation` / `client.api.replyToHistoryConversation` only when the user requested the actual human reply. It sends to a customer and pauses AI; it is not a preview or a read-only debugging operation.
 
 ## Acceptance checklist
