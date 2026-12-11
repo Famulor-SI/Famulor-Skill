@@ -1,6 +1,6 @@
 # Famulor Loop API operations
 
-Reviewed 2026-12-11. 46 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-11. 48 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -19,6 +19,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getLoop` | `GET /loop` | `famulor get-loop` | [Get Famulor Loop access and settings](https://docs.famulor.io/api-reference/famulor-loop/get-famulor-loop-access-and-settings) |
 | `getLoopAvailability` | `GET /loop/availability` | `famulor get-loop-availability` | [Get personal Loop availability](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-availability) |
 | `getLoopCall` | `GET /loop/calls/{id}` | `famulor get-loop-call` | [Get a Loop call](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call) |
+| `getLoopCallTranscription` | `GET /loop/calls/{id}/transcription` | `famulor get-loop-call-transcription` | [Get Loop call transcription status](https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-transcription-status) |
 | `getLoopDialingPreferences` | `GET /loop/preferences` | `famulor get-loop-dialing-preferences` | [Get personal Loop dialing preferences](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-dialing-preferences) |
 | `getLoopMemberAvailability` | `GET /loop/members/{id}/availability` | `famulor get-loop-member-availability` | [Get availability for a Loop member](https://docs.famulor.io/api-reference/famulor-loop/get-availability-for-a-loop-member) |
 | `getLoopNumberRoute` | `GET /loop/number-routes/{id}` | `famulor get-loop-number-route` | [Get a Loop phone number route](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-phone-number-route) |
@@ -40,6 +41,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listLoopRingGroups` | `GET /loop/ring-groups` | `famulor list-loop-ring-groups` | [List Loop ring groups](https://docs.famulor.io/api-reference/famulor-loop/list-loop-ring-groups) |
 | `listLoopRoutingRules` | `GET /loop/routing-rules` | `famulor list-loop-routing-rules` | [List Loop routing rules](https://docs.famulor.io/api-reference/famulor-loop/list-loop-routing-rules) |
 | `renameLoopDevice` | `PATCH /loop/devices/{id}` | `famulor rename-loop-device` | [Rename a personal Loop device](https://docs.famulor.io/api-reference/famulor-loop/rename-a-personal-loop-device) |
+| `requestLoopCallTranscription` | `POST /loop/calls/{id}/transcription` | `famulor request-loop-call-transcription` | [Start or repeat Loop call transcription](https://docs.famulor.io/api-reference/famulor-loop/start-or-repeat-loop-call-transcription) |
 | `revokeLoopDevice` | `DELETE /loop/devices/{id}` | `famulor revoke-loop-device` | [Revoke a personal Loop device](https://docs.famulor.io/api-reference/famulor-loop/revoke-a-personal-loop-device) |
 | `setLoopNumberRoute` | `PUT /loop/number-routes/{id}` | `famulor set-loop-number-route` | [Set a Loop phone number route](https://docs.famulor.io/api-reference/famulor-loop/set-a-loop-phone-number-route) |
 | `setLoopPresence` | `PATCH /loop/presence` | `famulor set-loop-presence` | [Set personal Loop presence](https://docs.famulor.io/api-reference/famulor-loop/set-personal-loop-presence) |

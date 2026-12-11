@@ -28,9 +28,9 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 620)
-        self.assertEqual(len({op["operationId"] for op in operations}), 620)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 620)
+        self.assertEqual(len(operations), 622)
+        self.assertEqual(len({op["operationId"] for op in operations}), 622)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 622)
         self.assertEqual(len({op["group"] for op in operations}), 41)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
@@ -58,6 +58,15 @@ class PublicCatalogTests(unittest.TestCase):
             kind = next(p for p in triage["cli"]["parameters"] if p["name"] == "kind")
             self.assertIn("loop", kind["enum"])
             self.assertIn("famulor " + triage["cli"]["command"] + " loop", guide)
+        for action, method in (("get", "GET"), ("request", "POST")):
+            op = operations[action + "LoopCallTranscription"]
+            self.assertEqual((op["method"], op["path"]), (method, "/loop/calls/{id}/transcription"))
+            self.assertIn(action + "_loop_call_transcription", telephony)
+            for term in (action + "_loop_call_transcription", "famulor " + op["cli"]["command"], op["sdkMethod"]):
+                self.assertIn(term, guide)
+        self.assertEqual({f["name"] for f in op["cli"]["bodyFields"] if f["required"]}, {"request_id", "expected_generation"})
+        for term in ("can_transcribe", "estimated_credits", "same request ID", "previous transcript"):
+            self.assertIn(term, guide)
         for term in ("get_loop_call", "recording_id", "assignable_user_ids", "loop.call.completed"):
             self.assertIn(term, guide)
 
