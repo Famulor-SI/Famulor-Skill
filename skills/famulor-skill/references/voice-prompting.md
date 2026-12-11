@@ -36,7 +36,7 @@ If the result is uncertain, check status before attempting the write again.
 
 Replace the bracketed labels with the assigned callable names before saving. Tool descriptions and parameter schemas should carry the exact formats, required values and limits. The prompt provides decision context; it should not duplicate an entire API schema.
 
-Avoid a text-only promise followed by waiting for the caller to say “okay” when the requested action is already authorized and ready. Invoke the action and describe its actual outcome. If a tool supplies its own hold or transfer announcement, avoid prompting an additional announcement that will play twice.
+Avoid a text-only promise followed by waiting for the caller to say “okay” when the requested action is already authorized and ready. Invoke the action and describe its actual outcome. If a tool supplies its own hold or transfer announcement, avoid prompting an additional announcement that will play twice. During warm transfer, the assistant’s ambience and thinking sounds pause while the selected hold music plays or the caller waits in silence. If the assistant takes the call back, its normal audio settings apply again.
 
 A spoken interruption changes the conversation; it does not reliably undo an external write. If the caller corrects a booking while it is running, inspect the result before making a second booking or claiming cancellation. An unavailable tool should lead to a truthful fallback, not a guessed success.
 
