@@ -98,3 +98,13 @@ To call a team together, in the Loop phone open **Contacts → Team** and choose
 ## React to completion
 
 For an authorized workflow, choose `loop.call.completed`. An automation can filter by direction, membership ID or ring group ID. A signed webhook subscription must explicitly include the event. Review the destination and permission to send conversation data before enabling delivery. Verify the signature and deduplicate by `data.call_id` within the workspace. Check `data.post_call.status` before reading fields because final events also cover failed or unavailable analysis. Use synthetic sample data to check mappings before live delivery.
+
+## Resend signed webhooks for one Loop call
+
+With explicit approval and workspace admin access, use `run_history_actions` with `action: "resend_webhook"`, `kind: "loop"` and one verified call ID in `ids`. The API route is `POST /history/actions` and uses `calls:write` plus `loop:read`. It resends the current result to the signed subscriptions eligible for that call and still active. The action does not restart automations. Check the per-call outcome before reporting success, and check delivery before retrying an ambiguous response.
+
+```bash
+famulor run-history-actions --kind loop --action resend_webhook --ids '["00000000-0000-4000-8000-000000000001"]' --dry-run
+```
+
+With the TypeScript SDK, call `client.api.runHistoryActions({ body: { kind: "loop", action: "resend_webhook", ids: [id] } })` for the same authorized call.

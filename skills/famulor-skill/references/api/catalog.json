@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-11",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "ca364741f96fa807d21f305441b8908d37efb48fa61c9b25bf4d749ee3c36399",
+  "openapiSha256": "f01efaf61eca87d7a3b1140a1cb46a0d0e90e53f443b9bcf85b9f68f1ea22655",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -39977,7 +39977,8 @@
             "enum": [
               "call",
               "messaging",
-              "email"
+              "email",
+              "loop"
             ]
           },
           {
@@ -40027,7 +40028,8 @@
                 "enum": [
                   "call",
                   "messaging",
-                  "email"
+                  "email",
+                  "loop"
                 ],
                 "type": "string"
               }
