@@ -319,6 +319,8 @@ For native Famulor email, generate plain-text **body content**. Do not output `S
 
 Connected Gmail/Outlook/Zoho Mail/AgentMail channels use their connector's delivery behavior. Check watched folders or inboxes and, where available, **Draft** versus **Send** before promising delivery. A saved draft remains unsent. A send accepted by the service is not proof that it reached the recipient's inbox.
 
+For Outlook, select **Inbox only** or a specific folder in the signed-in mailbox. Check the displayed mailbox address and open and save an existing Outlook connection if it reports that incoming messages are off. Verify with a new test mail from a separate address. Confirm it appears in History and check Outlook Drafts in **Draft** mode or the sender's inbox in automatic **Send** mode.
+
 Mailbox and ticket imports can cause real replies to existing items. Select a backlog import only when that outreach is intended; for an ordinary setup, prefer new messages only. A general request to connect an account does not authorize replying to its entire historical backlog.
 
 The current attachment reply path can use available voice-note transcripts and image descriptions. It does not imply that arbitrary PDFs, spreadsheets, archives, or linked files in an email have been read. Do not promise an outbound attachment from an automatic email reply unless the exact action supports and returns it. A supported **human** attachment reply is a different operation.
