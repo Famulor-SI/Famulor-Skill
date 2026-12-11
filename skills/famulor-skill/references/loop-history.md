@@ -20,7 +20,11 @@ Recording and transcription can consume workspace credits. Confirm the intended 
 
 Paths are relative to the [public API base](api-and-sdk.md). Read the effective `recording.mode` and `transcription.enabled`. Only change the preference when `transcription.editable` is true. A fixed `always` or `never` policy controls that feature. Setting `{"transcription_enabled":true}` does not start recording or reprocess old calls.
 
-In Settings, a workspace owner or administrator opens **Famulor Loop → Extensions → … → Settings** for a member. The key locks personal changes to transcription, working hours, unavailable forwarding and the Recall calendar. A lock-only request preserves the values. The user reaches the same personal settings through the gear icon on the Loop phone. Group assignments in the dialog use the existing workspace groups and preserve category access.
+Workspace admins can turn on automatic recording under **Famulor Loop → After the call → Recording**. If policy permits, you can also start recording during a call. For Loop calls, Triage needs a recording and does not start one.
+
+Use the gear icon on the Loop phone to manage your personal transcription preference. Workspace owners and admins manage it for a member under **Famulor Loop → Extensions → … → Settings**. The key locks personal changes to transcription, working hours, unavailable forwarding and the Recall calendar. A lock-only request preserves the values. Group assignments in the dialog use the existing workspace groups and preserve category access.
+
+When automatic Triage is available and enabled for the workspace, Loop transcribes eligible new recordings using workspace credits, even if the member’s personal preference is off. Members cannot change that preference while Triage is active. Platform policy still applies, and an extension locked with transcription off stays off. Milian can analyze the call once the transcript is ready.
 
 Workspace owners and admins can define up to 30 fields. Read and merge the existing list before submitting the **complete** `fields` array. An empty array removes all custom fields. Use a unique name, a type and a concrete extraction instruction. For an enum, include the allowed choices.
 
@@ -75,7 +79,7 @@ famulor request-loop-call-transcription 00000000-0000-4000-8000-000000000001 --r
 
 ## Assign a follow-up
 
-Use `get_history_triage` with `{"kind":"loop","id":"CALL_ID"}` or `GET /history/triage/loop/{id}`. Loop triage also requires `calls:read` for reads or `calls:write` for changes. Respect Inbox category restrictions. Review the current status, activity and any Milian suggestions. A suggestion is not evidence of an assignment. When automatic triage is enabled, a completed transcript can trigger analysis. Use the app to run Milian manually or review a pending suggestion.
+Use `get_history_triage` with `{"kind":"loop","id":"CALL_ID"}` or `GET /history/triage/loop/{id}`. Loop triage also requires `calls:read` for reads or `calls:write` for changes. Respect Inbox category restrictions. Review the current status, activity and any Milian suggestions. A suggestion is not evidence of an assignment. Use the app to run Milian manually or review a pending suggestion.
 
 Resolve the requested teammate with `list_team_members` and verify their user ID appears in `assignable_user_ids`. Resolve the workspace group with `list_workspace_groups`. Loop ring groups control call routing and have separate IDs. Assigning a person or group grants no additional access to recordings, transcripts or notes.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.22 · 2026-12-11
+
+- Explain where to manage Loop recording and personal transcription, when automatic Triage uses workspace credits for transcription and which restrictions still apply.
+
 ## 2.8.21 · 2026-12-11
 
 - Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.
