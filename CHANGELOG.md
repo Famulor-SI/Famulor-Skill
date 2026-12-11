@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.21 · 2026-12-11
+
+- Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.
+- Refresh all 620 MCP tools and 622 REST operations with their CLI and SDK mappings.
+
 ## 2.8.20 · 2026-12-11
 
 - Document Loop transcription preferences, workspace analysis fields, timestamped call review and team triage. Include consent, access checks and dry-run examples.

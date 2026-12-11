@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-11",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "81f9e71bcf2a2971ca8de128a2513ecc7027dacf6e04808be439685f07713ae1",
+  "openapiSha256": "ca364741f96fa807d21f305441b8908d37efb48fa61c9b25bf4d749ee3c36399",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -19140,6 +19140,91 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getLoopCallTranscription",
+      "method": "GET",
+      "path": "/loop/calls/{id}/transcription",
+      "group": "Famulor Loop",
+      "summary": "Get Loop call transcription status",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-transcription-status",
+      "cli": {
+        "command": "get-loop-call-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "personal",
+              "workspace"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopCallTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "personal",
+              "workspace"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getLoopDialingPreferences",
       "method": "GET",
       "path": "/loop/preferences",
@@ -38183,6 +38268,126 @@
           "application/json"
         ],
         "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "requestLoopCallTranscription",
+      "method": "POST",
+      "path": "/loop/calls/{id}/transcription",
+      "group": "Famulor Loop",
+      "summary": "Start or repeat Loop call transcription",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/start-or-repeat-loop-call-transcription",
+      "cli": {
+        "command": "request-loop-call-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "personal",
+              "workspace"
+            ]
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "request_id",
+            "flag": "--request-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "expected_generation",
+            "flag": "--expected-generation",
+            "required": true,
+            "type": "integer"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.requestLoopCallTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "personal",
+              "workspace"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "request_id",
+              "expected_generation"
+            ],
+            "type": "object",
+            "properties": {
+              "expected_generation": {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "request_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "202": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [],
+        "422": [],
         "429": [
           "application/json"
         ],

@@ -57,6 +57,22 @@ const callbackRequested = result?.status === "completed"
   && result.fields?.callback_requested === true
 ```
 
+## Start or repeat transcription for one call
+
+Automatic transcription can start once a human Loop call has ended and its recording is ready. For a retained recording, a person with write access can also request a single transcript and summary without changing anyone’s future recording or transcription preferences. Voicemail and assistant recordings are separate. Respect retention limits and any administrator lock.
+
+1. Read `get_loop_call_transcription` with `{"call_id":"CALL_ID","scope":"personal"}` or `GET /loop/calls/{id}/transcription`. The SDK equivalent is `client.api.getLoopCallTranscription({ path: { id } })`. Check `can_transcribe`, `generation`, `has_transcript` and `estimated_credits`. If a run is processing, wait for it. If the action is unavailable, leave the settings unchanged.
+2. Confirm the target call, consent and estimated workspace credits with the user. A missing estimate means the price is unknown. A new transcription can incur another charge. Ask for explicit approval before submitting.
+3. For the approved run, generate a fresh UUID as `request_id` and pass the generation you just read as `expected_generation`. Use `request_loop_call_transcription` with those fields and `call_id`, or `POST /loop/calls/{id}/transcription`. For the SDK, use `client.api.requestLoopCallTranscription({ path: { id }, body: { request_id, expected_generation } })`. Keep the same scope throughout.
+4. Retry an uncertain submission with the same request ID and generation. If the generation changed, read the status again before taking any further action. A queued request is still in progress. When it completes, use `get_loop_call` to review the result. The previous transcript stays visible during a rerun and survives a failed attempt. A rerun does not replay completion events or repeat automatic triage.
+
+This CLI preview uses a synthetic call ID and assumes the status check returned generation zero. Replace both values with the verified ones and use a fresh request UUID for a new run.
+
+```bash
+famulor get-loop-call-transcription 00000000-0000-4000-8000-000000000001
+famulor request-loop-call-transcription 00000000-0000-4000-8000-000000000001 --request-id 00000000-0000-4000-8000-000000000002 --expected-generation 0 --dry-run
+```
+
 ## Assign a follow-up
 
 Use `get_history_triage` with `{"kind":"loop","id":"CALL_ID"}` or `GET /history/triage/loop/{id}`. Loop triage also requires `calls:read` for reads or `calls:write` for changes. Respect Inbox category restrictions. Review the current status, activity and any Milian suggestions. A suggestion is not evidence of an assignment. When automatic triage is enabled, a completed transcript can trigger analysis. Use the app to run Milian manually or review a pending suggestion.
