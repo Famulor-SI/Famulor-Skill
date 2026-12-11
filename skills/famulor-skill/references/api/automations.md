@@ -1,6 +1,6 @@
 # Automations API operations
 
-Reviewed 2026-12-04. 44 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-11. 44 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -27,7 +27,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getAutomationRun` | `GET /automations/{id}/runs/{runId}` | `famulor get-automation-run` | [Get automation run](https://docs.famulor.io/api-reference/automations/get-automation-run) |
 | `getAutomationShare` | `GET /automations/{id}/share` | `famulor get-automation-share` | [Get automation share link](https://docs.famulor.io/api-reference/introduction) |
 | `getAutomationTemplate` | `GET /automation-templates/{slug}` | `famulor get-automation-template` | [Get automation template](https://docs.famulor.io/api-reference/introduction) |
-| `getAutomationTriggerTestData` | `POST /automations/trigger-test-data` | `famulor get-automation-trigger-test-data` | [Preview or capture conversation trigger data](https://docs.famulor.io/api-reference/introduction) |
+| `getAutomationTriggerTestData` | `POST /automations/trigger-test-data` | `famulor get-automation-trigger-test-data` | [Preview conversation and Loop trigger data](https://docs.famulor.io/api-reference/introduction) |
 | `getCrmSync` | `GET /crm-syncs/{id}` | `famulor get-crm-sync` | [Get CRM sync](https://docs.famulor.io/api-reference/automations/get-crm-sync) |
 | `importAutomation` | `POST /automations/import` | `famulor import-automation` | [Import automation](https://docs.famulor.io/api-reference/introduction) |
 | `importAutomationConnection` | `POST /automations/connections/import` | `famulor import-automation-connection` | [Import Agent Tool connection](https://docs.famulor.io/api-reference/automations/import-agent-tool-connection) |

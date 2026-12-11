@@ -70,7 +70,8 @@ See the [step-by-step guide](docs/installation.md) for prerequisites, exact comm
 - Channel-specific assistant design, voice prompting, messaging, campaign sequence and evaluation guides grounded in Famulor's implementation.
 - Adaptable prompts for reception, booking, qualification, WhatsApp, website chat and email.
 - Four complete demo-inspired assistant designs, with expected conversations, failure paths and a model deliverable.
-- **609 MCP tools in 14 groups** and **611 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **4 December 2026**.
+- [Loop history and triage](skills/famulor-skill/references/loop-history.md) covers transcription, workspace analysis fields and follow-up assignment.
+- **618 MCP tools in 14 groups** and **620 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **11 December 2026**.
 - An offline operation lookup, deterministic catalog generation and package validation.
 - Portable Agent Skills plus Claude Code, Cursor and Gemini packaging; a separate restricted Claude Store package.
 - Versioned ZIP and `.skill` downloads with SHA-256 checksums.

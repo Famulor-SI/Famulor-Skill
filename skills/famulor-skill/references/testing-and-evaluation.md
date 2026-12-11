@@ -67,6 +67,10 @@ Response timings describe different stages. Do not sum overlapping recognition, 
 
 If an outbound call fails before dialing, read `get_call` (or `famulor get-call <call-id>`) and the originating automation step when applicable. **Destination not enabled** (`carrier_rate_missing`) means Famulor stopped the call before dialing because no rate was available. Contact support to check whether calls to that destination can be enabled. For `insufficient_credits`, check the workspace's available balance before advising a top-up.
 
+## Loop history and triage
+
+Use a consented test recording or synthetic fixtures for [Loop history](loop-history.md). Check that timestamps open the corresponding recording when the call has several segments. Verify the summary and fields against the actual exchange. In a missed-ring fixture, a team member who neither owns nor joined the call and lacks workspace access must receive no playback link, transcript or triage detail. Verify an authorized assignment by reading the entry again. Never run a paid analysis solely to check the interface.
+
 ## Report precisely
 
 ```text

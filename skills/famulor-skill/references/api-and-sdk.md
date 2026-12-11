@@ -4,7 +4,7 @@ Use the interface already connected to the user's workspace. MCP fits interactiv
 
 ## Find any endpoint
 
-The [complete operation index](api/index.md) covers **535 public REST operations across 40 areas**, reviewed on 2026-11-12. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
+The [complete operation index](api/index.md) covers **620 public REST operations across 41 areas**, reviewed on 2026-12-11. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
 
 For exact request shapes without loading the entire catalog:
 
@@ -17,6 +17,8 @@ python3 skills/famulor-skill/scripts/find-operation.py update-whatsapp-sender-pr
 From an installed skill folder, shorten the path to `scripts/find-operation.py`. Output includes path/query/header parameters, required fields, type and enum constraints, request content types, actual CLI flags, response status/media types and only the reachable schema definitions. This is a dated discovery aid, not a validator. Business rules and permissions remain enforced by the server. Check the [current API reference](https://docs.famulor.io/api-reference/introduction), live MCP schema or installed client help before execution. Request examples, default values, descriptive prose and response property schemas are intentionally absent from the bundled JSON.
 
 Do not infer MCP arguments from REST parameters or convert an SDK method into a tool name. For example, an action endpoint may correspond to several MCP tools. Discover the tool's actual input schema.
+
+For a worked example of a user-owned credential, see [Loop history and triage](loop-history.md). It follows a recorded call from personal transcription preferences through workspace field extraction and team assignment.
 
 ## Connect to the correct workspace
 
@@ -59,7 +61,7 @@ Replace `ASSISTANT_ID` with an ID returned by the current workspace. File input 
 
 `--dry-run` sends no API request. It can still print sensitive request-body content, so inspect output privately and avoid sharing it unredacted. Some destructive commands require `--yes` in automation; the flag supplies client confirmation, not user authorization. Outbound calls and campaign starts can execute without an interactive prompt, so do not rely on the CLI to decide whether outreach was requested.
 
-Use `--all` for supported paginated lists, `--output jsonl` for pipelines and `--output-file` for binary output. Four browser-oriented operations are deliberately hidden from the normal command interface in this snapshot; their index entries identify a browser/raw-API route instead of advertising a direct command. Read [the CLI guide](https://docs.famulor.io/cli/overview) for profiles, output and login details.
+Use `--all` for supported paginated lists, `--output jsonl` for pipelines and `--output-file` for binary output. Two browser-oriented operations are deliberately hidden from the normal command interface in this snapshot; their index entries identify a browser/raw-API route instead of advertising a direct command. Read [the CLI guide](https://docs.famulor.io/cli/overview) for profiles, output and login details.
 
 ## TypeScript SDK workflow
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.20 · 2026-12-11
+
+- Document Loop transcription preferences, workspace analysis fields, timestamped call review and team triage. Include consent, access checks and dry-run examples.
+- Document Loop history filters, member settings and the admin key lock, team group shortcuts and conference calling.
+- Refresh the public references to 618 MCP tools and 620 REST operations, including the Loop completion event.
+
 ## 2.8.19 · 2026-12-09
 
 - New guide **Privacy and data processing**: roles, where to request the DPA (**Settings → Legal**), Trust Center, AI region, no training, zero data retention on Famulor's managed voice AI infrastructure (directly connected providers keep their own terms), retention, breach and sub-processor notices. It is not legal advice.
