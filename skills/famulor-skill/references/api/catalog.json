@@ -2,10 +2,72 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-11",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "ca364741f96fa807d21f305441b8908d37efb48fa61c9b25bf4d749ee3c36399",
+  "openapiSha256": "40fa0fbafb1fa7e98d761e784d8b74f6b7fe8edf74e93a910e76b7f28c44fbe7",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
+    {
+      "operationId": "acceptPartnerLead",
+      "method": "POST",
+      "path": "/partner/leads/{id}/accept",
+      "group": "Partner Program",
+      "summary": "Accept partner customer request",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "accept-partner-lead",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.acceptPartnerLead",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
     {
       "operationId": "actOnLoopRecall",
       "method": "POST",
@@ -6995,6 +7057,12 @@
             "required": true,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -7023,6 +7091,9 @@
                 "items": {
                   "$ref": "#/components/schemas/HistoryCategoryInput"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -7124,6 +7195,12 @@
               "urgent"
             ],
             "nullable": true
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -10703,6 +10780,68 @@
           "application/json"
         ],
         "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "declinePartnerLead",
+      "method": "POST",
+      "path": "/partner/leads/{id}/decline",
+      "group": "Partner Program",
+      "summary": "Decline partner customer request",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "decline-partner-lead",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.declinePartnerLead",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "401": [
@@ -20055,6 +20194,47 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getPartnerSummary",
+      "method": "GET",
+      "path": "/partner",
+      "group": "Partner Program",
+      "summary": "Get partner summary",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/get-partner-summary",
+      "cli": {
+        "command": "get-partner-summary",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getPartnerSummary",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getPaymentStatus",
       "method": "GET",
       "path": "/billing/payment-status",
@@ -28345,6 +28525,16 @@
             "flag": "--assistant-id",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
           }
         ],
         "bodyFields": []
@@ -28357,6 +28547,17 @@
           "required": false,
           "schema": {
             "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
             "type": "string"
           }
         }
@@ -30573,6 +30774,263 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerCustomers",
+      "method": "GET",
+      "path": "/partner/customers",
+      "group": "Partner Program",
+      "summary": "List partner customers",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-customers",
+      "cli": {
+        "command": "list-partner-customers",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "flag": "--status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "prepared",
+              "transferred",
+              "paying",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerCustomers",
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "prepared",
+              "transferred",
+              "paying",
+              "cancelled"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerLeads",
+      "method": "GET",
+      "path": "/partner/leads",
+      "group": "Partner Program",
+      "summary": "List partner customer requests",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "list-partner-leads",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerLeads",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerLedger",
+      "method": "GET",
+      "path": "/partner/ledger",
+      "group": "Partner Program",
+      "summary": "List partner commission ledger",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-commission-ledger",
+      "cli": {
+        "command": "list-partner-ledger",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "currency",
+            "in": "query",
+            "flag": "--currency",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerLedger",
+      "parameters": [
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerPayouts",
+      "method": "GET",
+      "path": "/partner/payouts",
+      "group": "Partner Program",
+      "summary": "List partner payouts",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-payouts",
+      "cli": {
+        "command": "list-partner-payouts",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerPayouts",
+      "parameters": [
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ],
         "429": [
@@ -36741,6 +37199,12 @@
             "required": true,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -36768,6 +37232,9 @@
                   "format": "uuid",
                   "type": "string"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -38466,6 +38933,87 @@
       "binaryResponse": false
     },
     {
+      "operationId": "requestPartnerPayout",
+      "method": "POST",
+      "path": "/partner/payouts",
+      "group": "Partner Program",
+      "summary": "Request partner payout",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/request-partner-payout",
+      "cli": {
+        "command": "request-partner-payout",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "flag": "--idempotency-key",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "idempotency_key",
+            "flag": "--body-idempotency-key",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.requestPartnerPayout",
+      "parameters": [
+        {
+          "name": "Idempotency-Key",
+          "in": "header",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "rescheduleBooking",
       "method": "POST",
       "path": "/bookings/{id}/reschedule",
@@ -38554,6 +39102,70 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resetLoopHistoryCategories",
+      "method": "DELETE",
+      "path": "/history/categories",
+      "group": "History",
+      "summary": "Reset Loop categories to the workspace default",
+      "documentation": "https://docs.famulor.io/api-reference/history/reset-loop-categories-to-the-workspace-default",
+      "cli": {
+        "command": "reset-loop-history-categories",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resetLoopHistoryCategories",
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ]
       },
@@ -39977,7 +40589,8 @@
             "enum": [
               "call",
               "messaging",
-              "email"
+              "email",
+              "loop"
             ]
           },
           {
@@ -40027,7 +40640,8 @@
                 "enum": [
                   "call",
                   "messaging",
-                  "email"
+                  "email",
+                  "loop"
                 ],
                 "type": "string"
               }
@@ -49434,6 +50048,12 @@
               "group",
               "person"
             ]
+          },
+          {
+            "name": "loop_triage_enabled",
+            "flag": "--loop-triage-enabled",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -59666,6 +60286,9 @@
           "format": "uuid",
           "type": "string"
         },
+        "loop_only": {
+          "type": "boolean"
+        },
         "match": {
           "enum": [
             "all",
@@ -59998,6 +60621,9 @@
           "maximum": 99,
           "minimum": 50,
           "type": "integer"
+        },
+        "loop_triage_enabled": {
+          "type": "boolean"
         },
         "may_change": {
           "type": "object",
@@ -63226,7 +63852,8 @@
           "enum": [
             "email",
             "messaging",
-            "call"
+            "call",
+            "loop"
           ],
           "type": "string"
         },

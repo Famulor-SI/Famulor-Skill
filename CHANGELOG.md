@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.23 · 2026-12-11
+
+- Configure automatic Loop triage, a dedicated Inbox category set and rules that route completed Loop calls in History.
+- Refresh the public API, MCP, CLI and TypeScript SDK references.
+
 ## 2.8.21 · 2026-12-11
 
 - Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.
