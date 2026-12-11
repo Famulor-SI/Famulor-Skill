@@ -42,7 +42,7 @@ A spoken interruption changes the conversation; it does not reliably undo an ext
 
 ## Route and hand off deliberately
 
-Human call transfer and transfer to another assistant are different operations. Configure the real destination or target assistant, the trigger, the unavailable path and any announcement. For a warm transfer, define the concise information the receiving person needs and what to do if they cannot accept.
+Human call transfer and transfer to another assistant are different operations. Configure the real destination or target assistant, the trigger, the unavailable path and any announcement. For a warm transfer, define the concise information the receiving person needs and what to do if they cannot accept. Let the receiving person answer the transfer question after the briefing. If their reply overlaps the question, Famulor can repeat the question and wait for a fresh answer.
 
 A transfer tool can have its own hours, separate from the assistant's personal working hours. Outside those hours the tool refuses and the call continues with the assistant, including any configured outside-hours message. Do not tell the caller they are being connected when the tool has refused.
 
