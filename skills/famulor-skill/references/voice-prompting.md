@@ -36,13 +36,13 @@ If the result is uncertain, check status before attempting the write again.
 
 Replace the bracketed labels with the assigned callable names before saving. Tool descriptions and parameter schemas should carry the exact formats, required values and limits. The prompt provides decision context; it should not duplicate an entire API schema.
 
-Avoid a text-only promise followed by waiting for the caller to say “okay” when the requested action is already authorized and ready. Invoke the action and describe its actual outcome. If a tool supplies its own hold or transfer announcement, avoid prompting an additional announcement that will play twice.
+Avoid a text-only promise followed by waiting for the caller to say “okay” when the requested action is already authorized and ready. Invoke the action and describe its actual outcome. If a tool supplies its own hold or transfer announcement, avoid prompting an additional announcement that will play twice. During warm transfer, the assistant’s ambience and thinking sounds pause while the selected hold music plays or the caller waits in silence. If the assistant takes the call back, its normal audio settings apply again.
 
 A spoken interruption changes the conversation; it does not reliably undo an external write. If the caller corrects a booking while it is running, inspect the result before making a second booking or claiming cancellation. An unavailable tool should lead to a truthful fallback, not a guessed success.
 
 ## Route and hand off deliberately
 
-Human call transfer and transfer to another assistant are different operations. Configure the real destination or target assistant, the trigger, the unavailable path and any announcement. For a warm transfer, define the concise information the receiving person needs and what to do if they cannot accept.
+Human call transfer and transfer to another assistant are different operations. Configure the real destination or target assistant, the trigger, the unavailable path and any announcement. For a warm transfer, define the concise information the receiving person needs and what to do if they cannot accept. Let the receiving person answer the transfer question after the briefing. If their reply overlaps the question, Famulor can repeat the question and wait for a fresh answer.
 
 A transfer tool can have its own hours, separate from the assistant's personal working hours. Outside those hours the tool refuses and the call continues with the assistant, including any configured outside-hours message. Do not tell the caller they are being connected when the tool has refused.
 
