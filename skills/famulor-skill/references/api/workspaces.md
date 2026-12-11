@@ -1,6 +1,6 @@
 # Workspaces API operations
 
-Reviewed 2026-12-10. 14 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-11. 15 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -18,6 +18,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listWorkspaceGroups` | `GET /workspace-groups` | `famulor list-workspace-groups` | [List workspace groups](https://docs.famulor.io/api-reference/workspaces/list-workspace-groups) |
 | `listWorkspaces` | `GET /workspaces` | `famulor list-workspaces` | [List workspaces](https://docs.famulor.io/api-reference/workspaces/list-workspaces) |
 | `removeTeamMember` | `DELETE /team-members/{id}` | `famulor remove-team-member` | [Remove team member](https://docs.famulor.io/api-reference/workspaces/remove-team-member) |
+| `setTeamMemberGroups` | `PATCH /team-members/{id}/triage-access` | `famulor set-team-member-groups` | [Set the workspace groups of a member](https://docs.famulor.io/api-reference/workspaces/set-the-workspace-groups-of-a-member) |
 | `setTeamMemberTriageAccess` | `PUT /team-members/{id}/triage-access` | `famulor set-team-member-triage-access` | [Set groups and visible categories of a member](https://docs.famulor.io/api-reference/workspaces/set-groups-and-visible-categories-of-a-member) |
 | `transferWorkspaceOwnership` | `POST /workspace/transfer-ownership` | `famulor transfer-workspace-ownership` | [Transfer workspace ownership](https://docs.famulor.io/api-reference/workspaces/transfer-workspace-ownership) |
 | `updateTeamMemberRole` | `PATCH /team-members/{id}` | `famulor update-team-member-role` | [Change team member role](https://docs.famulor.io/api-reference/workspaces/change-team-member-role) |

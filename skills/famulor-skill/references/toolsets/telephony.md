@@ -2,7 +2,7 @@
 
 Phone numbers, SIP, caller IDs, routing, and verification. Connect only this group with `https://app.famulor.io/mcp?toolsets=telephony`.
 
-This 2026-12-10 snapshot covers all 78 tools assigned to `telephony` in the canonical 613-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
+This 2026-12-11 snapshot covers all 82 tools assigned to `telephony` in the canonical 618-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
 
 Toolsets limit discovery context; they do not grant access. OAuth/API scopes and workspace roles are enforced separately. The Effect column reflects MCP risk annotations: `Delete/destructive` also covers overwrites or changes that can remove data or safeguards.
 
@@ -33,6 +33,7 @@ Toolsets limit discovery context; they do not grant access. OAuth/API scopes and
 | `get_loop_availability` | Read-only | `loop:read` | Immediate | Read the authenticated member's weekly Loop schedule, effective timezone, current schedule result, optional unavailable-transfer fallback, and selected Recall appointment calendar. Requires a user-owned credential. |
 | `get_loop_call` | Read-only | `loop:read` | Immediate | Read a Loop conversation with caller names, avatars, and available recordings with playback links valid for one hour. Personal scope requires call ownership or participation; workspace scope requires owner/admin access. Includes a timestamped transcript, summary and extracted fields when available to you. A user-owned credential is required. |
 | `get_loop_dialing_preferences` | Read-only | `loop:read` | Immediate | Read the authenticated member's default country for national dial-pad numbers. Explicit international numbers and internal extensions are unchanged. Requires a user-owned credential. |
+| `get_loop_member_availability` | Read-only | `loop:read` | Immediate | Read one Loop member’s working hours, unavailable-transfer fallback and Recall calendar. Requires workspace administrator access. |
 | `get_loop_number_route` | Read-only | `loop:read` | Immediate | Get one Loop-capable phone number and its current logical destination. |
 | `get_loop_post_call_config` | Read-only | `loop:read` | Immediate | Read the workspace administrator’s analysis fields for recorded Loop calls. Requires workspace administrator access. |
 | `get_loop_post_call_preferences` | Read-only | `loop:read` | Immediate | Read your Loop recording policy and effective transcription preference. Requires a user-owned credential. |
@@ -49,9 +50,10 @@ Toolsets limit discovery context; they do not grant access. OAuth/API scopes and
 | `list_caller_ids` | Read-only | `phone_numbers:read or calls:read` | Immediate | List verified and pending outbound caller IDs for the workspace. Same as GET /api/v1/caller-ids. |
 | `list_carrier_available_numbers` | Read-only | `sip_trunks:read or calls:read` | Immediate | List the phone numbers on the connected carrier account, flagged with already_attached (attached to a different trunk/connection at the carrier) and already_imported (already on this platform). |
 | `list_carrier_connections` | Read-only | `sip_trunks:read or calls:read` | Immediate | List the account's carrier connections (BYOC number import from Twilio, Telnyx, Vonage, or Zadarma). Credentials are never returned, only a masked hint. |
-| `list_loop_calls` | Read-only | `loop:read` | Immediate | List personal Loop calls by default, including caller names and avatars. Workspace scope requires workspace owner/admin access. A user-owned credential is required. Usage is returned in minutes and credits. |
+| `list_loop_calls` | Read-only | `loop:read` | Immediate | List personal Loop calls by default, including caller names and avatars. Workspace scope requires workspace owner/admin access. A user-owned credential is required. Usage is returned in minutes and credits. Inbox filters additionally require calls:read. |
 | `list_loop_devices` | Read-only | `loop:read` | Immediate | List customer-facing metadata for the authenticated member's registered Loop devices. |
 | `list_loop_directory` | Read-only | `loop:read` | Immediate | List workspace members with their Loop status, extensions, and current availability. |
+| `list_loop_member_transcription` | Read-only | `loop:read` | Immediate | Read effective transcription settings for workspace members and see which ones can be edited. Requires workspace administrator access. |
 | `list_loop_number_routes` | Read-only | `loop:read` | Immediate | List Loop-capable purchased phone numbers and their current logical destinations. |
 | `list_loop_queues` | Read-only | `loop:read` | Immediate | List the workspace's Loop call queues and their enabled members. |
 | `list_loop_recalls` | Read-only | `loop:read` | Immediate | List Recall items assigned to the authenticated member after a missed transfer or callback request. Results never include another member's Recall items. Requires a user-owned credential. |
@@ -80,6 +82,8 @@ Toolsets limit discovery context; they do not grant access. OAuth/API scopes and
 | `update_carrier_connection` | Write/action | `sip_trunks:write or calls:write` | Immediate | Change a carrier connection's SIP region and repair the provider-side inbound route to the matching regional endpoint. |
 | `update_loop_availability` | Write/action | `loop:write` | Immediate | Replace the authenticated member's weekly Loop schedule and optionally set a disabled, cold-transfer, assistant, or existing routing-rule fallback, plus the calendar used for Recall appointments. Omit fallback or recall_appointment_calendar_id to preserve the current value. Requires a user-owned credential. |
 | `update_loop_dialing_preferences` | Write/action | `loop:write` | Immediate | Set the authenticated member's ISO country used to expand national dial-pad numbers to international format. Requires a user-owned credential. |
+| `update_loop_member_availability` | Write/action | `loop:write` | Immediate | Update one Loop member’s working hours, unavailable-transfer fallback or Recall calendar. Omitted settings are preserved. Requires workspace administrator access. |
+| `update_loop_member_transcription` | Write/action | `loop:write` | Immediate | Set transcription for one Loop member’s future recorded calls when personal choice is allowed. A workspace administrator can also lock this member’s transcription, working hours, unavailable-transfer fallback and Recall calendar. Transcription uses workspace credits. |
 | `update_loop_post_call_config` | Write/action | `loop:write` | Immediate | Set the workspace’s typed fields to extract after a recorded Loop call. Send an empty array to remove custom fields. Requires workspace administrator access. |
 | `update_loop_post_call_preferences` | Write/action | `loop:write` | Immediate | Enable or disable transcription for your future recorded Loop calls when the platform allows personal choice. Transcription uses workspace credits. Requires a user-owned credential. |
 | `update_loop_queue` | Write/action | `loop:write` | Immediate | Replace a Loop call queue's strategy, timing, overflow rule, member order, and per-member capacity. |

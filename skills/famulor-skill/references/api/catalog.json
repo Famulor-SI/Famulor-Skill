@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-10",
+  "reviewedAt": "2026-12-11",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "b05b503f860c7297148daaa634aadb0770f09a2c5662d11d0c58cd027a669be3",
+  "openapiSha256": "81f9e71bcf2a2971ca8de128a2513ecc7027dacf6e04808be439685f07713ae1",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -19181,6 +19181,68 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getLoopMemberAvailability",
+      "method": "GET",
+      "path": "/loop/members/{id}/availability",
+      "group": "Famulor Loop",
+      "summary": "Get availability for a Loop member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-availability-for-a-loop-member",
+      "cli": {
+        "command": "get-loop-member-availability",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopMemberAvailability",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getLoopNumberRoute",
       "method": "GET",
       "path": "/loop/number-routes/{id}",
@@ -29127,6 +29189,92 @@
               "personal",
               "workspace"
             ]
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "flag": "--status",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "flag": "--direction",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "inbox_status",
+            "in": "query",
+            "flag": "--inbox-status",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "flag": "--priority",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "flag": "--severity",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "flag": "--assignee",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "flag": "--date-range",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ]
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "flag": "--from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "flag": "--to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "min_duration",
+            "in": "query",
+            "flag": "--min-duration",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "max_duration",
+            "in": "query",
+            "flag": "--max-duration",
+            "required": false,
+            "type": "integer"
           }
         ],
         "bodyFields": []
@@ -29163,6 +29311,107 @@
               "workspace"
             ],
             "type": "string"
+          }
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inbox_status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "assignee",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "date_range",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "min_duration",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "max_duration",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
           }
         }
       ],
@@ -29244,6 +29493,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.listLoopDirectory",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listLoopMemberTranscription",
+      "method": "GET",
+      "path": "/loop/post-call/members",
+      "group": "Famulor Loop",
+      "summary": "List Loop transcription settings by member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/list-loop-transcription-settings-by-member",
+      "cli": {
+        "command": "list-loop-member-transcription",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listLoopMemberTranscription",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -41587,6 +41874,87 @@
       "binaryResponse": false
     },
     {
+      "operationId": "setTeamMemberGroups",
+      "method": "PATCH",
+      "path": "/team-members/{id}/triage-access",
+      "group": "Workspaces",
+      "summary": "Set the workspace groups of a member",
+      "documentation": "https://docs.famulor.io/api-reference/workspaces/set-the-workspace-groups-of-a-member",
+      "cli": {
+        "command": "set-team-member-groups",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "group_ids",
+            "flag": "--group-ids",
+            "required": true,
+            "type": "array",
+            "itemType": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.setTeamMemberGroups",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "group_ids"
+            ],
+            "type": "object",
+            "properties": {
+              "group_ids": {
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "setTeamMemberTriageAccess",
       "method": "PUT",
       "path": "/team-members/{id}/triage-access",
@@ -49525,6 +49893,185 @@
         "404": [
           "application/json"
         ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopMemberAvailability",
+      "method": "PATCH",
+      "path": "/loop/members/{id}/availability",
+      "group": "Famulor Loop",
+      "summary": "Update availability for a Loop member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-availability-for-a-loop-member",
+      "cli": {
+        "command": "update-loop-member-availability",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "schedule_enabled",
+            "flag": "--schedule-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "weekly_availability",
+            "flag": "--weekly-availability",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "timezone",
+            "flag": "--timezone",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "fallback",
+            "flag": "--fallback",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "recall_appointment_calendar_id",
+            "flag": "--recall-appointment-calendar-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopMemberAvailability",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopAvailabilityPatch"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopMemberTranscription",
+      "method": "PATCH",
+      "path": "/loop/post-call/members/{id}",
+      "group": "Famulor Loop",
+      "summary": "Update Loop transcription for a member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-loop-transcription-for-a-member",
+      "cli": {
+        "command": "update-loop-member-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "transcription_enabled",
+            "flag": "--transcription-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "settings_locked",
+            "flag": "--settings-locked",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopMemberTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopMemberTranscriptionInput"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "422": [],
         "429": [
           "application/json"
         ],
@@ -59983,6 +60530,35 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/LoopAvailabilityPatch": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "fallback": {
+          "$ref": "#/components/schemas/LoopAvailabilityFallbackInput"
+        },
+        "recall_appointment_calendar_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schedule_enabled": {
+          "type": "boolean"
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weekly_availability": {
+          "$ref": "#/components/schemas/LoopWeeklyAvailability"
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/LoopCompletedTriggerFilters": {
       "type": "object",
       "properties": {
@@ -60026,6 +60602,19 @@
         "dialing_country": {
           "pattern": "^[A-Z]{2}$",
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopMemberTranscriptionInput": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "settings_locked": {
+          "type": "boolean"
+        },
+        "transcription_enabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

@@ -13,9 +13,14 @@ Recording and transcription can consume workspace credits. Confirm the intended 
 | Target | Read | Change |
 | --- | --- | --- |
 | My preference for future recorded calls | `get_loop_post_call_preferences` or `GET /loop/post-call` | `update_loop_post_call_preferences` or `PATCH /loop/post-call` |
+| A member’s transcription and settings lock | `list_loop_member_transcription` | `update_loop_member_transcription` |
+| A member’s hours, unavailable fallback and Recall calendar | `get_loop_member_availability` | `update_loop_member_availability` |
+| A member’s team groups | `GET /team-members/{id}/triage-access` | `update_team_member_groups` |
 | Fields extracted across the workspace | `get_loop_post_call_config` or `GET /loop/post-call/config` | `update_loop_post_call_config` or `PATCH /loop/post-call/config` |
 
 Paths are relative to the [public API base](api-and-sdk.md). Read the effective `recording.mode` and `transcription.enabled`. Only change the preference when `transcription.editable` is true. A fixed `always` or `never` policy controls that feature. Setting `{"transcription_enabled":true}` does not start recording or reprocess old calls.
+
+In Settings, a workspace owner or administrator opens **Famulor Loop → Extensions → … → Settings** for a member. The key locks personal changes to transcription, working hours, unavailable forwarding and the Recall calendar. A lock-only request preserves the values. The user reaches the same personal settings through the gear icon on the Loop phone. Group assignments in the dialog use the existing workspace groups and preserve category access.
 
 Workspace owners and admins can define up to 30 fields. Read and merge the existing list before submitting the **complete** `fields` array. An empty array removes all custom fields. Use a unique name, a type and a concrete extraction instruction. For an enum, include the allowed choices.
 
@@ -36,9 +41,12 @@ famulor update-loop-post-call-config --fields '[{"name":"callback_requested","ty
 
 ```bash
 famulor list-loop-calls --scope personal --limit 5
+famulor list-loop-calls --inbox-status solved,closed --status no_answer
 famulor get-loop-call CALL_ID --scope personal
 famulor get-history-triage loop CALL_ID
 ```
+
+Loop history has its own filters. The Inbox’s **Open** and **Closed** choices are triage states. The phone status filter describes what happened to the call. For example, combine **Closed** and **No answer** to find resolved missed calls. Inbox statuses, assignee, priority and severity also require `calls:read`.
 
 With an authenticated [TypeScript SDK client](api-and-sdk.md#typescript-sdk-workflow) and an authorized `id`, read only the necessary information.
 
@@ -62,6 +70,10 @@ famulor update-history-triage loop CALL_ID --assignee-id USER_ID --group-id GROU
 ```
 
 Read the entry again after saving. Use `add_history_comment` for a requested internal note. Report assignment separately from any actual callback. Placing a call requires separate authorization.
+
+## Reuse a team group
+
+To call a team together, in the Loop phone open **Contacts → Team** and choose **Start conference** for the group. Reachable members join the same conversation. Connected call legs and conference time use workspace credits. In **Groups & Queues → Ring groups**, import a team group into a draft to use it for inbound routing. Review the copied members before saving. The saved ring group has its own settings.
 
 ## React to completion
 

@@ -1,9 +1,10 @@
 # Changelog
 
-## 2.8.20 · 2026-12-10
+## 2.8.20 · 2026-12-11
 
 - Document Loop transcription preferences, workspace analysis fields, timestamped call review and team triage. Include consent, access checks and dry-run examples.
-- Refresh the public references to 613 MCP tools and 615 REST operations, including the Loop completion event.
+- Document Loop history filters, member settings and the admin key lock, team group shortcuts and conference calling.
+- Refresh the public references to 618 MCP tools and 620 REST operations, including the Loop completion event.
 
 ## 2.8.19 · 2026-12-09
 

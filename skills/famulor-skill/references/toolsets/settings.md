@@ -2,7 +2,7 @@
 
 Account, workspaces, API keys, retention, memory, domains, and sessions. Connect only this group with `https://app.famulor.io/mcp?toolsets=settings`.
 
-This 2026-12-10 snapshot covers all 53 tools assigned to `settings` in the canonical 613-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
+This 2026-12-11 snapshot covers all 54 tools assigned to `settings` in the canonical 618-tool registry. The live MCP `tools/list` response is authoritative for arguments, current availability, annotations, and plan or role gating. Never invent fields from this catalog.
 
 Toolsets limit discovery context; they do not grant access. OAuth/API scopes and workspace roles are enforced separately. The Effect column reflects MCP risk annotations: `Delete/destructive` also covers overwrites or changes that can remove data or safeguards.
 
@@ -59,6 +59,7 @@ Toolsets limit discovery context; they do not grant access. OAuth/API scopes and
 | `update_marketing_integrations` | Write/action | `settings:write or assistants:write` | Immediate | Merge marketing pixel IDs and optional conversion-API secrets for this white-label domain. Omit a secret to keep the stored value. Requires white-label access. Never send platform pixels to a customer domain. |
 | `update_memory_settings` | Write/action | `settings:write or assistants:write` | Immediate | Update consent-aware cross-channel customer-memory defaults. Assistants with memory_mode 'inherit' follow memory_enabled_default; 'on'/'off' override it per assistant (update_assistant). |
 | `update_retention_settings` | Delete/destructive | `settings:write or assistants:write` | Immediate | Update one or more per-channel retention periods in months. Set a channel to null to restore the plan default. Requires the Data Retention feature in the workspace plan. |
+| `update_team_member_groups` | Write/action | `settings:write` | Immediate | Replace one member’s workspace group memberships while preserving category access and existing group roles. Requires workspace owner or administrator access. |
 | `update_team_member_role` | Write/action | `settings:write` | Immediate | Change a non-owner member's role in the current workspace. Requires owner or admin access. Use transfer_workspace_ownership to appoint a new owner. |
 | `update_workspace_country` | Write/action | `settings:write` | Immediate | Set the workspace home country using an ISO-3166-1 alpha-2 code. Pass null to use automatic location detection on the next dashboard or sign-in request. |
 | `update_workspace_group` | Write/action | `settings:write` | Immediate | Rename, recolor or replace the members of a workspace group (members replaces the whole list). Requires workspace owner or admin access. Same as PATCH /api/v1/workspace-groups/{id}. |
