@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.22"
+  version: "2.8.24"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -56,10 +56,10 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | Toolset | Use for | Tools | Reference |
 | --- | --- | ---: | --- |
 | `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 138 | [Assistants](references/toolsets/assistants.md) |
-| `calls` | Unified history, transcripts, quality review and permitted call control | 56 | [Calls](references/toolsets/calls.md) |
+| `calls` | Unified history, transcripts, quality review and permitted call control | 58 | [Calls](references/toolsets/calls.md) |
 | `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
-| `telephony` | Numbers, own carriers, routing and team calling | 84 | [Telephony](references/toolsets/telephony.md) |
+| `telephony` | Numbers, own carriers, routing and team calling | 85 | [Telephony](references/toolsets/telephony.md) |
 | `knowledge` | Documents, FAQs, websites and connected knowledge sources | 28 | [Knowledge](references/toolsets/knowledge.md) |
 | `dashboards` | Analytics and dashboard widgets | 19 | [Dashboards](references/toolsets/dashboards.md) |
 | `automations` | Workflows, connections, CRM sync, Missions and run history | 86 | [Automations](references/toolsets/automations.md) |
@@ -70,7 +70,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | `tasks` | Durable exports, crawls, simulations and preparation | 4 | [Tasks](references/toolsets/tasks.md) |
 | `milian` | Workspace questions and voice sessions using additional credits | 2 | [Milian](references/toolsets/milian.md) |
 
-The dated snapshot contains **628 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+The dated snapshot contains **633 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
 
 ### Twilio regional number import
 
@@ -121,6 +121,8 @@ For a concrete target, use one [worked example](references/examples/README.md) a
 **Custom payments.** For platform or reseller billing, look up the payment and verify its customer, workspace, status and available actions. To edit an unused payment link, confirm the replacement terms and whether to notify the customer. Call `create_custom_payment` with `replace_payment_id`, the same payment kind and `channel: payment_link`. Retry with identical terms after an uncertain result. To close only the unused link, use `run_custom_payment_action` with `deactivate_link`. For a running subscription, confirm the effective date and use `cancel_at_period_end` to end renewal. Verify the returned link or scheduled cancellation.
 
 **Buying a number.** Search for the exact number with `search_phone_numbers`. Review the monthly price, setup fee, capabilities and quoted currency before buying. Use the returned `display_*` amounts for a paid offer outside EUR. They are in the quoted currency's smallest unit. In EUR, use `monthly_price_cents` and `setup_fee_cents`. The checkout currency may follow the billing account's existing subscription. Pass the chosen number and its purchase token unchanged. Assign an assistant only to a voice-capable number. For an invalid, expired or changed offer, search for the same number and type again. Review its new terms before buying. If the service returns `marketplace_number_unavailable` or the same number has disappeared, let the user choose another. A paid purchase stays pending until payment completes.
+
+**Local number addresses.** Before submitting or correcting a German, Austrian or Swiss local number, use `check_number_verification_address` with the country, postal code as text, town and area code. Ask which listed town matches the address document if several are possible. Treat prefixes as suggestions. For example, 1509 Vucherens and 021 can be compatible even though the region is named Lausanne. Never change an address just to match a prefix. Omit the street by default. Only with explicit permission for a Swiss register lookup, provide the town, street with house number and `confirm_street_lookup: true`. The federal service receives only the street, house number and postal code. A match confirms an address exists. It cannot verify the customer's residence or authorize a purchase.
 
 **Number verification.** For `verification_address_required`, add the address to the named case with `add_number_verification_address` or `famulor add-phone-number-verification-address`. An approved case keeps its status. New verification submissions collect the address. An existing verification without one can still be used for a number that does not require it. When the service reports `bundle_address_missing`, `number_address_locality_mismatch` or `number_address_rejected`, contact support for that number. Check an API or MCP conflict's `error.reason` for the specific recovery step.
 

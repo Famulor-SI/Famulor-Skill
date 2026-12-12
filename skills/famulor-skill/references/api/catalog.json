@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-11",
+  "reviewedAt": "2026-12-12",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "79aa01a1ef7fa85996230f33d590486510d6763866c135ca47f7983d2a4deb47",
+  "openapiSha256": "a61382c8e7feffe1a26657c8df5b982d3df008f13b97e97f90377b3575c1d1f9",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2075,6 +2075,221 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "checkPhoneNumberVerificationAddress",
+      "method": "POST",
+      "path": "/phone-numbers/verifications/address-check",
+      "group": "Phone Numbers",
+      "summary": "Check a local number address",
+      "documentation": "https://docs.famulor.io/api-reference/phone-numbers/check-a-local-number-address",
+      "cli": {
+        "command": "check-phone-number-verification-address",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "country",
+            "flag": "--country",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "AT",
+              "CH",
+              "DE"
+            ]
+          },
+          {
+            "name": "postal_code",
+            "flag": "--postal-code",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "flag": "--city",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "prefix",
+            "flag": "--prefix",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "street",
+            "flag": "--street",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirm_street_lookup",
+            "flag": "--confirm-street-lookup",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.checkPhoneNumberVerificationAddress",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "country",
+              "postal_code"
+            ],
+            "type": "object",
+            "properties": {
+              "city": {
+                "maxLength": 120,
+                "type": "string"
+              },
+              "confirm_street_lookup": {
+                "type": "boolean"
+              },
+              "country": {
+                "enum": [
+                  "AT",
+                  "CH",
+                  "DE"
+                ],
+                "type": "string"
+              },
+              "postal_code": {
+                "maxLength": 16,
+                "minLength": 1,
+                "type": "string"
+              },
+              "prefix": {
+                "maxLength": 32,
+                "type": "string"
+              },
+              "street": {
+                "maxLength": 150,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "compareAssistantTest",
+      "method": "POST",
+      "path": "/assistants/{id}/tests/{testId}/compare",
+      "group": "Simulations",
+      "summary": "Compare assistant instructions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "compare-assistant-test",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "flag": "test-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "version_id",
+            "flag": "--version-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirmation_id",
+            "flag": "--confirmation-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.compareAssistantTest",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "confirmation_id": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "429": [
@@ -7057,6 +7272,12 @@
             "required": true,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -7085,6 +7306,9 @@
                 "items": {
                   "$ref": "#/components/schemas/HistoryCategoryInput"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -7186,6 +7410,12 @@
               "urgent"
             ],
             "nullable": true
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -22969,6 +23199,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getWorkspaceBriefing",
+      "method": "GET",
+      "path": "/workspace/briefing",
+      "group": "Dashboards",
+      "summary": "Get workspace briefing",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-workspace-briefing",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getWorkspaceBriefing",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getWorkspaceCountry",
       "method": "GET",
       "path": "/settings/workspace-country",
@@ -28510,6 +28772,16 @@
             "flag": "--assistant-id",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
           }
         ],
         "bodyFields": []
@@ -28522,6 +28794,17 @@
           "required": false,
           "schema": {
             "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
             "type": "string"
           }
         }
@@ -37163,6 +37446,12 @@
             "required": true,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -37190,6 +37479,9 @@
                   "format": "uuid",
                   "type": "string"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -39057,6 +39349,70 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resetLoopHistoryCategories",
+      "method": "DELETE",
+      "path": "/history/categories",
+      "group": "History",
+      "summary": "Reset Loop categories to the workspace default",
+      "documentation": "https://docs.famulor.io/api-reference/history/reset-loop-categories-to-the-workspace-default",
+      "cli": {
+        "command": "reset-loop-history-categories",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resetLoopHistoryCategories",
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ]
       },
@@ -49948,6 +50304,12 @@
               "group",
               "person"
             ]
+          },
+          {
+            "name": "loop_triage_enabled",
+            "flag": "--loop-triage-enabled",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -60189,6 +60551,9 @@
           "format": "uuid",
           "type": "string"
         },
+        "loop_only": {
+          "type": "boolean"
+        },
         "match": {
           "enum": [
             "all",
@@ -60521,6 +60886,9 @@
           "maximum": 99,
           "minimum": 50,
           "type": "integer"
+        },
+        "loop_triage_enabled": {
+          "type": "boolean"
         },
         "may_change": {
           "type": "object",
@@ -61363,10 +61731,7 @@
           "properties": {
             "assistant_id": {
               "format": "uuid",
-              "type": [
-                "string",
-                "null"
-              ]
+              "type": "string"
             },
             "expected_target": {
               "oneOf": [
@@ -63830,7 +64195,8 @@
           "enum": [
             "email",
             "messaging",
-            "call"
+            "call",
+            "loop"
           ],
           "type": "string"
         },
@@ -65566,6 +65932,14 @@
               "type": "number"
             }
           }
+        },
+        "chat_reply_style": {
+          "enum": [
+            "blur",
+            "classic",
+            "shimmer"
+          ],
+          "type": "string"
         },
         "color_scheme": {
           "enum": [
