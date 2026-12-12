@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-12: **633 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-12: **634 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -41,7 +41,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Milian | 2 | [Milian](milian.md) |
 | Milian Missions | 26 | [Milian Missions](milian-missions.md) |
 | Partner Program | 8 | [Partner Program](partner-program.md) |
-| Phone Numbers | 16 | [Phone Numbers](phone-numbers.md) |
+| Phone Numbers | 17 | [Phone Numbers](phone-numbers.md) |
 | Playbooks | 7 | [Playbooks](playbooks.md) |
 | QA | 3 | [QA](qa.md) |
 | SIP Trunks | 5 | [SIP Trunks](sip-trunks.md) |

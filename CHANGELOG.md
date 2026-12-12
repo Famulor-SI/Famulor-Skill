@@ -1,9 +1,14 @@
 # Changelog
 
-## 2.8.22 · 2026-12-12
+## 2.8.23 · 2026-12-12
 
 - Review workspace results and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
-- Update the reference for 632 tools and 633 API operations with command and TypeScript mappings.
+- Update the reference for 633 tools and 634 API operations with command and TypeScript mappings.
+
+## 2.8.22 · 2026-12-12
+
+- Check postal towns and area codes for German, Austrian and Swiss local numbers. Explain the optional Swiss address lookup and ask permission before sending a street.
+- Sync the current 631 tools and 632 public operations with CLI and TypeScript mappings.
 
 ## 2.8.21 · 2026-12-11
 

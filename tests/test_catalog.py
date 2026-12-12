@@ -28,15 +28,15 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 633)
+        self.assertEqual(len(operations), 634)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         comparison = index["compareAssistantTest"]
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 633)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 633)
+        self.assertEqual(len({op["operationId"] for op in operations}), 634)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 634)
         self.assertEqual(len({op["group"] for op in operations}), 42)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
