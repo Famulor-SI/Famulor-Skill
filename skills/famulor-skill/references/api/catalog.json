@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-12",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "1b8d3f33c97ab2565894598e6665fc60fdd0c0d77814803722e3703862800699",
+  "openapiSha256": "a61382c8e7feffe1a26657c8df5b982d3df008f13b97e97f90377b3575c1d1f9",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2196,6 +2196,100 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "compareAssistantTest",
+      "method": "POST",
+      "path": "/assistants/{id}/tests/{testId}/compare",
+      "group": "Simulations",
+      "summary": "Compare assistant instructions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "compare-assistant-test",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "flag": "test-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "version_id",
+            "flag": "--version-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirmation_id",
+            "flag": "--confirmation-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.compareAssistantTest",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "confirmation_id": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "429": [
@@ -23105,6 +23199,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getWorkspaceBriefing",
+      "method": "GET",
+      "path": "/workspace/briefing",
+      "group": "Dashboards",
+      "summary": "Get workspace briefing",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-workspace-briefing",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getWorkspaceBriefing",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getWorkspaceCountry",
       "method": "GET",
       "path": "/settings/workspace-country",
@@ -42270,6 +42396,12 @@
         ],
         "bodyFields": [
           {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "target_type",
             "flag": "--target-type",
             "required": true,
@@ -42326,6 +42458,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -51968,6 +52103,12 @@
         ],
         "bodyFields": [
           {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "assistant_id",
             "flag": "--assistant-id",
             "required": false,
@@ -52036,6 +52177,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -61578,6 +61722,29 @@
       ],
       "type": "object",
       "properties": {
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
         "target_id": {
           "format": "uuid",
           "type": [
@@ -63191,6 +63358,35 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/PhoneNumberInboundTarget": {
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "assistant",
+            "member",
+            "extension",
+            "ring_group",
+            "queue",
+            "route",
+            "external",
+            "voicemail"
+          ],
+          "type": "string"
+        }
+      }
+    },
     "#/components/schemas/PhoneNumberPurchase": {
       "required": [
         "number",
@@ -63239,6 +63435,32 @@
         },
         "direction_outbound": {
           "type": "boolean"
+        },
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
         },
         "label": {
           "type": [

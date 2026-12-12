@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-12: **632 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-12: **634 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -30,7 +30,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Campaigns | 19 | [Campaigns](campaigns.md) |
 | Carrier Connections | 12 | [Carrier Connections](carrier-connections.md) |
 | Catalog | 3 | [Catalog](catalog.md) |
-| Dashboards | 12 | [Dashboards](dashboards.md) |
+| Dashboards | 13 | [Dashboards](dashboards.md) |
 | Famulor Loop | 48 | [Famulor Loop](famulor-loop.md) |
 | History | 42 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
@@ -49,7 +49,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Segments | 6 | [Segments](segments.md) |
 | Settings | 35 | [Settings](settings.md) |
 | Shopify | 16 | [Shopify](shopify.md) |
-| Simulations | 6 | [Simulations](simulations.md) |
+| Simulations | 7 | [Simulations](simulations.md) |
 | Suppression | 4 | [Suppression](suppression.md) |
 | Tools | 26 | [Tools](tools.md) |
 | Translation | 7 | [Translation](translation.md) |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.24 · 2026-12-12
+
+- Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
+- Refresh the phone number and Loop route contracts across API, CLI, SDK and MCP.
+
 ## 2.8.23 · 2026-12-12
 
 - Preview and select Blur, Classic or Shimmer text for widget replies. Keep the existing theme and set the reply delay separately.
