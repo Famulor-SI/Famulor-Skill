@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.22 · 2026-12-12
+
+- Review workspace results and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
+- Update the reference for 632 tools and 633 API operations with command and TypeScript mappings.
+
 ## 2.8.21 · 2026-12-11
 
 - Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.

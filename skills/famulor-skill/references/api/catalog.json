@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-11",
+  "reviewedAt": "2026-12-12",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "49672ec92eb5550e15d4aec79807612987751d2fa721c197c003b37400f1bc84",
+  "openapiSha256": "701300b9538a677af4c369d3c7b0d17eb9ffc88a0848d8782d4d19545c53f55b",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2075,6 +2075,100 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "compareAssistantTest",
+      "method": "POST",
+      "path": "/assistants/{id}/tests/{testId}/compare",
+      "group": "Simulations",
+      "summary": "Compare assistant instructions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "compare-assistant-test",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "flag": "test-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "version_id",
+            "flag": "--version-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirmation_id",
+            "flag": "--confirmation-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.compareAssistantTest",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "confirmation_id": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "429": [
@@ -7057,6 +7151,12 @@
             "required": true,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -7085,6 +7185,9 @@
                 "items": {
                   "$ref": "#/components/schemas/HistoryCategoryInput"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -7186,6 +7289,12 @@
               "urgent"
             ],
             "nullable": true
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -22969,6 +23078,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getWorkspaceBriefing",
+      "method": "GET",
+      "path": "/workspace/briefing",
+      "group": "Dashboards",
+      "summary": "Get workspace briefing",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-workspace-briefing",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getWorkspaceBriefing",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getWorkspaceCountry",
       "method": "GET",
       "path": "/settings/workspace-country",
@@ -28510,6 +28651,16 @@
             "flag": "--assistant-id",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
           }
         ],
         "bodyFields": []
@@ -28522,6 +28673,17 @@
           "required": false,
           "schema": {
             "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
             "type": "string"
           }
         }
@@ -37163,6 +37325,12 @@
             "required": true,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -37190,6 +37358,9 @@
                   "format": "uuid",
                   "type": "string"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -39057,6 +39228,70 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resetLoopHistoryCategories",
+      "method": "DELETE",
+      "path": "/history/categories",
+      "group": "History",
+      "summary": "Reset Loop categories to the workspace default",
+      "documentation": "https://docs.famulor.io/api-reference/history/reset-loop-categories-to-the-workspace-default",
+      "cli": {
+        "command": "reset-loop-history-categories",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resetLoopHistoryCategories",
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ]
       },
@@ -49939,6 +50174,12 @@
               "group",
               "person"
             ]
+          },
+          {
+            "name": "loop_triage_enabled",
+            "flag": "--loop-triage-enabled",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -60171,6 +60412,9 @@
           "format": "uuid",
           "type": "string"
         },
+        "loop_only": {
+          "type": "boolean"
+        },
         "match": {
           "enum": [
             "all",
@@ -60503,6 +60747,9 @@
           "maximum": 99,
           "minimum": 50,
           "type": "integer"
+        },
+        "loop_triage_enabled": {
+          "type": "boolean"
         },
         "may_change": {
           "type": "object",
@@ -63731,7 +63978,8 @@
           "enum": [
             "email",
             "messaging",
-            "call"
+            "call",
+            "loop"
           ],
           "type": "string"
         },
