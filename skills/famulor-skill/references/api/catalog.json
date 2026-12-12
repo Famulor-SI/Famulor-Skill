@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-12",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "1b8d3f33c97ab2565894598e6665fc60fdd0c0d77814803722e3703862800699",
+  "openapiSha256": "cad8ae4f8f284907b43ea1dace8b409e8bf1e9bf7217796584353c74df9007fa",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2196,6 +2196,100 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "compareAssistantTest",
+      "method": "POST",
+      "path": "/assistants/{id}/tests/{testId}/compare",
+      "group": "Simulations",
+      "summary": "Compare assistant instructions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "compare-assistant-test",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "flag": "test-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "version_id",
+            "flag": "--version-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirmation_id",
+            "flag": "--confirmation-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.compareAssistantTest",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "confirmation_id": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "429": [
@@ -23087,6 +23181,38 @@
           }
         }
       ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getWorkspaceBriefing",
+      "method": "GET",
+      "path": "/workspace/briefing",
+      "group": "Dashboards",
+      "summary": "Get workspace briefing",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-workspace-briefing",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getWorkspaceBriefing",
+      "parameters": [],
       "requestBody": {
         "required": false,
         "content": {}

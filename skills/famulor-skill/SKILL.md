@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.23"
+  version: "2.8.24"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -55,7 +55,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 
 | Toolset | Use for | Tools | Reference |
 | --- | --- | ---: | --- |
-| `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 138 | [Assistants](references/toolsets/assistants.md) |
+| `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 139 | [Assistants](references/toolsets/assistants.md) |
 | `calls` | Unified history, transcripts, quality review and permitted call control | 58 | [Calls](references/toolsets/calls.md) |
 | `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
@@ -63,14 +63,20 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | `knowledge` | Documents, FAQs, websites and connected knowledge sources | 28 | [Knowledge](references/toolsets/knowledge.md) |
 | `dashboards` | Analytics and dashboard widgets | 19 | [Dashboards](references/toolsets/dashboards.md) |
 | `automations` | Workflows, connections, CRM sync, Missions and run history | 86 | [Automations](references/toolsets/automations.md) |
-| `billing` | Balance, usage, invoices and billing recovery | 26 | [Billing](references/toolsets/billing.md) |
-| `settings` | Workspaces, preferences, retention, domains and credentials | 54 | [Settings](references/toolsets/settings.md) |
+| `billing` | Balance, usage, invoices and billing recovery | 34 | [Billing](references/toolsets/billing.md) |
+| `settings` | Workspaces, preferences, retention, domains and credentials | 55 | [Settings](references/toolsets/settings.md) |
 | `platform` | Authorized reseller customer management | 19 | [Reseller management](references/toolsets/platform.md) |
 | `migration` | Preview and import supported legacy resources | 2 | [Migration](references/toolsets/migration.md) |
 | `tasks` | Durable exports, crawls, simulations and preparation | 4 | [Tasks](references/toolsets/tasks.md) |
 | `milian` | Workspace questions and voice sessions using additional credits | 2 | [Milian](references/toolsets/milian.md) |
 
-The dated snapshot contains **631 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+The dated snapshot contains **633 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+
+### Review workspace results and test one improvement
+
+Use `get_workspace_briefing` in the settings toolset for the previous calendar day in the workspace timezone. Lead with outcomes and open decisions. Only include matched credits and the number of calls with charges when the user asks about costs. Do not add bookings, qualified leads and connected callbacks together. A single call can contribute to all three. For a time-of-day question, use `hourly` when present. Convert each `start_at` to the workspace timezone and keep repeated hours distinct when the clocks change. If only totals are available, say so. Distinguish current decisions from yesterday's counts. Missing charges are unknown.
+
+For a failed chat test, use `compare_assistant_test` in the assistants toolset with the assistant and test IDs, optionally including a saved version ID. Omit the confirmation ID to preview. Explain the missed criterion, proposed instruction and maximum credits. Only after explicit user approval repeat the same request with the returned confirmation ID. Reuse that ID on retries. Compare failed criteria across variants and report incomplete results. The scenario simulates external actions. It cannot verify voice quality or publish a change. Never apply the suggestion without a separate request.
 
 ### Twilio regional number import
 

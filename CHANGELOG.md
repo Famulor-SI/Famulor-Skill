@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.24 · 2026-12-12
+
+- Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
+- Update the reference for 633 tools and 634 API operations with command and TypeScript mappings.
+
 ## 2.8.23 · 2026-12-12
 
 - Preview and select Blur, Classic or Shimmer text for widget replies. Keep the existing theme and set the reply delay separately.
