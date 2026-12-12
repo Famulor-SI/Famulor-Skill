@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.22 · 2026-12-12
+
+- Check postal towns and area codes for German, Austrian and Swiss local numbers. Explain the optional Swiss address lookup and ask permission before sending a street.
+- Sync the current 631 tools and 632 public operations with CLI and TypeScript mappings.
+
 ## 2.8.21 · 2026-12-11
 
 - Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.

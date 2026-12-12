@@ -71,7 +71,7 @@ See the [step-by-step guide](docs/installation.md) for prerequisites, exact comm
 - Adaptable prompts for reception, booking, qualification, WhatsApp, website chat and email.
 - Four complete demo-inspired assistant designs, with expected conversations, failure paths and a model deliverable.
 - [Loop history and triage](skills/famulor-skill/references/loop-history.md) covers one-off transcription, cost estimates, safe retries, workspace analysis fields and follow-up assignment.
-- **628 MCP tools in 14 groups** and **630 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **11 December 2026**.
+- **631 MCP tools in 14 groups** and **632 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **12 December 2026**.
 - An offline operation lookup, deterministic catalog generation and package validation.
 - Portable Agent Skills plus Claude Code, Cursor and Gemini packaging; a separate restricted Claude Store package.
 - Versioned ZIP and `.skill` downloads with SHA-256 checksums.
