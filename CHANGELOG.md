@@ -2,7 +2,7 @@
 
 ## 2.8.23 · 2026-12-12
 
-- Review workspace results and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
+- Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
 - Update the reference for 633 tools and 634 API operations with command and TypeScript mappings.
 
 ## 2.8.22 · 2026-12-12
