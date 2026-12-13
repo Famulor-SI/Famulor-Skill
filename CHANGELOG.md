@@ -6,6 +6,7 @@
 - Hand out tasks and due dates in the History Inbox: create, change and delete standalone tasks, set a due date on any entry and treat tasks like other entries in triage, notes and status changes.
 - Hand a note to Milian with `ask_milian`. Explain the extra `milian:write` scope, the team-member key, the billing like a Milian chat message, the 24-hour `@Milian yes` confirmation and the single run per entry.
 - Explain the assistant built-in Tasks tool: identified contacts, the team-task switch, the limit of 3 created tasks per conversation and workspace-time due dates.
+- Explain the new Data Retention periods for Loop calls (with recordings) and for solved or closed tasks, and that notes, activity and @Milian replies go with their entry.
 - Update the catalog to 648 tools and 650 operations.
 
 ## 2.8.32 · 2026-12-13

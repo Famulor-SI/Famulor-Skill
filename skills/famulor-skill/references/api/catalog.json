@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "2568646dd0a51d20292966559c7a221b4c87d30a79c5f6991abcbcead4615608",
+  "openapiSha256": "0e905949763e07912fb27f3ad6128ca32be2e9d7390474ebc7adc49447759ae8",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -54704,6 +54704,13 @@
             "nullable": true
           },
           {
+            "name": "loop_months",
+            "flag": "--loop-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
             "name": "leads_months",
             "flag": "--leads-months",
             "required": false,
@@ -54776,6 +54783,13 @@
           {
             "name": "whatsapp_months",
             "flag": "--whatsapp-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "tasks_months",
+            "flag": "--tasks-months",
             "required": false,
             "type": "integer",
             "nullable": true
@@ -66356,6 +66370,10 @@
           "nullable": true,
           "type": "integer"
         },
+        "loop_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "messenger_months": {
           "nullable": true,
           "type": "integer"
@@ -66365,6 +66383,10 @@
           "type": "integer"
         },
         "sms_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "tasks_months": {
           "nullable": true,
           "type": "integer"
         },
