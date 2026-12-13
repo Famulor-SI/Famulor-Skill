@@ -20565,7 +20565,7 @@
       "path": "/settings/milian-autopilot",
       "group": "Milian",
       "summary": "Get Milian Autopilot",
-      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
       "cli": {
         "command": "get-milian-autopilot",
         "hidden": false,
@@ -20595,7 +20595,7 @@
       "path": "/milian/suggestion",
       "group": "Milian",
       "summary": "Get Milian suggestion",
-      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
       "cli": {
         "command": "get-milian-suggestion",
         "hidden": false,
@@ -52621,7 +52621,7 @@
       "path": "/settings/milian-autopilot",
       "group": "Milian",
       "summary": "Update Milian Autopilot",
-      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
       "cli": {
         "command": "update-milian-autopilot",
         "hidden": false,

@@ -10,6 +10,6 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | --- | --- | --- | --- |
 | `askMilian` | `POST /milian/ask` | `famulor ask-milian` | [Ask Milian](https://docs.famulor.io/api-reference/introduction) |
 | `createMilianVoiceSession` | `POST /milian/voice-sessions` | `famulor create-milian-voice-session` | [Start a Milian voice session](https://docs.famulor.io/api-reference/introduction) |
-| `getMilianAutopilot` | `GET /settings/milian-autopilot` | `famulor get-milian-autopilot` | [Get Milian Autopilot](https://docs.famulor.io/api-reference/introduction) |
-| `getMilianSuggestion` | `GET /milian/suggestion` | `famulor get-milian-suggestion` | [Get Milian suggestion](https://docs.famulor.io/api-reference/introduction) |
-| `updateMilianAutopilot` | `PATCH /settings/milian-autopilot` | `famulor update-milian-autopilot` | [Update Milian Autopilot](https://docs.famulor.io/api-reference/introduction) |
+| `getMilianAutopilot` | `GET /settings/milian-autopilot` | `famulor get-milian-autopilot` | [Get Milian Autopilot](https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions) |
+| `getMilianSuggestion` | `GET /milian/suggestion` | `famulor get-milian-suggestion` | [Get Milian suggestion](https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions) |
+| `updateMilianAutopilot` | `PATCH /settings/milian-autopilot` | `famulor update-milian-autopilot` | [Update Milian Autopilot](https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions) |
