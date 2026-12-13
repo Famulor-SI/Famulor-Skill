@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.25 · 2026-12-13
+
+- Configure the workspace signature separately for Gmail and Outlook. Check the draft, paragraph breaks and quoted local time before enabling automatic replies.
+
 ## 2.8.24 · 2026-12-12
 
 - Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.

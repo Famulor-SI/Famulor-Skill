@@ -321,6 +321,11 @@ For native Famulor email, generate plain-text **body content**. Do not output `S
 
 Connected Gmail/Outlook/Zoho Mail/AgentMail channels use their connector's delivery behavior. Check watched folders or inboxes and, where available, **Draft** versus **Send** before promising delivery. A saved draft remains unsent. A send accepted by the service is not proof that it reached the recipient's inbox.
 
+For Gmail and Outlook, read the current default with `get_email_settings`. Preserve the existing display name and signature when using `update_email_settings`, which replaces both fields. Changing the shared signature also affects native email, tools using the workspace default and other mailboxes that opted in. Confirm that scope first. Enable **Use workspace signature** on the intended connection only (`update_messaging_connector`, `use_workspace_signature: true`). The default is off. A nonempty signature replaces Gmail’s own footer. Use `{agent_name}` for the replying assistant. Leave the signature and original quote out of the generated body.
+
+With permission, check a draft in the correct mailbox. Verify the greeting, blank line, separate appointment lines and one signature above the quote. Outlook uses the assistant’s main language (English, German, French or Spanish) and time zone for the quote header. A saved draft does not prove delivery. Twitch chat uses one line. Use plain text for multiline Linq replies.
+
+
 Mailbox and ticket imports can cause real replies to existing items. Select a backlog import only when that outreach is intended; for an ordinary setup, prefer new messages only. A general request to connect an account does not authorize replying to its entire historical backlog.
 
 The current attachment reply path can use available voice-note transcripts and image descriptions. It does not imply that arbitrary PDFs, spreadsheets, archives, or linked files in an email have been read. Do not promise an outbound attachment from an automatic email reply unless the exact action supports and returns it. A supported **human** attachment reply is a different operation.
