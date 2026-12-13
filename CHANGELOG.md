@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.32 · 2026-12-13
+
+- Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
+- Refresh the phone number and Loop route contracts across API, CLI, SDK and MCP.
+
 ## 2.8.31 · 2026-12-13
 
 - Share a workspace signature with selected Gmail and Outlook mailboxes. Verify paragraph breaks, drafts and local quote times.

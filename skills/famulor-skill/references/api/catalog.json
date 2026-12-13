@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "50b6bce37da08d02ea4f2039a2890d4ddd612b2edc4e2c84c107d81b1e0568bc",
+  "openapiSha256": "b197f1d475db73474b2e63014a565056a9a41caffb26fd5fa1389c6f7267b198",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -42754,6 +42754,12 @@
         ],
         "bodyFields": [
           {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "target_type",
             "flag": "--target-type",
             "required": true,
@@ -42810,6 +42816,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -52709,6 +52718,12 @@
         ],
         "bodyFields": [
           {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "assistant_id",
             "flag": "--assistant-id",
             "required": false,
@@ -52777,6 +52792,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -62396,6 +62414,29 @@
       ],
       "type": "object",
       "properties": {
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
         "target_id": {
           "format": "uuid",
           "type": [
@@ -64123,6 +64164,35 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/PhoneNumberInboundTarget": {
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "assistant",
+            "member",
+            "extension",
+            "ring_group",
+            "queue",
+            "route",
+            "external",
+            "voicemail"
+          ],
+          "type": "string"
+        }
+      }
+    },
     "#/components/schemas/PhoneNumberPurchase": {
       "required": [
         "number",
@@ -64171,6 +64241,32 @@
         },
         "direction_outbound": {
           "type": "boolean"
+        },
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
         },
         "label": {
           "type": [

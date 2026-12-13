@@ -312,3 +312,9 @@ For permanent Audience contact deletion, list the matching contacts and ask the 
 ## Import Audience contacts in the background
 
 Use a user credential with lead write access. Submit up to 200 rows per request with `submitLeadImportChunk` in the SDK or `famulor submit-lead-import-chunk`. Each chunk uses the same client-generated UUID and total chunk count. Send zero-based indices in order. If a response is lost, repeat the same ID and index. The final chunk queues the job. Read the import with `getLeadImport` or `famulor get-lead-import`. Check the final result before retrying rows after a conflict. Contacts committed before the conflict are already in Audience.
+
+### Connect an additional inbound phone number
+
+Read the phone number’s current `inbound_target` with `famulor get-phone-number <id>`. To connect or disconnect only that number, send `inbound_assignment` to `famulor update-phone-number <id> --inbound-assignment '<json>'`, `PATCH /phone-numbers/{id}`, or the MCP tool `assign_phone_number`. The object contains `assistant_id` and `expected_target`. Use `expected_target: null` only for an unassigned number. Use `assistant_id: null` to disconnect the number. Read the current destination again after an HTTP 409.
+
+Confirm with the workspace operator before replacing an active route. To change a Loop destination to an assistant while keeping that assistant’s other numbers, use `famulor set-loop-number-route <id>` or `set_loop_number_route` with the destination assistant and the same `inbound_assignment` object. Keep outgoing caller ID configured separately.
