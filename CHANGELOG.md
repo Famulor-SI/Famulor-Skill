@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.37 · 2026-12-14
+
+- Add the History Inbox preview for views, rules, follow-up tasks, due dates, mentions and Milian notes. Check availability before using these steps and use the existing History triage tools where needed.
+- Explain the Tasks tool, contact identification, permissions, metered requests, one-time confirmation and retention where supported.
+- Test the preview contract separately from the released catalog of 644 tools and 645 operations.
+
 ## 2.8.36 · 2026-12-14
 
 - Test a connected assistant on its assigned channel and check the exchange in History.

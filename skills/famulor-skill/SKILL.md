@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.36"
+  version: "2.8.37"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -19,6 +19,7 @@ Turn the user's business outcome into a channel-appropriate assistant or a verif
 | A new assistant, prompt review, configuration or language setup | [Assistant design](references/assistant-design.md) |
 | A complete example, demo-inspired assistant or the shape of an excellent finished result | [Worked examples](references/examples/README.md); load only the closest scenario |
 | Phone reception, appointment booking, opted-in outbound qualification, GPT-Live Full Duplex | [Voice prompting](references/voice-prompting.md) |
+| History Inbox, tasks, due dates or notes for Milian | [History Inbox preview](references/history-inbox.md) only after verifying the live schema. For current entries use [History triage](references/loop-history.md#assign-a-follow-up). |
 | Loop recordings, one-off transcription, reruns, personal preferences and team follow-up | [Loop history and triage](references/loop-history.md) |
 | Outreach campaigns: templates, call sequences, launch confirmation, local presence, analytics | [Campaigns and sequences](references/campaigns.md) |
 | WhatsApp, SMS with optional RCS, website text chat, social messaging or email | [Messaging and channels](references/messaging-and-channels.md) |
