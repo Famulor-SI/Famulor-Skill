@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "cad8ae4f8f284907b43ea1dace8b409e8bf1e9bf7217796584353c74df9007fa",
+  "openapiSha256": "f470f486eb21f92902bb98fe9060dff6711e139a5fa6567c4d59c0856859445c",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -355,6 +355,13 @@
             "flag": "--body",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "mentioned_user_ids",
+            "flag": "--mentioned-user-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
           }
         ]
       },
@@ -397,6 +404,14 @@
                 "maxLength": 5000,
                 "minLength": 1,
                 "type": "string"
+              },
+              "mentioned_user_ids": {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
               }
             },
             "additionalProperties": false
@@ -18740,6 +18755,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getHistoryInboxSettings",
+      "method": "GET",
+      "path": "/history/inbox/settings",
+      "group": "History",
+      "summary": "Get Inbox settings",
+      "documentation": "https://docs.famulor.io/api-reference/history/get-inbox-settings",
+      "cli": {
+        "command": "get-history-inbox-settings",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getHistoryInboxSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getHistoryRoutingRule",
       "method": "GET",
       "path": "/history/routing-rules/{id}",
@@ -28750,6 +28797,362 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listHistoryInbox",
+      "method": "GET",
+      "path": "/history/inbox",
+      "group": "History",
+      "summary": "List the Inbox",
+      "documentation": "https://docs.famulor.io/api-reference/history/list-the-inbox",
+      "cli": {
+        "command": "list-history-inbox",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "flag": "--view",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "mine_or_unassigned",
+              "mine",
+              "unassigned",
+              "my_groups",
+              "open",
+              "solved",
+              "ai_done"
+            ]
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "flag": "--sort",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "waiting",
+              "sla",
+              "priority",
+              "newest"
+            ]
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "flag": "--kind",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop"
+            ]
+          },
+          {
+            "name": "view_id",
+            "in": "query",
+            "flag": "--view-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "flag": "--type",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "assistant_id",
+            "in": "query",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "flag": "--priority",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "flag": "--severity",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "flag": "--group",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "flag": "--category",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "flag": "--date-range",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ]
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "flag": "--from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "flag": "--to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "flag": "--limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "flag": "--offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listHistoryInbox",
+      "parameters": [
+        {
+          "name": "view",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/InboxView"
+          }
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/InboxSort"
+          }
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "call",
+                "email",
+                "messaging",
+                "loop"
+              ],
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "view_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "assistant_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriagePriority"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "date_range",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ]
       },
@@ -49702,6 +50105,84 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateHistoryInboxSettings",
+      "method": "PUT",
+      "path": "/history/inbox/settings",
+      "group": "History",
+      "summary": "Change an Inbox rule layer",
+      "documentation": "https://docs.famulor.io/api-reference/history/change-an-inbox-rule-layer",
+      "cli": {
+        "command": "update-history-inbox-settings",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "scope",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "workspace",
+              "loop",
+              "assistant"
+            ]
+          },
+          {
+            "name": "assistant_id",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "rules",
+            "flag": "--rules",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "reset",
+            "flag": "--reset",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateHistoryInboxSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/HistoryInboxLayerUpdate"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateHistoryInboxStatuses",
       "method": "PATCH",
       "path": "/history/triage/status",
@@ -50199,6 +50680,12 @@
             "required": false,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "needs_human",
+            "flag": "--needs-human",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -50301,6 +50788,25 @@
             "flag": "--loop-triage-enabled",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "inbox_enabled",
+            "flag": "--inbox-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "used_fields",
+            "flag": "--used-fields",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "priority",
+              "severity",
+              "categories",
+              "group"
+            ],
+            "itemType": "string"
           }
         ]
       },
@@ -60494,6 +61000,39 @@
       ],
       "type": "string"
     },
+    "#/components/schemas/HistoryInboxLayerUpdate": {
+      "required": [
+        "scope"
+      ],
+      "type": "object",
+      "properties": {
+        "assistant_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "reset": {
+          "type": "boolean"
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "scope": {
+          "enum": [
+            "workspace",
+            "loop",
+            "assistant"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/HistoryRoutingRuleInput": {
       "required": [
         "name",
@@ -60869,6 +61408,9 @@
           "minimum": 50,
           "type": "integer"
         },
+        "inbox_enabled": {
+          "type": "boolean"
+        },
         "loop_triage_enabled": {
           "type": "boolean"
         },
@@ -60895,6 +61437,18 @@
         },
         "triage_enabled": {
           "type": "boolean"
+        },
+        "used_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "priority",
+              "severity",
+              "categories",
+              "group"
+            ],
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
@@ -60925,6 +61479,9 @@
         },
         "inbox_status": {
           "$ref": "#/components/schemas/InboxStatus"
+        },
+        "needs_human": {
+          "type": "boolean"
         },
         "priority": {
           "$ref": "#/components/schemas/TriagePriority"
@@ -61012,11 +61569,24 @@
             "type": "string"
           }
         },
+        "inbox_sort": {
+          "$ref": "#/components/schemas/InboxSort"
+        },
         "inbox_status": {
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/InboxStatus"
           }
+        },
+        "inbox_view": {
+          "$ref": "#/components/schemas/InboxView"
+        },
+        "layout": {
+          "enum": [
+            "list",
+            "board"
+          ],
+          "type": "string"
         },
         "max_duration": {
           "minimum": 0,
@@ -61170,6 +61740,15 @@
         }
       }
     },
+    "#/components/schemas/InboxSort": {
+      "enum": [
+        "waiting",
+        "sla",
+        "priority",
+        "newest"
+      ],
+      "type": "string"
+    },
     "#/components/schemas/InboxStatus": {
       "enum": [
         "open",
@@ -61177,6 +61756,18 @@
         "on_hold",
         "solved",
         "closed"
+      ],
+      "type": "string"
+    },
+    "#/components/schemas/InboxView": {
+      "enum": [
+        "mine_or_unassigned",
+        "mine",
+        "unassigned",
+        "my_groups",
+        "open",
+        "solved",
+        "ai_done"
       ],
       "type": "string"
     },

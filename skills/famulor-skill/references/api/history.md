@@ -1,6 +1,6 @@
 # History API operations
 
-Reviewed 2026-12-12. 42 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-13. 45 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -21,6 +21,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `exportHistoryRecord` | `GET /history/triage/{kind}/{id}/export` | `famulor export-history-record` | [Export a History entry as Markdown](https://docs.famulor.io/api-reference/history/export-a-history-entry-as-markdown) |
 | `getBusinessHours` | `GET /business-hours` | `famulor get-business-hours` | [Get the workspace business hours](https://docs.famulor.io/api-reference/history/get-the-workspace-business-hours) |
 | `getEmailHistoryItem` | `GET /history/emails/{id}` | `famulor get-email-history-item` | [Get an email conversation](https://docs.famulor.io/api-reference/history/get-an-email-conversation) |
+| `getHistoryInboxSettings` | `GET /history/inbox/settings` | `famulor get-history-inbox-settings` | [Get Inbox settings](https://docs.famulor.io/api-reference/history/get-inbox-settings) |
 | `getHistoryRoutingRule` | `GET /history/routing-rules/{id}` | `famulor get-history-routing-rule` | [Get a routing rule](https://docs.famulor.io/api-reference/history/get-a-routing-rule) |
 | `getHistorySlaSummary` | `GET /history/sla-summary` | `famulor get-history-sla-summary` | [Get the SLA summary](https://docs.famulor.io/api-reference/history/get-the-sla-summary) |
 | `getHistoryTriage` | `GET /history/triage/{kind}/{id}` | `famulor get-history-triage` | [Get triage of a History entry](https://docs.famulor.io/api-reference/history/get-triage-of-a-history-entry) |
@@ -30,6 +31,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getMessagingHistoryItem` | `GET /history/messaging/{id}` | `famulor get-messaging-history-item` | [Get a messaging conversation](https://docs.famulor.io/api-reference/history/get-a-messaging-conversation) |
 | `listHistory` | `GET /history` | `famulor list-history` | [List conversation history](https://docs.famulor.io/api-reference/history/list-conversation-history) |
 | `listHistoryCategories` | `GET /history/categories` | `famulor list-history-categories` | [List Inbox categories](https://docs.famulor.io/api-reference/history/list-inbox-categories) |
+| `listHistoryInbox` | `GET /history/inbox` | `famulor list-history-inbox` | [List the Inbox](https://docs.famulor.io/api-reference/history/list-the-inbox) |
 | `listHistoryRoutingFields` | `GET /history/routing-rules/fields` | `famulor list-history-routing-fields` | [List routing fields](https://docs.famulor.io/api-reference/history/list-routing-fields) |
 | `listHistoryRoutingRules` | `GET /history/routing-rules` | `famulor list-history-routing-rules` | [List routing rules](https://docs.famulor.io/api-reference/history/list-routing-rules) |
 | `listHistorySlaPolicies` | `GET /history/sla-policies` | `famulor list-history-sla-policies` | [List SLA policies](https://docs.famulor.io/api-reference/history/list-sla-policies) |
@@ -43,6 +45,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `testHistoryRouting` | `POST /history/routing-rules/test` | `famulor test-history-routing` | [Test routing](https://docs.famulor.io/api-reference/history/test-routing) |
 | `updateBusinessHours` | `PUT /business-hours` | `famulor update-business-hours` | [Set the workspace business hours](https://docs.famulor.io/api-reference/history/set-the-workspace-business-hours) |
 | `updateHistoryCategory` | `PATCH /history/categories/{id}` | `famulor update-history-category` | [Update an Inbox category](https://docs.famulor.io/api-reference/history/update-an-inbox-category) |
+| `updateHistoryInboxSettings` | `PUT /history/inbox/settings` | `famulor update-history-inbox-settings` | [Change an Inbox rule layer](https://docs.famulor.io/api-reference/history/change-an-inbox-rule-layer) |
 | `updateHistoryInboxStatuses` | `PATCH /history/triage/status` | `famulor update-history-inbox-statuses` | [Change Inbox status for multiple conversations](https://docs.famulor.io/api-reference/history/change-inbox-status-for-multiple-conversations) |
 | `updateHistoryRoutingRule` | `PATCH /history/routing-rules/{id}` | `famulor update-history-routing-rule` | [Update a routing rule](https://docs.famulor.io/api-reference/history/update-a-routing-rule) |
 | `updateHistorySlaPolicy` | `PATCH /history/sla-policies/{id}` | `famulor update-history-sla-policy` | [Update an SLA policy](https://docs.famulor.io/api-reference/history/update-an-sla-policy) |
