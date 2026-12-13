@@ -71,8 +71,8 @@ See the [step-by-step guide](docs/installation.md) for prerequisites, exact comm
 - Adaptable prompts for reception, booking, qualification, WhatsApp, website chat and email.
 - Four complete demo-inspired assistant designs, with expected conversations, failure paths and a model deliverable.
 - [Loop history and triage](skills/famulor-skill/references/loop-history.md) covers one-off transcription, cost estimates, safe retries, workspace analysis fields and follow-up assignment.
-- [History Inbox](skills/famulor-skill/references/history-inbox.md) covers the opt-in work list of conversations that need a person: views, rules, the needs-human flag and mentions.
-- **643 MCP tools in 14 groups** and **645 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **13 December 2026**.
+- [History Inbox](skills/famulor-skill/references/history-inbox.md) covers the opt-in work list of conversations that need a person: views, rules, the needs-human flag, mentions, tasks, due dates and @Milian notes.
+- **648 MCP tools in 14 groups** and **650 public API operations** with REST, CLI and TypeScript SDK navigation, reviewed on **13 December 2026**.
 - An offline operation lookup, deterministic catalog generation and package validation.
 - Portable Agent Skills plus Claude Code, Cursor and Gemini packaging; a separate restricted Claude Store package.
 - Versioned ZIP and `.skill` downloads with SHA-256 checksums.

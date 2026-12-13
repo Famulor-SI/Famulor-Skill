@@ -20,7 +20,7 @@ Turn the user's business outcome into a channel-appropriate assistant or a verif
 | A complete example, demo-inspired assistant or the shape of an excellent finished result | [Worked examples](references/examples/README.md); load only the closest scenario |
 | Phone reception, appointment booking, opted-in outbound qualification, GPT-Live Full Duplex | [Voice prompting](references/voice-prompting.md) |
 | Loop recordings, one-off transcription, reruns, personal preferences and team follow-up | [Loop history and triage](references/loop-history.md) |
-| What needs a person today: the History Inbox, its views, rules, needs-human flag and mentions | [History Inbox](references/history-inbox.md) |
+| What needs a person today: the History Inbox, its views, rules, needs-human flag, mentions, tasks, due dates and @Milian notes | [History Inbox](references/history-inbox.md) |
 | Outreach campaigns: templates, call sequences, launch confirmation, local presence, analytics | [Campaigns and sequences](references/campaigns.md) |
 | WhatsApp, SMS with optional RCS, website text chat, social messaging or email | [Messaging and channels](references/messaging-and-channels.md) |
 | Sending an approved WhatsApp template or notifying the team in Slack, Discord, Microsoft Teams or Google Chat during a conversation | [WhatsApp template and team notification tools](references/messaging-and-channels.md#whatsapp-template-and-team-notification-tools) |
@@ -57,7 +57,7 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | Toolset | Use for | Tools | Reference |
 | --- | --- | ---: | --- |
 | `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 139 | [Assistants](references/toolsets/assistants.md) |
-| `calls` | Unified history, transcripts, quality review and permitted call control | 60 | [Calls](references/toolsets/calls.md) |
+| `calls` | Unified history, transcripts, quality review and permitted call control | 61 | [Calls](references/toolsets/calls.md) |
 | `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
 | `telephony` | Numbers, own carriers, routing and team calling | 85 | [Telephony](references/toolsets/telephony.md) |
@@ -68,10 +68,10 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | `settings` | Workspaces, preferences, retention, domains and credentials | 55 | [Settings](references/toolsets/settings.md) |
 | `platform` | Authorized reseller customer management | 19 | [Reseller management](references/toolsets/platform.md) |
 | `migration` | Preview and import supported legacy resources | 2 | [Migration](references/toolsets/migration.md) |
-| `tasks` | Durable exports, crawls, simulations and preparation | 4 | [Tasks](references/toolsets/tasks.md) |
+| `tasks` | Durable exports, crawls, simulations, preparation and Inbox tasks | 8 | [Tasks](references/toolsets/tasks.md) |
 | `milian` | Workspace questions and voice sessions using additional credits | 2 | [Milian](references/toolsets/milian.md) |
 
-The dated snapshot contains **643 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+The dated snapshot contains **648 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
 
 ### Review workspace results and test one improvement
 

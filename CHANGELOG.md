@@ -3,7 +3,10 @@
 ## 2.8.33 · 2026-12-13
 
 - Find out what needs a person today with the History Inbox: choose a view, sort and source, flag an entry for a person, mention a teammate and adjust the rules per workspace, assistant or Loop. The Inbox is off until a workspace owner or admin switches it on.
-- Update the catalog to 643 tools and 645 operations.
+- Hand out tasks and due dates in the History Inbox: create, change and delete standalone tasks, set a due date on any entry and treat tasks like other entries in triage, notes and status changes.
+- Hand a note to Milian with `ask_milian`. Explain the extra `milian:write` scope, the team-member key, the billing like a Milian chat message, the 24-hour `@Milian yes` confirmation and the single run per entry.
+- Explain the assistant built-in Tasks tool: identified contacts, the team-task switch, the limit of 3 created tasks per conversation and workspace-time due dates.
+- Update the catalog to 648 tools and 650 operations.
 
 ## 2.8.32 · 2026-12-13
 

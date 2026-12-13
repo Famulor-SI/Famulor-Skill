@@ -28,15 +28,15 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 645)
+        self.assertEqual(len(operations), 650)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         comparison = index["compareAssistantTest"]
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 645)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 645)
+        self.assertEqual(len({op["operationId"] for op in operations}), 650)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 650)
         self.assertEqual(len({op["group"] for op in operations}), 42)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
@@ -59,6 +59,25 @@ class PublicCatalogTests(unittest.TestCase):
             self.assertIn(name, calls)
         self.assertEqual(operations["listHistoryInbox"]["cli"]["command"], "list-history-inbox")
         self.assertIn("famulor list-history-inbox", guide)
+
+    def test_history_tasks_and_milian_notes(self):
+        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        guide = (SKILL / "references/history-inbox.md").read_text()
+        calls = (SKILL / "references/toolsets/calls.md").read_text()
+        for operation, method, path in (
+            ("listHistoryTasks", "GET", "/history/tasks"),
+            ("createHistoryTask", "POST", "/history/tasks"),
+            ("getHistoryTask", "GET", "/history/tasks/{id}"),
+            ("updateHistoryTask", "PATCH", "/history/tasks/{id}"),
+            ("deleteHistoryTask", "DELETE", "/history/tasks/{id}"),
+        ):
+            op = operations[operation]
+            self.assertEqual((op["method"], op["path"]), (method, path))
+        for name in ("list_history_tasks", "get_history_task", "create_history_task", "update_history_task", "delete_history_task"):
+            self.assertIn(name, guide)
+        self.assertIn("add_history_comment", calls)
+        for text in ("ask_milian", "milian:write", "@Milian yes", "include_team_tasks", "due_at"):
+            self.assertIn(text, guide)
 
     def test_loop_post_call_and_triage_workflow(self):
         operations = {op["operationId"]: op for op in self.catalog["operations"]}
