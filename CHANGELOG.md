@@ -1,8 +1,91 @@
 # Changelog
 
-## 2.8.19 · 2026-12-05
+## 2.8.36 · 2026-12-14
 
-- Test the assigned outbound WhatsApp assistant with a real callback. The guide covers recipient permission, normal voice charges and how to verify the call in History.
+- Test a connected assistant on its assigned channel and check the exchange in History.
+- Preview a WhatsApp callback with the published command. Check sender assignment, recipient permission and normal voice charges before calling. Only use the optional test flag when supported.
+
+## 2.8.35 · 2026-12-14
+
+- Link the hotel front desk example and the offline booking checks from the first steps and the voice booking recipe.
+
+## 2.8.34 · 2026-12-14
+
+- Set a default meeting location per native event type and choose whether the assistant asks. Check the booked location across calls, chat, messages and email.
+- Map the ordered locations and assistant preference to the event type contract and the selected location to a booking.
+
+## 2.8.33 · 2026-12-13
+
+- Look up a recent dashboard suggestion, verify its evidence and manage Milian Autopilot for a workspace.
+- Preserve the supplied script and distinguish a saved configuration from a successful call test.
+
+## 2.8.32 · 2026-12-13
+
+- Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
+- Refresh the phone number and Loop route contracts across API, CLI, SDK and MCP.
+
+## 2.8.31 · 2026-12-13
+
+- Share a workspace signature with selected Gmail and Outlook mailboxes. Verify paragraph breaks, drafts and local quote times.
+- Include partner submissions and automation app connections in the catalog of 641 tools and 642 operations.
+
+## 2.8.30 · 2026-12-13
+
+- Check the reward type before describing a referral link, and use the recorded currency for partner commissions and refunds.
+
+## 2.8.29 · 2026-12-13
+
+- Configure separate Loop triage, Inbox categories and routing rules, then test the matching fields.
+
+## 2.8.28 · 2026-12-13
+
+- Verify the selected Outlook mailbox, watched folder and draft or send result with an incoming message.
+
+## 2.8.27 · 2026-12-13
+
+- Find Loop recording and transcription preferences, review automatic triage eligibility and resend a signed webhook for a single call.
+
+## 2.8.26 · 2026-12-13
+
+- Check when the completed reply and its interactive cards appear in web chat, Test Chat and WhatsApp.
+
+## 2.8.25 · 2026-12-13
+
+- Update the Inbox status for selected History entries and check each result before retrying.
+
+## 2.8.24 · 2026-12-12
+
+- Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
+- Update the reference for 633 tools and 634 API operations with command and TypeScript mappings.
+
+## 2.8.23 · 2026-12-12
+
+- Preview and select Blur, Classic or Shimmer text for widget replies. Keep the existing theme and set the reply delay separately.
+
+## 2.8.22 · 2026-12-12
+
+- Check postal towns and area codes for German, Austrian and Swiss local numbers. Explain the optional Swiss address lookup and ask permission before sending a street.
+- Sync the current 631 tools and 632 public operations with CLI and TypeScript mappings.
+
+## 2.8.21 · 2026-12-11
+
+- Check the estimated credits and request a one-off transcript or a new transcription of an existing Loop recording. Explain confirmation, safe retries and how to verify the result.
+- Refresh all 620 MCP tools and 622 REST operations with their CLI and SDK mappings.
+
+## 2.8.20 · 2026-12-11
+
+- Document Loop transcription preferences, workspace analysis fields, timestamped call review and team triage. Include consent, access checks and dry-run examples.
+- Document Loop history filters, member settings and the admin key lock, team group shortcuts and conference calling.
+- Refresh the public references to 618 MCP tools and 620 REST operations, including the Loop completion event.
+
+## 2.8.19 · 2026-12-09
+
+- New guide **Privacy and data processing**: roles, where to request the DPA (**Settings → Legal**), Trust Center, AI region, no training, zero data retention on Famulor's managed voice AI infrastructure (directly connected providers keep their own terms), retention, breach and sub-processor notices. It is not legal advice.
+- Per-assistant privacy controls under **Assistant Settings → Advanced → Privacy**: call recording, consent prompt at call start and PII redaction in transcripts.
+- Start a recording, including with `set_loop_recording`, only after the other party has been informed and has consented. The customer is responsible for that consent.
+- Data read through MCP or the API flows into your own AI client and is your responsibility there.
+- AI region wording: with EU or US, AI processing runs in the chosen region wherever the model has an endpoint there; Global has no regional binding.
+- Greeting and first-message templates now include a short AI disclosure. With the EU region, an assistant without one is deactivated.
 
 ## 2.8.18 · 2026-12-04
 

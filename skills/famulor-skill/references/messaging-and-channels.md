@@ -1,5 +1,7 @@
 # Messaging, web chat, and email
 
+For scheduling in messages or email, follow [native booking locations](assistant-design.md#native-booking-locations). If choice is enabled, keep the guest’s selection across turns. Keep the time offset on the offered slot. Confirm the local time and location from the saved booking.
+
 Use this reference when designing or changing a customer-facing text assistant, connecting a channel, or checking why a reply differs between channels. Read [assistant design](assistant-design.md) for the shared business prompt, [messaging tools](toolsets/messaging.md) for channel operations, and [call and history tools](toolsets/calls.md) for conversation evidence. Discover the live schema before executing an operation.
 
 ## Choose the actual channel first
@@ -28,17 +30,19 @@ In Slack, Teams, Discord, Google Chat, Mattermost, Webex, Lark, Linear, Notion a
 
 ### Test a real WhatsApp callback
 
-Choose the active WhatsApp sender assigned to the assistant for outbound calls. Enable outbound calling and use your own WhatsApp number in international format with its leading `+`. The test checks the recipient’s current permission to receive calls from this sender. Grant or renew permission in WhatsApp if prompted. The sender’s calling-readiness status alone cannot confirm permission for an individual recipient.
+Choose an active WhatsApp sender assigned to the assistant for outbound calls. Check that the workspace plan includes WhatsApp voice and outbound calling is enabled for that sender. Use your own WhatsApp number in international format with its leading `+`. Verify that the recipient currently allows calls from this sender. Grant or renew permission in WhatsApp if prompted. The sender’s calling-readiness status alone cannot confirm permission for an individual recipient.
 
-An authorized workspace owner, admin or service account with `calls:write` can start the callback. With the CLI, preview the request using the IDs from the workspace and your number:
+With an authorized workspace connection and `calls:write`, preview the ordinary outbound request with the IDs from the workspace. This command builds the request locally. It cannot verify delivery or recipient permissions.
 
 ```sh
 famulor start-whatsapp-outbound-call --connector-id "$CONNECTOR_ID" \
   --assistant-id "$ASSISTANT_ID" --to-number "$MY_WHATSAPP_NUMBER" \
-  --test-call --dry-run
+  --dry-run
 ```
 
-To place the call, remove `--dry-run`. The MCP tool `start_whatsapp_outbound_call` and `POST /api/v1/calls/whatsapp-outbound` take the same fields with `test_call: true`. Each accepted request places a real call at the workspace’s normal WhatsApp voice rate. Answer it, then use its call ID to check the outcome and usage in History. If dialing was unconfirmed, check History before trying again.
+**Optional test mode.** Only use `--test-call` if both the connected service and the installed command explicitly support it. Check `famulor start-whatsapp-outbound-call --help` and the current operation schema first. The same check applies to `test_call: true` in the API and MCP tool. If the user requests this mode and it is absent, stop. Do not substitute an ordinary outbound call.
+
+Get explicit approval for the sender, recipient and normal WhatsApp voice charges before removing `--dry-run` or calling `start_whatsapp_outbound_call` or `POST /api/v1/calls/whatsapp-outbound`. Even a callback for testing places a real call. Answer it, then use its call ID to check the outcome and usage in History. If dialing was unconfirmed, check History before trying again.
 
 To test WhatsApp text, send a message from your own WhatsApp account to the connected assistant number, then verify the reply in that conversation. A voice note follows this messaging path. For a live voice conversation, use a WhatsApp call.
 
@@ -233,7 +237,7 @@ Use the [WhatsApp support template](../assets/prompts/whatsapp-support.md) for t
 
 Read the existing widget before changing it. Confirm its assigned assistant, Text chat toggle, allowed domains and their www/http switches, pre-chat form, upload settings, greeting, visitor verification, terms of use, and visitor-source switches. Preserve the full saved theme when updating a theme object; do not overwrite unrelated presentation settings with a partial example.
 
-The widget greeting, headline, and launcher bubble are UI copy. They do not grant tools or define the assistant's business policy. Avoid a second introduction on every turn. Automatic greeting translation covers configured greeting content; it does not prove that every custom UI string or business answer has been localized.
+The widget greeting, headline, and launcher bubble are UI copy. They do not grant tools or define the assistant's business policy. Include a short AI disclosure in the first visible greeting, for example “Hi, I'm the AI assistant of [business]. How can I help?” Avoid a second introduction on every turn. Automatic greeting translation covers configured greeting content; it does not prove that every custom UI string or business answer has been localized.
 
 Use approved URLs returned by knowledge or tools. Do not invent links from a guessed page title. The assistant cannot assume it sees the visitor's screen: use only supplied attachments or explicitly shared screen context. Screen sharing has separate availability, consent, and usage controls.
 
@@ -253,10 +257,10 @@ Cards let the assistant show several items, such as products, rooms or courses, 
 
 | Channel | What the customer sees |
 | --- | --- |
-| Website widget, Test Chat | Up to 10 cards side by side, with image and up to two buttons. A link button opens a page in a new tab; a message button sends a prepared message as the visitor's next message. |
+| Website widget, Test Chat | The reply text and up to 10 cards appear together once the reply and cards are ready. Cards sit side by side and can include an image and up to two buttons. A link button opens a page in a new tab. A message button sends a prepared message as the visitor's next message. |
 | Messenger, Slack, Microsoft Teams, Google Chat, Discord | Up to 5 cards after the reply, with image, title, price and up to two link buttons |
 | Telegram | Up to 5 cards as text with up to two link buttons, without image |
-| WhatsApp Cloud and Coexistence | Up to 5 messages with title, text and one link button, without image, only while the 24-hour service window is open |
+| WhatsApp Cloud and Coexistence | During the open 24-hour service window, Famulor waits for `show_cards` and the assistant’s reply to finish. It sends the reply first, then up to five separate card messages in order. Each card can include a title, text and one link button. Images are omitted. |
 
 Other channels and web voice calls keep listing items as text. Image and link URLs must come from a tool result, such as a product search, or from the assistant's instructions; anything else is left out, and a card without an image shows a placeholder. Never tell the assistant to build product or checkout URLs from a guessed pattern. In History the tool call appears as **Show cards**, and a tap on a message button appears as the visitor's message. To test, ask a question that should return several items. The cards should carry the tool's real URLs. With the setting off, the same answer comes as text.
 
@@ -274,6 +278,8 @@ These widget settings are on the widget (`update_widget_connector`, `PATCH /api/
 | **Allow http** | `origin_allow_http` | Off for new widgets. Voice needs HTTPS anyway; turn it on only for a text chat on an http page. Older widgets allow http for entries without `https://` until it is turned off. |
 | **Appearance → Position** | `theme.position` and `theme.launcher_offsets` | Choose the lower corner and add whole pixels from 0 to 160 using `desktop_bottom`, `desktop_side`, `mobile_bottom` and `mobile_side`. Mobile applies below 768 px. Use 0 for default spacing. Inline widgets ignore the offsets. |
 | **Style** | `theme.color_scheme` (`light`, `dark`, `auto`), `background_color`, `text_color`, `border_color`, `accent_text_color` (hex), `corner_radius` (0–32), `button_radius` (0–24, empty = fully round) | Empty fields keep the defaults. If the editor shows **Low contrast**, the text on accent is hard to read. |
+| **General → Text chat → Reply style** | `theme.chat_reply_style` | `blur` (default) brings words into focus as they arrive. `classic` shows dots, then text immediately. `shimmer` shows a shimmering typing label, then text immediately. Hover or focus to preview. Click or tap to select, then save. Voice captions stay the same. |
+| **Text chat → Reply delay** | `theme.chat_reply_delay` | Set the minimum wait separately from the reply style. The assistant can start processing right away. |
 | **Texts by language** | `theme.text_overrides`, e.g. `{"de": {"Start call": "Jetzt anrufen"}}` | Up to 300 characters per text. Keep placeholders such as `{{name}}`. A text set for a language wins over the Messages fields for that language. Other languages keep the built-in translation, which covers more than 80 languages. |
 | **Terms of use** | `theme.terms_enabled`, `terms_text` (Markdown, up to 5,000 characters), `terms_storage_key` (optional, letters, digits, `_ . : -`) | The visitor accepts with **Accept** before a call or the first chat message; **Cancel** starts nothing. With a storage key, returning visitors are not asked again until the text changes; without one, they are asked on each page visit. The accepted version and time are stored as `metadata.terms_accepted` on the call. |
 | **“Powered by” line** | `theme.powered_by_hidden` | Hiding needs a plan with **Remove “Powered by”**; without it, the editor opens the upgrade dialog. Famulor customers see **Powered by Famulor**. On a white-label platform the line names that platform, or is not shown if the platform has no brand name. |
@@ -335,6 +341,13 @@ For native Famulor email, generate plain-text **body content**. Do not output `S
 
 Connected Gmail/Outlook/Zoho Mail/AgentMail channels use their connector's delivery behavior. Check watched folders or inboxes and, where available, **Draft** versus **Send** before promising delivery. A saved draft remains unsent. A send accepted by the service is not proof that it reached the recipient's inbox.
 
+For Outlook, select **Inbox only** or a specific folder in the signed-in mailbox. Check the displayed mailbox address and open and save an existing Outlook connection if it reports that incoming messages are off. Verify with a new test mail from a separate address. Confirm it appears in History and check Outlook Drafts in **Draft** mode or the sender's inbox in automatic **Send** mode.
+
+For Gmail and Outlook, read the current default with `get_email_settings`. Preserve the existing display name and signature when using `update_email_settings`, which replaces both fields. Changing the shared signature also affects native email, tools using the workspace default and other mailboxes that opted in. Confirm that scope first. Enable **Use workspace signature** on the intended connection only (`update_messaging_connector`, `use_workspace_signature: true`). The default is off. A nonempty signature replaces Gmail’s own footer. Use `{agent_name}` for the replying assistant. Leave the signature and original quote out of the generated body.
+
+With permission, check a draft in the correct mailbox. Verify the greeting, blank line, separate appointment lines and one signature above the quote. Outlook uses the assistant’s main language (English, German, French or Spanish) and time zone for the quote header. A saved draft does not prove delivery. Twitch chat uses one line. Use plain text for multiline Linq replies.
+
+
 Mailbox and ticket imports can cause real replies to existing items. Select a backlog import only when that outreach is intended; for an ordinary setup, prefer new messages only. A general request to connect an account does not authorize replying to its entire historical backlog.
 
 The current attachment reply path can use available voice-note transcripts and image descriptions. It does not imply that arbitrary PDFs, spreadsheets, archives, or linked files in an email have been read. Do not promise an outbound attachment from an automatic email reply unless the exact action supports and returns it. A supported **human** attachment reply is a different operation.
@@ -370,6 +383,8 @@ Do not ask all channels to “speak” email addresses or punctuation. Written c
 
 Use operation-specific IDs and parameters from the schema. Messaging detail currently includes up to 500 messages in chronological order and temporary media links. A capped result is not proof of complete unlimited history; refresh the detail when a media link expires. Native email detail and connected mailbox messaging detail are different records.
 
+For outbound email and appointment emails in History, inspect the envelope icon by the thread or read optional `messages[].delivery` using the email detail tools above. `accepted` indicates the sending service accepted the message. `delivered` indicates the recipient’s mail server accepted it. Inbox or spam placement remains unknown. Report only the provided recipient-side reason for failures. An absent receipt leaves delivery unconfirmed.
+
 Use `reply_to_conversation` / `POST /api/v1/history/reply` / `famulor reply-to-history-conversation` / `client.api.replyToHistoryConversation` only when the user requested the actual human reply. It sends to a customer and pauses AI; it is not a preview or a read-only debugging operation.
 
 ## Acceptance checklist
@@ -392,7 +407,8 @@ Use synthetic customer data and an explicitly authorized test recipient or owned
 | Mailbox Draft mode | Draft visible, not reported as delivered. |
 | Native email | Body-only reply, correct thread, no duplicated signature or subject. |
 | Website pre-chat and upload | Actual supplied values/content used, no claim of invisible page access. |
-| Website cards | A question with several matching items shows cards whose images and links come from the tool result. With Cards off, the answer is text. |
+| Website widget and Test Chat cards | Ask for several matching items. Check that the reply text and cards appear together and that the images and links match the tool result. With Cards off, the answer is text. |
+| WhatsApp cards | With the service window open, use a test conversation that returns two items. Check that the first send follows tool completion and that the reply is followed by two separate cards in the same order as the items. |
 | Website terms of use | Cancel starts nothing; Accept starts the call or chat, and `metadata.terms_accepted` is on the record. |
 | Website visitor source and context | A campaign URL's allowlisted parameters and the landing page are in History and `metadata.attribution`. Without consent, nothing is remembered across pages. `setContext` values are variables, not contact fields. |
 | Inactivity and conversation-ended automation | Correct final history/outcome and expected automation event; a test webhook remains labeled a test. |

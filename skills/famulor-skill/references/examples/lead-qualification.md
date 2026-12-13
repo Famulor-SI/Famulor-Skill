@@ -25,7 +25,7 @@ This recipe defaults to inbound. Outbound use requires a separately authorized r
 | Written channel | **Assistant Settings → Channels → channel → Advanced → Response behavior**, when Manual channel responses is available: concise written answers and copyable dates/links; retain shared qualification and permission rules. |
 | Analysis | Capture stated need, team size, timing, fit assessment with reason, next step requested, booking status and opt-out outcome. Unknown means unknown, not “no.” |
 
-For a separately authorized outbound implementation, replace the greeting with an accurate purpose statement and a willingness check grounded in verified contact context. Do not invent a previous inquiry. Keep it separate from this inbound configuration and test its opt-out and ending behavior before enabling outreach.
+For a separately authorized outbound implementation, replace the greeting with an AI disclosure, an accurate purpose statement and a willingness check grounded in verified contact context. Do not invent a previous inquiry. Keep it separate from this inbound configuration and test its opt-out and ending behavior before enabling outreach.
 
 ## Runtime capability contract
 

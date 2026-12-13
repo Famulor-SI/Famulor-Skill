@@ -13,7 +13,7 @@ Use this after changing prompts, tools, flows, models, languages or channel sett
 | Live channel test | An exchange on the assigned channel, including sender routing, delivery or a saved draft, and normal usage | An unopened client link or a call that only started ringing does not establish a completed exchange |
 | History + external read-back | Recorded conversation outcome and confirmed external state | Anything missing from the returned evidence |
 
-For a real channel test, use the saved assistant and a connected inbox, sender or number. Send the test message or place the call, then match it to the conversation in History. For a WhatsApp callback, follow the [sender and permission checks](messaging-and-channels.md#test-a-real-whatsapp-callback).
+For a real channel test, use the saved assistant and a connected inbox, sender or number. Obtain approval for real delivery and normal charges before you send the message or place the call. Match the result to the conversation in History. For a WhatsApp callback, follow the [sender and permission checks](messaging-and-channels.md#test-a-real-whatsapp-callback).
 
 Chat simulations retrieve real knowledge when a knowledge base is attached. Other external actions use simulated responses, and flow branches are simplified. Some built-in workflows report unsupported-tool errors instead of simulating success. Voice simulations execute configured tools: bookings, messages and other side effects can be real. Test Chat is also not a promise that connected actions are simulated. Use authorized test recipients and test resources, and agree on any costs or side effects within the user's requested scope before execution.
 
@@ -69,6 +69,10 @@ A call in which the caller never spoke is not scored and is not charged for AI Q
 Response timings describe different stages. Do not sum overlapping recognition, model and speech measurements. Compare equivalent test types and modes. A missing metric means unmeasured, not zero latency; text simulation completion time is not voice response latency. Allow completed history records and measurements to settle before drawing conclusions.
 
 If an outbound call fails before dialing, read `get_call` (or `famulor get-call <call-id>`) and the originating automation step when applicable. **Destination not enabled** (`carrier_rate_missing`) means Famulor stopped the call before dialing because no rate was available. Contact support to check whether calls to that destination can be enabled. For `insufficient_credits`, check the workspace's available balance before advising a top-up.
+
+## Loop history and triage
+
+Use a consented test recording or synthetic fixtures for [Loop history](loop-history.md). Check that timestamps open the corresponding recording when the call has several segments. Verify the summary and fields against the actual exchange. In a missed-ring fixture, a team member who neither owns nor joined the call and lacks workspace access must receive no playback link, transcript or triage detail. Verify an authorized assignment by reading the entry again. Never run a paid analysis solely to check the interface.
 
 ## Report precisely
 

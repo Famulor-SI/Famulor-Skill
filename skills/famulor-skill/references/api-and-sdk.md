@@ -4,7 +4,7 @@ Use the interface already connected to the user's workspace. MCP fits interactiv
 
 ## Find any endpoint
 
-The [complete operation index](api/index.md) covers **535 public REST operations across 40 areas**, reviewed on 2026-11-12. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
+The [complete operation index](api/index.md) covers **642 public REST operations across 42 areas**, reviewed on 2026-12-13. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
 
 For exact request shapes without loading the entire catalog:
 
@@ -17,6 +17,8 @@ python3 skills/famulor-skill/scripts/find-operation.py update-whatsapp-sender-pr
 From an installed skill folder, shorten the path to `scripts/find-operation.py`. Output includes path/query/header parameters, required fields, type and enum constraints, request content types, actual CLI flags, response status/media types and only the reachable schema definitions. This is a dated discovery aid, not a validator. Business rules and permissions remain enforced by the server. Check the [current API reference](https://docs.famulor.io/api-reference/introduction), live MCP schema or installed client help before execution. Request examples, default values, descriptive prose and response property schemas are intentionally absent from the bundled JSON.
 
 Do not infer MCP arguments from REST parameters or convert an SDK method into a tool name. For example, an action endpoint may correspond to several MCP tools. Discover the tool's actual input schema.
+
+For a worked example of a user-owned credential, see [Loop history and triage](loop-history.md). It follows a recorded call from personal transcription preferences through workspace field extraction and team assignment.
 
 ## Connect to the correct workspace
 
@@ -59,7 +61,7 @@ Replace `ASSISTANT_ID` with an ID returned by the current workspace. File input 
 
 `--dry-run` sends no API request. It can still print sensitive request-body content, so inspect output privately and avoid sharing it unredacted. Some destructive commands require `--yes` in automation; the flag supplies client confirmation, not user authorization. Outbound calls and campaign starts can execute without an interactive prompt, so do not rely on the CLI to decide whether outreach was requested.
 
-Use `--all` for supported paginated lists, `--output jsonl` for pipelines and `--output-file` for binary output. Four browser-oriented operations are deliberately hidden from the normal command interface in this snapshot; their index entries identify a browser/raw-API route instead of advertising a direct command. Read [the CLI guide](https://docs.famulor.io/cli/overview) for profiles, output and login details.
+Use `--all` for supported paginated lists, `--output jsonl` for pipelines and `--output-file` for binary output. Two browser-oriented operations are deliberately hidden from the normal command interface in this snapshot; their index entries identify a browser/raw-API route instead of advertising a direct command. Read [the CLI guide](https://docs.famulor.io/cli/overview) for profiles, output and login details.
 
 ## TypeScript SDK workflow
 
@@ -182,6 +184,14 @@ famulor get-campaign-analytics CAMPAIGN_UUID --from 2026-11-01 --to 2026-11-30
 
 The TypeScript lines are illustrative: check the installed SDK's request and response types, and read back each campaign before claiming it saved or launched. `launch_required`, `attestation_required` and `sequence_changed` are recovery signals, not reasons to retry with a confirmation the user never gave.
 
+## Milian Autopilot
+
+Use the settings toolset with a workspace owner, administrator or scoped service account. Dashboard suggestions start enabled. Read the setting with `get_milian_autopilot` or `famulor get-milian-autopilot`. Read the current suggestion with `get_milian_suggestion` or `famulor get-milian-suggestion`. The read uses no credits and only checks call, in-call tool and post-call automation statuses from the last 24 hours. A `tool_failure` can occur during a completed call. If the user requests analysis, open the referenced call, compare the failed tool action with the transcript if available and look for a later successful attempt. A spoken promise alone does not confirm success. Never retry a booking based on this suggestion. An empty result can mean that suggestions are off. Check the returned setting first.
+
+Only change the setting when an administrator asks to change it for everyone. For example, `update_milian_autopilot` with `enabled: false` or `famulor update-milian-autopilot --enabled false` stops these suggestions. Verify the setting after saving. Scheduled routines continue. See [the API, permissions and typed methods](https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions).
+
+When preparing a scripted assistant, list the supplied sections and branches. Keep exact lines intact, apply the latest corrections and only ask for missing details. Compare the saved prompt, greeting and flow with the source. Report any uncovered sections. A live call needs separate permission and evidence.
+
 ## Milian Mission templates
 
 The app's template gallery is also available as a read-only list. Each template includes a `prompt` with `{placeholders}`, an `inputs` list containing the question for each placeholder (`id` is the placeholder name without braces), and either `schedule` fields or a platform `event`. In the app, the gallery appears under **Recommendations** on the empty Missions page and under **New mission → From a template**. Choosing a template opens Milian, which asks for the missing details.
@@ -247,6 +257,19 @@ famulor send-sms --from-number-id NUMBER_UUID --to +4915112345678 --body "Hello"
 The submit command is illustrative: replace 500 with the accepted current quote. Sender approval and activation must precede sending; the only exception is a registered test number while a booked sender is in review, which uses RCS without SMS fallback; the assistant answers it only when automatic replies are on for that connection. Senders in network review are re-checked automatically every 15 minutes; `refreshCompanySender` or `refresh-sms-rcs-sender` checks immediately. See [messaging and channels](messaging-and-channels.md) for complete consent, branding, length and fallback checks. CLI/SDK and native connector distribution are separate releases; inspect the installed version's actual methods before execution.
 
 
+To use a configured workspace signature in a Gmail or Outlook connection, verify the mailbox and default before writing. Run either the command or its SDK equivalent once. Omit the field to keep the current setting or set it to false to opt out.
+
+```bash
+famulor get-email-settings
+famulor update-messaging-connector CONNECTOR_UUID --use-workspace-signature true
+```
+
+```typescript
+await client.api.updateMessagingConnector({
+  path: { id: connectorId }, body: { use_workspace_signature: true },
+});
+```
+
 Choose incoming routing explicitly when a company sender has several connections:
 
 ```typescript
@@ -297,3 +320,9 @@ For permanent Audience contact deletion, list the matching contacts and ask the 
 ## Import Audience contacts in the background
 
 Use a user credential with lead write access. Submit up to 200 rows per request with `submitLeadImportChunk` in the SDK or `famulor submit-lead-import-chunk`. Each chunk uses the same client-generated UUID and total chunk count. Send zero-based indices in order. If a response is lost, repeat the same ID and index. The final chunk queues the job. Read the import with `getLeadImport` or `famulor get-lead-import`. Check the final result before retrying rows after a conflict. Contacts committed before the conflict are already in Audience.
+
+### Connect an additional inbound phone number
+
+Read the phone number’s current `inbound_target` with `famulor get-phone-number <id>`. To connect or disconnect only that number, send `inbound_assignment` to `famulor update-phone-number <id> --inbound-assignment '<json>'`, `PATCH /phone-numbers/{id}`, or the MCP tool `assign_phone_number`. The object contains `assistant_id` and `expected_target`. Use `expected_target: null` only for an unassigned number. Use `assistant_id: null` to disconnect the number. Read the current destination again after an HTTP 409.
+
+Confirm with the workspace operator before replacing an active route. To change a Loop destination to an assistant while keeping that assistant’s other numbers, use `famulor set-loop-number-route <id>` or `set_loop_number_route` with the destination assistant and the same `inbound_assignment` object. Keep outgoing caller ID configured separately.
