@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.25 · 2026-12-13
+
+- Check the link type before describing regular referral credits or partner commission.
+- Check new partner commissions in EUR and use the recorded amounts for refunds and older balances.
+- Refresh the billing tools and the API catalog for 633 tools and 634 API operations.
+
 ## 2.8.24 · 2026-12-12
 
 - Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
