@@ -1,6 +1,6 @@
 # Simulations API operations
 
-Reviewed 2026-12-12. 6 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-12. 7 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -8,6 +8,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 
 | Operation ID / SDK method suffix | HTTP endpoint | CLI command | Purpose |
 | --- | --- | --- | --- |
+| `compareAssistantTest` | `POST /assistants/{id}/tests/{testId}/compare` | `famulor compare-assistant-test` | [Compare assistant instructions](https://docs.famulor.io/api-reference/introduction) |
 | `createAssistantTest` | `POST /assistants/{id}/tests` | `famulor create-assistant-test` | [Create simulation test](https://docs.famulor.io/api-reference/simulations/create-simulation-test) |
 | `createAssistantTestFromCall` | `POST /assistants/{id}/tests/from-call` | `famulor create-assistant-test-from-call` | [Create simulation test from call](https://docs.famulor.io/api-reference/simulations/create-simulation-test-from-call) |
 | `deleteAssistantTest` | `DELETE /assistants/{id}/tests/{testId}` | `famulor delete-assistant-test` | [Delete simulation test](https://docs.famulor.io/api-reference/simulations/delete-simulation-test) |
