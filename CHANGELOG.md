@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.27 · 2026-12-13
+
+- Find Loop recording and transcription preferences, review automatic triage eligibility and resend a signed webhook for a single call.
+
 ## 2.8.26 · 2026-12-13
 
 - Check when the completed reply and its interactive cards appear in web chat, Test Chat and WhatsApp.
