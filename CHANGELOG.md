@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.30 · 2026-12-13
+
+- Check the reward type before describing a referral link, and use the recorded currency for partner commissions and refunds.
+
 ## 2.8.29 · 2026-12-13
 
 - Configure separate Loop triage, Inbox categories and routing rules, then test the matching fields.
