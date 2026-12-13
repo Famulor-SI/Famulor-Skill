@@ -35,7 +35,9 @@ Do not claim zero data retention for every model. Zero data retention at the mod
 
 ## Retention
 
-Set deletion periods under **Settings → Data Retention** (`get_retention_settings`): 1 to 24 months per category (calls with recordings and transcripts, Loop calls with their recordings and voicemails, campaign leads, chats and messages, emails, SMS, and solved or closed Inbox tasks; open tasks are kept). Internal notes, activity, Inbox state and @Milian replies are deleted together with their entry. The plan default is 24 months. Enterprise plans can also set 0 days for stored workspace data. Support deletes a single record on request when the customer cannot delete it in the platform.
+Set deletion periods under **Settings → Data Retention** (`get_retention_settings`): 1 to 24 months per category (calls with recordings and transcripts, campaign leads, chats and messages, emails, SMS). The plan default is 24 months. Enterprise plans can also set 0 days for stored workspace data. Support deletes a single record on request when the customer cannot delete it in the platform.
+
+Check the categories exposed by the workspace before discussing [Loop and Inbox retention in the preview](history-inbox.md#data-retention).
 
 ## Privacy controls per assistant
 

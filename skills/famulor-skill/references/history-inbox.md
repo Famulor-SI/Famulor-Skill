@@ -1,5 +1,9 @@
 # History Inbox
 
+**Preview only.** Before using these steps, verify that the connected workspace exposes the relevant operations, parameters and tools. The included catalog covers the released service. If Inbox settings or tasks are unavailable, use [History](api/history.md) and `get_history_triage` for existing entries. Do not promise a new task, a due date or a reply from Milian. A bulk status tool alone does not establish support for standalone tasks.
+
+Check the live schemas before using each example. Ask before changing workspace rules, assigning a person, adding a note, creating or deleting a task, or spending credits. A test of this guide must not send a message or start a call without approval.
+
 Use this workflow when a user asks what needs a person today: a failed handoff, a missed Loop call, an email or chat nobody answered, a note that mentions a teammate, a follow-up task or an entry someone flagged by hand. The Inbox is a work list over calls, email threads, messaging conversations, Loop calls and standalone tasks. It is **opt-in per workspace** and off until an owner or admin switches it on. Do not use it for transcripts, recordings or the full conversation list. Use [History](api/history.md) and the [calls toolset](toolsets/calls.md) for those.
 
 ## Check that the Inbox is on
@@ -42,13 +46,25 @@ On a list entry, `triage.inbox_reason` is one of `handoff_failed`, `loop_missed`
 
 `get_history_inbox_settings` returns the rule layers: one workspace default, optional layers per assistant and one for Loop. The most specific layer wins and a layer stores only the switches it sets. Change one with `update_history_inbox_settings` or `PUT /history/inbox/settings` (`settings:write`, workspace owner or admin). Read first and send the smallest change.
 
+Enable the negative sentiment rule for the workspace.
+
 ```json
 {"scope":"workspace","rules":{"negative_sentiment":true}}
+```
+
+Disable the assistant layer.
+
+```json
 {"scope":"assistant","assistant_id":"ASSISTANT_ID","enabled":false}
+```
+
+Reset an assistant to the workspace defaults.
+
+```json
 {"scope":"assistant","assistant_id":"ASSISTANT_ID","reset":true}
 ```
 
-The last example removes the assistant layer so the workspace default applies again. The fields a workspace uses in the Inbox (`priority`, `severity`, `categories`, `group`) are `used_fields` of `update_history_triage_settings`. Switching on `callback_requested` uses additional workspace credits and needs the Message labels and triage plan feature. Confirm the cost first.
+The fields a workspace uses in the Inbox (`priority`, `severity`, `categories`, `group`) are `used_fields` of `update_history_triage_settings`. Switching on `callback_requested` uses additional workspace credits and needs the Message labels and triage plan feature. Confirm the cost first.
 
 ## Tasks
 
@@ -69,7 +85,7 @@ A task is an Inbox entry of its own, with no call, email or chat behind it, for 
 - **Notes and activity:** read them with `get_history_triage` and `kind` `task`. `update_history_triage` and `add_history_comment` accept `task` as `kind` like any other entry.
 
 ```bash
-famulor create-history-task --title "Prepare offer for Mueller GmbH" --due-at 2026-12-14T09:00:00+01:00
+famulor create-history-task --title "Prepare a sample offer" --due-at 2027-01-14T09:00:00+01:00 --dry-run
 ```
 
 ## Due dates
@@ -103,6 +119,10 @@ The built-in tool **Tasks** lets an assistant check, create and update Inbox tas
 - **Limits:** at most 3 new tasks per call or conversation, no duplicate of an open task with the same title from the last 7 days, no changes to closed tasks. A due time without an offset counts as workspace local time; a time in the past is refused. Voice simulations write no tasks.
 
 Tasks written this way show the assistant's name in the activity and carry a link to the source call or conversation. Inbox must be on, or the assistant reports it cannot write the task.
+
+## Data retention
+
+Inspect `get_retention_settings` before quoting any retention period. Where separate categories are available, confirm the settings for Loop calls including recordings and voicemail, and for solved or closed Inbox tasks. Open tasks are kept under this policy. Internal notes, activity, Inbox state and Milian replies follow the underlying entry. Check the [retention guide](privacy-and-legal.md) before advising on deletion.
 
 ## Limits
 

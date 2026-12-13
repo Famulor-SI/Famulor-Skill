@@ -25,26 +25,46 @@ class PublicCatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = json.loads((SKILL / "references/api/catalog.json").read_text())
+        cls.inbox_preview = json.loads((ROOT / "tests/fixtures/history-inbox-preview.json").read_text())
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 650)
+        self.assertEqual(len(operations), 645)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         comparison = index["compareAssistantTest"]
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 650)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 650)
+        self.assertEqual(len({op["operationId"] for op in operations}), 645)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 645)
         self.assertEqual(len({op["group"] for op in operations}), 42)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])
             self.assertFalse(op["path"].startswith(("/api/", "/admin/", "/internal/")))
 
+    def test_preview_stays_separate_from_published_operations(self):
+        guide = (SKILL / "references/history-inbox.md").read_text()
+        availability = guide.split("## Check", 1)[0]
+        self.assertIn("Preview only", availability)
+        self.assertIn("verify", availability)
+        self.assertIn("get_history_triage", availability)
+        self.assertEqual(len(self.inbox_preview["operations"]), 8)
+        self.assertEqual(len(self.inbox_preview["tools"]), 7)
+        self.assertIn("--dry-run", guide.split("famulor create-history-task", 1)[1].splitlines()[0])
+        # Promote the guide and run the preview checks against the live
+        # catalog together when these operations become available.
+        published = {op["operationId"] for op in self.catalog["operations"]}
+        for op in self.inbox_preview["operations"]:
+            self.assertNotIn(op["operationId"], published)
+        toolsets = "\n".join(p.read_text() for p in (SKILL / "references/toolsets").glob("*.md"))
+        for tool in self.inbox_preview["tools"]:
+            self.assertNotIn(f"`{tool}`", toolsets)
+            self.assertIn(f"`{tool}`", guide)
+
     def test_history_inbox_workflow(self):
-        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        operations = {op["operationId"]: op for op in self.inbox_preview["operations"]}
         guide = (SKILL / "references/history-inbox.md").read_text()
         calls = (SKILL / "references/toolsets/calls.md").read_text()
         for operation, method, path in (
@@ -56,12 +76,12 @@ class PublicCatalogTests(unittest.TestCase):
             self.assertEqual((op["method"], op["path"]), (method, path))
         for name in ("get_history_inbox_settings", "update_history_inbox_settings", "update_history_inbox_statuses"):
             self.assertIn(name, guide)
-            self.assertIn(name, calls)
+        self.assertIn("update_history_inbox_statuses", calls)
         self.assertEqual(operations["listHistoryInbox"]["cli"]["command"], "list-history-inbox")
         self.assertIn("famulor list-history-inbox", guide)
 
     def test_history_tasks_and_milian_notes(self):
-        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        operations = {op["operationId"]: op for op in self.inbox_preview["operations"]}
         guide = (SKILL / "references/history-inbox.md").read_text()
         calls = (SKILL / "references/toolsets/calls.md").read_text()
         for operation, method, path in (
@@ -75,9 +95,23 @@ class PublicCatalogTests(unittest.TestCase):
             self.assertEqual((op["method"], op["path"]), (method, path))
         for name in ("list_history_tasks", "get_history_task", "create_history_task", "update_history_task", "delete_history_task"):
             self.assertIn(name, guide)
+            self.assertIn(name, self.inbox_preview["tools"])
         self.assertIn("add_history_comment", calls)
         for text in ("ask_milian", "milian:write", "@Milian yes", "include_team_tasks", "due_at"):
             self.assertIn(text, guide)
+
+    def test_whatsapp_callback_example_previews_the_published_request(self):
+        op = next(o for o in self.catalog["operations"] if o["operationId"] == "startWhatsAppOutboundCall")
+        guide = (SKILL / "references/messaging-and-channels.md").read_text()
+        section = guide.split("### Test a real WhatsApp callback", 1)[1].split("\n### ", 1)[0]
+        example = section.split("```sh", 1)[1].split("```", 1)[0]
+        self.assertIn("famulor " + op["cli"]["command"], example)
+        flags = {s for s in example.split() if s.startswith("--")}
+        self.assertEqual(flags, {"--connector-id", "--assistant-id", "--to-number", "--dry-run"})
+        self.assertLessEqual(flags - {"--dry-run"}, {field["flag"] for field in op["cli"]["bodyFields"]})
+        self.assertIn("explicit approval", section)
+        self.assertIn("History", section)
+        self.assertIn("start_whatsapp_outbound_call", section)
 
     def test_loop_post_call_and_triage_workflow(self):
         operations = {op["operationId"]: op for op in self.catalog["operations"]}

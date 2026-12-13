@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.33"
+  version: "2.8.37"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -19,8 +19,8 @@ Turn the user's business outcome into a channel-appropriate assistant or a verif
 | A new assistant, prompt review, configuration or language setup | [Assistant design](references/assistant-design.md) |
 | A complete example, demo-inspired assistant or the shape of an excellent finished result | [Worked examples](references/examples/README.md); load only the closest scenario |
 | Phone reception, appointment booking, opted-in outbound qualification, GPT-Live Full Duplex | [Voice prompting](references/voice-prompting.md) |
+| History Inbox, tasks, due dates or notes for Milian | [History Inbox preview](references/history-inbox.md) only after verifying the live schema. For current entries use [History triage](references/loop-history.md#assign-a-follow-up). |
 | Loop recordings, one-off transcription, reruns, personal preferences and team follow-up | [Loop history and triage](references/loop-history.md) |
-| What needs a person today: the History Inbox, its views, rules, needs-human flag, mentions, tasks, due dates and @Milian notes | [History Inbox](references/history-inbox.md) |
 | Outreach campaigns: templates, call sequences, launch confirmation, local presence, analytics | [Campaigns and sequences](references/campaigns.md) |
 | WhatsApp, SMS with optional RCS, website text chat, social messaging or email | [Messaging and channels](references/messaging-and-channels.md) |
 | Sending an approved WhatsApp template or notifying the team in Slack, Discord, Microsoft Teams or Google Chat during a conversation | [WhatsApp template and team notification tools](references/messaging-and-channels.md#whatsapp-template-and-team-notification-tools) |
@@ -57,23 +57,25 @@ https://app.famulor.io/mcp?toolsets=assistants,calls
 | Toolset | Use for | Tools | Reference |
 | --- | --- | ---: | --- |
 | `assistants` | Assistants, prompts, models, voices, tools, bookings and tests | 139 | [Assistants](references/toolsets/assistants.md) |
-| `calls` | Unified history, transcripts, quality review and permitted call control | 61 | [Calls](references/toolsets/calls.md) |
+| `calls` | Unified history, transcripts, quality review and permitted call control | 58 | [Calls](references/toolsets/calls.md) |
 | `campaigns` | Campaigns, audience, leads, consent and suppression | 45 | [Campaigns](references/toolsets/campaigns.md) |
 | `messaging` | WhatsApp, social channels, email, templates and conversations | 57 | [Messaging](references/toolsets/messaging.md) |
 | `telephony` | Numbers, own carriers, routing and team calling | 85 | [Telephony](references/toolsets/telephony.md) |
 | `knowledge` | Documents, FAQs, websites and connected knowledge sources | 28 | [Knowledge](references/toolsets/knowledge.md) |
 | `dashboards` | Analytics and dashboard widgets | 19 | [Dashboards](references/toolsets/dashboards.md) |
-| `automations` | Workflows, connections, CRM sync, Missions and run history | 94 | [Automations](references/toolsets/automations.md) |
+| `automations` | Workflows, connections, CRM sync, Missions and run history | 86 | [Automations](references/toolsets/automations.md) |
 | `billing` | Balance, usage, invoices and billing recovery | 34 | [Billing](references/toolsets/billing.md) |
-| `settings` | Workspaces, preferences, retention, domains and credentials | 55 | [Settings](references/toolsets/settings.md) |
+| `settings` | Workspaces, preferences, retention, domains and credentials | 58 | [Settings](references/toolsets/settings.md) |
 | `platform` | Authorized reseller customer management | 19 | [Reseller management](references/toolsets/platform.md) |
 | `migration` | Preview and import supported legacy resources | 2 | [Migration](references/toolsets/migration.md) |
-| `tasks` | Durable exports, crawls, simulations, preparation and Inbox tasks | 8 | [Tasks](references/toolsets/tasks.md) |
+| `tasks` | Durable exports, crawls, simulations and preparation | 4 | [Tasks](references/toolsets/tasks.md) |
 | `milian` | Workspace questions and voice sessions using additional credits | 2 | [Milian](references/toolsets/milian.md) |
 
-The dated snapshot contains **648 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
+The dated snapshot contains **644 tools** across 14 groups. `list_mcp_toolsets` reports groups visible to a custom connection. The public `assistant-history` profile intentionally provides only 11 read tools. Installing a skill cannot expand that connection's permissions. Model-catalog visibility may require AI Safety & Control; use available defaults rather than trying to bypass a denial.
 
 ### Review workspace results and test one improvement
+
+For proactive dashboard suggestions, [check Milian Autopilot](references/api-and-sdk.md#milian-autopilot) in the settings toolset. Verify the referenced call or run before proposing a change. A suggestion never grants permission to run an action.
 
 Use `get_workspace_briefing` in the settings toolset for the previous calendar day in the workspace timezone. Lead with outcomes and open decisions. Only include matched credits and the number of calls with charges when the user asks about costs. Do not add bookings, qualified leads and connected callbacks together. A single call can contribute to all three. For a time-of-day question, use `hourly` when present. Convert each `start_at` to the workspace timezone and keep repeated hours distinct when the clocks change. If only totals are available, say so. Distinguish current decisions from yesterday's counts. Missing charges are unknown.
 

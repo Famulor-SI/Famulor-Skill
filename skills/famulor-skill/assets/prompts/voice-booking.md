@@ -56,3 +56,5 @@ the caller is finished. Avoid repeating its configured farewell.
 For Magicline Connect trial sessions, confirm the total participant count before booking. Confirm it from the booking receipt. If a repeat requests a different count, or the existing receipt does not verify that count, explain that the studio needs to check or change the existing booking.
 
 Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, changed participant count on a repeated booking, unsupported cancellation.
+
+Run the [offline voice-agent test cases](https://github.com/Famulor-SI/voice-agent-test-cases#run-the-examples) to check that the assistant confirms a booking only after the booking tool reports success, and offers an alternative if the tool fails.

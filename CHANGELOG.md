@@ -1,13 +1,29 @@
 # Changelog
 
+## 2.8.37 · 2026-12-14
+
+- Add the History Inbox preview for views, rules, follow-up tasks, due dates, mentions and Milian notes. Check availability before using these steps and use the existing History triage tools where needed.
+- Explain the Tasks tool, contact identification, permissions, metered requests, one-time confirmation and retention where supported.
+- Test the preview contract separately from the released catalog of 644 tools and 645 operations.
+
+## 2.8.36 · 2026-12-14
+
+- Test a connected assistant on its assigned channel and check the exchange in History.
+- Preview a WhatsApp callback with the published command. Check sender assignment, recipient permission and normal voice charges before calling. Only use the optional test flag when supported.
+
+## 2.8.35 · 2026-12-14
+
+- Link the hotel front desk example and the offline booking checks from the first steps and the voice booking recipe.
+
+## 2.8.34 · 2026-12-14
+
+- Set a default meeting location per native event type and choose whether the assistant asks. Check the booked location across calls, chat, messages and email.
+- Map the ordered locations and assistant preference to the event type contract and the selected location to a booking.
+
 ## 2.8.33 · 2026-12-13
 
-- Find out what needs a person today with the History Inbox: choose a view, sort and source, flag an entry for a person, mention a teammate and adjust the rules per workspace, assistant or Loop. The Inbox is off until a workspace owner or admin switches it on.
-- Hand out tasks and due dates in the History Inbox: create, change and delete standalone tasks, set a due date on any entry and treat tasks like other entries in triage, notes and status changes.
-- Hand a note to Milian with `ask_milian`. Explain the extra `milian:write` scope, the team-member key, the billing like a Milian chat message, the 24-hour `@Milian yes` confirmation and the single run per entry.
-- Explain the assistant built-in Tasks tool: identified contacts, the team-task switch, the limit of 3 created tasks per conversation and workspace-time due dates.
-- Explain the new Data Retention periods for Loop calls (with recordings) and for solved or closed tasks, and that notes, activity and @Milian replies go with their entry.
-- Update the catalog to 648 tools and 650 operations.
+- Look up a recent dashboard suggestion, verify its evidence and manage Milian Autopilot for a workspace.
+- Preserve the supplied script and distinguish a saved configuration from a successful call test.
 
 ## 2.8.32 · 2026-12-13
 

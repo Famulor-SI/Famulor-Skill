@@ -1,0 +1,78 @@
+{
+  "openapiSha256": "0e905949763e07912fb27f3ad6128ca32be2e9d7390474ebc7adc49447759ae8",
+  "operations": [
+    {
+      "operationId": "createHistoryTask",
+      "method": "POST",
+      "path": "/history/tasks",
+      "cli": {
+        "command": "create-history-task"
+      }
+    },
+    {
+      "operationId": "deleteHistoryTask",
+      "method": "DELETE",
+      "path": "/history/tasks/{id}",
+      "cli": {
+        "command": "delete-history-task"
+      }
+    },
+    {
+      "operationId": "getHistoryInboxSettings",
+      "method": "GET",
+      "path": "/history/inbox/settings",
+      "cli": {
+        "command": "get-history-inbox-settings"
+      }
+    },
+    {
+      "operationId": "getHistoryTask",
+      "method": "GET",
+      "path": "/history/tasks/{id}",
+      "cli": {
+        "command": "get-history-task"
+      }
+    },
+    {
+      "operationId": "listHistoryInbox",
+      "method": "GET",
+      "path": "/history/inbox",
+      "cli": {
+        "command": "list-history-inbox"
+      }
+    },
+    {
+      "operationId": "listHistoryTasks",
+      "method": "GET",
+      "path": "/history/tasks",
+      "cli": {
+        "command": "list-history-tasks"
+      }
+    },
+    {
+      "operationId": "updateHistoryInboxSettings",
+      "method": "PUT",
+      "path": "/history/inbox/settings",
+      "cli": {
+        "command": "update-history-inbox-settings"
+      }
+    },
+    {
+      "operationId": "updateHistoryTask",
+      "method": "PATCH",
+      "path": "/history/tasks/{id}",
+      "cli": {
+        "command": "update-history-task"
+      }
+    }
+  ],
+  "tools": [
+    "create_history_task",
+    "delete_history_task",
+    "get_history_inbox_settings",
+    "get_history_task",
+    "list_history_tasks",
+    "update_history_inbox_settings",
+    "update_history_task"
+  ]
+}

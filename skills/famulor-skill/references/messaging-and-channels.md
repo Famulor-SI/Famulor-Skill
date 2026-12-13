@@ -1,5 +1,7 @@
 # Messaging, web chat, and email
 
+For scheduling in messages or email, follow [native booking locations](assistant-design.md#native-booking-locations). If choice is enabled, keep the guest’s selection across turns. Keep the time offset on the offered slot. Confirm the local time and location from the saved booking.
+
 Use this reference when designing or changing a customer-facing text assistant, connecting a channel, or checking why a reply differs between channels. Read [assistant design](assistant-design.md) for the shared business prompt, [messaging tools](toolsets/messaging.md) for channel operations, and [call and history tools](toolsets/calls.md) for conversation evidence. Discover the live schema before executing an operation.
 
 ## Choose the actual channel first
@@ -25,6 +27,24 @@ The same assistant can be connected to several channels, but each has its own co
 Some connectors require Beta Features or a plan entitlement. Read the current available channels and connection status; a connector appearing in this guide does not mean it is enabled in every workspace.
 
 In Slack, Teams, Discord, Google Chat, Mattermost, Webex, Lark, Linear, Notion and Twitch, one @mention opens the thread: later messages in the same thread reach the assistant without a new mention. Everyone in that thread can read the replies, so keep private customer data out of shared threads.
+
+### Test a real WhatsApp callback
+
+Choose an active WhatsApp sender assigned to the assistant for outbound calls. Check that the workspace plan includes WhatsApp voice and outbound calling is enabled for that sender. Use your own WhatsApp number in international format with its leading `+`. Verify that the recipient currently allows calls from this sender. Grant or renew permission in WhatsApp if prompted. The sender’s calling-readiness status alone cannot confirm permission for an individual recipient.
+
+With an authorized workspace connection and `calls:write`, preview the ordinary outbound request with the IDs from the workspace. This command builds the request locally. It cannot verify delivery or recipient permissions.
+
+```sh
+famulor start-whatsapp-outbound-call --connector-id "$CONNECTOR_ID" \
+  --assistant-id "$ASSISTANT_ID" --to-number "$MY_WHATSAPP_NUMBER" \
+  --dry-run
+```
+
+**Optional test mode.** Only use `--test-call` if both the connected service and the installed command explicitly support it. Check `famulor start-whatsapp-outbound-call --help` and the current operation schema first. The same check applies to `test_call: true` in the API and MCP tool. If the user requests this mode and it is absent, stop. Do not substitute an ordinary outbound call.
+
+Get explicit approval for the sender, recipient and normal WhatsApp voice charges before removing `--dry-run` or calling `start_whatsapp_outbound_call` or `POST /api/v1/calls/whatsapp-outbound`. Even a callback for testing places a real call. Answer it, then use its call ID to check the outcome and usage in History. If dialing was unconfirmed, check History before trying again.
+
+To test WhatsApp text, send a message from your own WhatsApp account to the connected assistant number, then verify the reply in that conversation. A voice note follows this messaging path. For a live voice conversation, use a WhatsApp call.
 
 ### Why a successful test on one channel is insufficient
 
