@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.36 · 2026-12-14
+
+- Test a connected assistant on its assigned channel and check the exchange in History.
+- Preview a WhatsApp callback with the published command. Check sender assignment, recipient permission and normal voice charges before calling. Only use the optional test flag when supported.
+
 ## 2.8.35 · 2026-12-14
 
 - Link the hotel front desk example and the offline booking checks from the first steps and the voice booking recipe.

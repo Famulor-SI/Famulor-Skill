@@ -43,6 +43,19 @@ class PublicCatalogTests(unittest.TestCase):
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])
             self.assertFalse(op["path"].startswith(("/api/", "/admin/", "/internal/")))
 
+    def test_whatsapp_callback_example_previews_the_published_request(self):
+        op = next(o for o in self.catalog["operations"] if o["operationId"] == "startWhatsAppOutboundCall")
+        guide = (SKILL / "references/messaging-and-channels.md").read_text()
+        section = guide.split("### Test a real WhatsApp callback", 1)[1].split("\n### ", 1)[0]
+        example = section.split("```sh", 1)[1].split("```", 1)[0]
+        self.assertIn("famulor " + op["cli"]["command"], example)
+        flags = {s for s in example.split() if s.startswith("--")}
+        self.assertEqual(flags, {"--connector-id", "--assistant-id", "--to-number", "--dry-run"})
+        self.assertLessEqual(flags - {"--dry-run"}, {field["flag"] for field in op["cli"]["bodyFields"]})
+        self.assertIn("explicit approval", section)
+        self.assertIn("History", section)
+        self.assertIn("start_whatsapp_outbound_call", section)
+
     def test_loop_post_call_and_triage_workflow(self):
         operations = {op["operationId"]: op for op in self.catalog["operations"]}
         guide = (SKILL / "references/loop-history.md").read_text()
