@@ -184,6 +184,14 @@ famulor get-campaign-analytics CAMPAIGN_UUID --from 2026-11-01 --to 2026-11-30
 
 The TypeScript lines are illustrative: check the installed SDK's request and response types, and read back each campaign before claiming it saved or launched. `launch_required`, `attestation_required` and `sequence_changed` are recovery signals, not reasons to retry with a confirmation the user never gave.
 
+## Milian Autopilot
+
+Use the settings toolset with a workspace owner, administrator or scoped service account. Dashboard suggestions start enabled. Read the setting with `get_milian_autopilot` or `famulor get-milian-autopilot`. Read the current suggestion with `get_milian_suggestion` or `famulor get-milian-suggestion`. The read uses no credits and only checks call and post-call automation statuses from the last 24 hours. An empty result can mean that suggestions are off. Check the returned setting first.
+
+Only change the setting when an administrator asks to change it for everyone. For example, `update_milian_autopilot` with `enabled: false` or `famulor update-milian-autopilot --enabled false` stops these suggestions. Verify the setting after saving. Scheduled routines continue. See [the API, permissions and typed methods](https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions).
+
+When preparing a scripted assistant, list the supplied sections and branches. Keep exact lines intact, apply the latest corrections and only ask for missing details. Compare the saved prompt, greeting and flow with the source. Report any uncovered sections. A live call needs separate permission and evidence.
+
 ## Milian Mission templates
 
 The app's template gallery is also available as a read-only list. Each template includes a `prompt` with `{placeholders}`, an `inputs` list containing the question for each placeholder (`id` is the placeholder name without braces), and either `schedule` fields or a platform `event`. In the app, the gallery appears under **Recommendations** on the empty Missions page and under **New mission → From a template**. Choosing a template opens Milian, which asks for the missing details.
