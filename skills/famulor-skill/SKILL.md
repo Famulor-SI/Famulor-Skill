@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.29"
+  version: "2.8.30"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -123,6 +123,10 @@ For a concrete target, use one [worked example](references/examples/README.md) a
 **History:** `list_history` is an omnichannel index. Use a detail tool when available; a preview is not a full transcript. Use `get_call` for call detail and `get_email_history_item` for a native email thread. Do not infer active speech processing from a text-chat configuration's voice settings. For a requested bulk Inbox status change, use `update_history_inbox_statuses` with the selected History IDs and kinds. Use `solved` to mark them as done or `open` to reopen them. Check each result and retry only entries that still need a change.
 
 **Voice and messaging:** customer assistant handoff supports voice, web chat, messaging and native email; Milian is the separate platform copilot. Distinguish assistant handoff, transfer to a human, pause for human takeover and conversation end. Confirm a booking, send or transfer only from its successful tool result. A transfer tool can refuse outside its own hours while the call continues. Quick replies stay off until enabled; one assistant setting covers the website widget, Test Chat and WhatsApp Cloud and Coexistence conversations ([quick replies](references/messaging-and-channels.md#whatsapp-quick-replies)). A voice test can run real tools; review its effects before execution. A caller who never spoke is not scored.
+
+**Referral links.** Read `reward_type` from `get_referrals` before describing a reward. With `credits`, both workspaces earn the listed credits after the first qualifying payment, subject to the cap. With `commission`, Settings shows the same link as the partner dashboard. Only the partner earns commission. Neither side gets referral credits. History can include older regular referrals.
+
+**Partner commission.** Use `get_partner_summary` to distinguish available EUR from pending commission. New commissions convert to EUR when booked. Use the amounts returned by `list_partner_ledger` for refunds and older entries. Keep any historical balances in their listed currency. Check payout eligibility and confirm the workspace and amount before requesting a transfer.
 
 **Custom payments.** For platform or reseller billing, look up the payment and verify its customer, workspace, status and available actions. To edit an unused payment link, confirm the replacement terms and whether to notify the customer. Call `create_custom_payment` with `replace_payment_id`, the same payment kind and `channel: payment_link`. Retry with identical terms after an uncertain result. To close only the unused link, use `run_custom_payment_action` with `deactivate_link`. For a running subscription, confirm the effective date and use `cancel_at_period_end` to end renewal. Verify the returned link or scheduled cancellation.
 
