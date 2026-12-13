@@ -1,8 +1,12 @@
 # Changelog
 
-## 2.8.30 · 2026-12-13
+## 2.8.31 · 2026-12-13
 
 - Find out what needs a person today with the History Inbox: choose a view, sort and source, flag an entry for a person, mention a teammate and adjust the rules per workspace, assistant or Loop. The Inbox is off until a workspace owner or admin switches it on.
+
+## 2.8.30 · 2026-12-13
+
+- Check the reward type before describing a referral link, and use the recorded currency for partner commissions and refunds.
 
 ## 2.8.29 · 2026-12-13
 
