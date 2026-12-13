@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.25 · 2026-12-13
+
+- Update the Inbox status for selected History entries and check each result before retrying.
+
 ## 2.8.24 · 2026-12-12
 
 - Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
