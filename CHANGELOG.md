@@ -1,9 +1,14 @@
 # Changelog
 
-## 2.8.33 · 2026-12-13
+## 2.8.34 · 2026-12-14
 
 - Set a default meeting location per native event type and choose whether the assistant asks. Check the booked location across calls, chat, messages and email.
 - Map the ordered locations and assistant preference to the event type contract and the selected location to a booking.
+
+## 2.8.33 · 2026-12-13
+
+- Look up a recent dashboard suggestion, verify its evidence and manage Milian Autopilot for a workspace.
+- Preserve the supplied script and distinguish a saved configuration from a successful call test.
 
 ## 2.8.32 · 2026-12-13
 

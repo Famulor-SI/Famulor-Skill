@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "b103dcaad5e7b8c331aca20d65666ed5d246bdcff57aac7ef1bc81aa3f8d1abd",
+  "openapiSha256": "d84fc3a9e59e237f182fd5e39f8204eb9558409a5a9a14b60f97b2b767be05f8",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -20575,6 +20575,66 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getMilianAutopilot",
+      "method": "GET",
+      "path": "/settings/milian-autopilot",
+      "group": "Milian",
+      "summary": "Get Milian Autopilot",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "get-milian-autopilot",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getMilianAutopilot",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getMilianSuggestion",
+      "method": "GET",
+      "path": "/milian/suggestion",
+      "group": "Milian",
+      "summary": "Get Milian suggestion",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "get-milian-suggestion",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getMilianSuggestion",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
       },
       "binaryResponse": false
     },
@@ -52584,6 +52644,56 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateMilianAutopilot",
+      "method": "PATCH",
+      "path": "/settings/milian-autopilot",
+      "group": "Milian",
+      "summary": "Update Milian Autopilot",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "update-milian-autopilot",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateMilianAutopilot",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "enabled"
+            ],
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
       },
       "binaryResponse": false
     },
