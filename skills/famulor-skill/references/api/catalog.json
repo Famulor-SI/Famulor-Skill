@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "6e39a2d9f9f4063aa28d00b81188199ef16e7909bb9c4d0465205b4e9a61af19",
+  "openapiSha256": "647362cb5cbc6505ee6f95b7820e03aa16501303bb4203c421289a474b089244",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2718,6 +2718,115 @@
         ],
         "409": [],
         "429": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "connectAutomationPartnerApp",
+      "method": "POST",
+      "path": "/automations/partner-apps",
+      "group": "Automations",
+      "summary": "Connect a published partner app",
+      "documentation": "https://docs.famulor.io/api-reference/automations/connect-a-published-partner-app",
+      "cli": {
+        "command": "connect-automation-partner-app",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "slug",
+            "flag": "--slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "flag": "--revision",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "values",
+            "flag": "--values",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "oauth_connection_id",
+            "flag": "--oauth-connection-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.connectAutomationPartnerApp",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "slug",
+              "revision",
+              "name"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "pattern": "^[a-zA-Z][a-zA-Z0-9 _.-]{0,63}$",
+                "type": "string"
+              },
+              "oauth_connection_id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "revision": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "writeOnly": true,
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [],
+        "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
           "application/json"
         ]
       },
@@ -8675,6 +8784,86 @@
         "403": [],
         "409": [],
         "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "createPartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions",
+      "group": "Partner Program",
+      "summary": "Save a private contribution draft",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/save-a-private-contribution-draft",
+      "cli": {
+        "command": "create-partner-submission",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": true,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.createPartnerSubmission",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "idempotency_key",
+              "draft"
+            ],
+            "type": "object",
+            "properties": {
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
       },
       "binaryResponse": false
     },
@@ -20456,6 +20645,71 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getPartnerSubmission",
+      "method": "GET",
+      "path": "/partner/submissions/{id}",
+      "group": "Partner Program",
+      "summary": "Get a partner contribution and feedback",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/get-a-partner-contribution-and-feedback",
+      "cli": {
+        "command": "get-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getPartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getPartnerSummary",
       "method": "GET",
       "path": "/partner",
@@ -25380,6 +25634,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.listAutomationFolders",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listAutomationPartnerApps",
+      "method": "GET",
+      "path": "/automations/partner-apps",
+      "group": "Automations",
+      "summary": "List published partner apps",
+      "documentation": "https://docs.famulor.io/api-reference/automations/list-published-partner-apps",
+      "cli": {
+        "command": "list-automation-partner-apps",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listAutomationPartnerApps",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -31681,6 +31973,72 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerSubmissions",
+      "method": "GET",
+      "path": "/partner/submissions",
+      "group": "Partner Program",
+      "summary": "List partner contributions",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-contributions",
+      "cli": {
+        "command": "list-partner-submissions",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "flag": "--offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerSubmissions",
+      "parameters": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 1000000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -44432,6 +44790,115 @@
       "binaryResponse": false
     },
     {
+      "operationId": "submitPartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/{id}/submit",
+      "group": "Partner Program",
+      "summary": "Send a saved revision for review",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/send-a-saved-revision-for-review",
+      "cli": {
+        "command": "submit-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "expected_version",
+            "flag": "--expected-version",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "message",
+            "flag": "--message",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.submitPartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "expected_version",
+              "idempotency_key"
+            ],
+            "type": "object",
+            "properties": {
+              "expected_version": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              },
+              "message": {
+                "maxLength": 2400,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "submitPhoneNumberVerification",
       "method": "POST",
       "path": "/phone-numbers/verifications",
@@ -52470,6 +52937,12 @@
             ]
           },
           {
+            "name": "use_workspace_signature",
+            "flag": "--use-workspace-signature",
+            "required": false,
+            "type": "boolean"
+          },
+          {
             "name": "extra_actions_enabled",
             "flag": "--extra-actions-enabled",
             "required": false,
@@ -52570,6 +53043,148 @@
           "application/json"
         ],
         "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updatePartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/{id}",
+      "group": "Partner Program",
+      "summary": "Edit a partner contribution or ask a question",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/edit-a-partner-contribution-or-ask-a-question",
+      "cli": {
+        "command": "update-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "action",
+            "flag": "--action",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "save",
+              "ask",
+              "withdraw",
+              "edit",
+              "update"
+            ]
+          },
+          {
+            "name": "expected_version",
+            "flag": "--expected-version",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "message",
+            "flag": "--message",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": false,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updatePartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "action",
+              "expected_version",
+              "idempotency_key"
+            ],
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "save",
+                  "ask",
+                  "withdraw",
+                  "edit",
+                  "update"
+                ],
+                "type": "string"
+              },
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "expected_version": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              },
+              "message": {
+                "maxLength": 2400,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
         "429": [
           "application/json"
         ],
@@ -55425,6 +56040,83 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "validatePartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/validate",
+      "group": "Partner Program",
+      "summary": "Check a partner contribution",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/check-a-partner-contribution",
+      "cli": {
+        "command": "validate-partner-submission",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": true,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.validatePartnerSubmission",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "draft"
+            ],
+            "type": "object",
+            "properties": {
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -63233,6 +63925,9 @@
         "sms_delivery_mode": {
           "$ref": "#/components/schemas/SmsDeliveryMode"
         },
+        "use_workspace_signature": {
+          "type": "boolean"
+        },
         "watch_id": {
           "nullable": true,
           "type": "string"
@@ -63904,6 +64599,117 @@
               ]
             }
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/PartnerSubmissionDraft": {
+      "required": [
+        "kind",
+        "title",
+        "website",
+        "contact",
+        "use_case",
+        "prerequisites",
+        "data_use",
+        "test_steps",
+        "expected",
+        "channels",
+        "rights",
+        "clean",
+        "accessible"
+      ],
+      "type": "object",
+      "properties": {
+        "accessible": {
+          "type": "boolean"
+        },
+        "channels": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "enum": [
+              "voice",
+              "chat",
+              "messaging",
+              "email",
+              "automation"
+            ],
+            "type": "string"
+          }
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "contact": {
+          "maxLength": 254,
+          "type": "string"
+        },
+        "data_use": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "expected": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "files": {
+          "required": [
+            "manifest",
+            "readme"
+          ],
+          "type": "object",
+          "properties": {
+            "automation": {
+              "maxLength": 524288,
+              "type": "string"
+            },
+            "logo": {
+              "maxLength": 136536,
+              "type": "string"
+            },
+            "manifest": {
+              "maxLength": 98304,
+              "type": "string"
+            },
+            "readme": {
+              "maxLength": 65536,
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "kind": {
+          "enum": [
+            "mcp",
+            "api_tool",
+            "automation",
+            "native"
+          ],
+          "type": "string"
+        },
+        "prerequisites": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "rights": {
+          "type": "boolean"
+        },
+        "test_steps": {
+          "maxLength": 3200,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "use_case": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "website": {
+          "maxLength": 512,
+          "type": "string"
         }
       },
       "additionalProperties": false

@@ -1,8 +1,14 @@
 # Changelog
 
-## 2.8.31 · 2026-12-13
+## 2.8.32 · 2026-12-13
 
 - Find out what needs a person today with the History Inbox: choose a view, sort and source, flag an entry for a person, mention a teammate and adjust the rules per workspace, assistant or Loop. The Inbox is off until a workspace owner or admin switches it on.
+- Update the catalog to 643 tools and 645 operations.
+
+## 2.8.31 · 2026-12-13
+
+- Share a workspace signature with selected Gmail and Outlook mailboxes. Verify paragraph breaks, drafts and local quote times.
+- Include partner submissions and automation app connections in the catalog of 641 tools and 642 operations.
 
 ## 2.8.30 · 2026-12-13
 
