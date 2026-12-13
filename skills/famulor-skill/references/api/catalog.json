@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "709f27da7e0145c45e763052e99f9f85aa2d8f9a7221b5790569daeef85eb093",
+  "openapiSha256": "d84fc3a9e59e237f182fd5e39f8204eb9558409a5a9a14b60f97b2b767be05f8",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -5528,6 +5528,12 @@
             ]
           },
           {
+            "name": "location",
+            "flag": "--location",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "allow_outside_availability",
             "flag": "--allow-outside-availability",
             "required": false,
@@ -5767,6 +5773,19 @@
             "flag": "--location-value",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "ask_location",
+            "flag": "--ask-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "locations",
+            "flag": "--locations",
+            "required": false,
+            "type": "array",
+            "itemType": "object"
           },
           {
             "name": "online_meeting_connection_id",
@@ -48146,6 +48165,19 @@
             "type": "string"
           },
           {
+            "name": "ask_location",
+            "flag": "--ask-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "locations",
+            "flag": "--locations",
+            "required": false,
+            "type": "array",
+            "itemType": "object"
+          },
+          {
             "name": "online_meeting_connection_id",
             "flag": "--online-meeting-connection-id",
             "required": false,
@@ -57474,6 +57506,10 @@
           ],
           "type": "string"
         },
+        "location": {
+          "maxLength": 500,
+          "type": "string"
+        },
         "name": {
           "maxLength": 128,
           "minLength": 1,
@@ -57522,6 +57558,9 @@
       ],
       "type": "object",
       "properties": {
+        "ask_location": {
+          "type": "boolean"
+        },
         "availability": {
           "type": "object"
         },
@@ -57632,6 +57671,13 @@
         "location_value": {
           "maxLength": 500,
           "type": "string"
+        },
+        "locations": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/BookingLocation"
+          }
         },
         "max_days_ahead": {
           "type": "integer"
@@ -57805,6 +57851,13 @@
       "maxLength": 500,
       "type": "string"
     },
+    "#/components/schemas/BookingEventTypeInput/properties/locations": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/BookingLocation"
+      }
+    },
     "#/components/schemas/BookingEventTypeInput/properties/max_days_ahead": {
       "type": "integer"
     },
@@ -57894,6 +57947,9 @@
     "#/components/schemas/BookingEventTypeUpdateInput": {
       "type": "object",
       "properties": {
+        "ask_location": {
+          "type": "boolean"
+        },
         "availability": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/availability"
         },
@@ -57941,6 +57997,9 @@
         },
         "location_value": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/location_value"
+        },
+        "locations": {
+          "$ref": "#/components/schemas/BookingEventTypeInput/properties/locations"
         },
         "max_days_ahead": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/max_days_ahead"
@@ -58040,6 +58099,35 @@
             "checkbox",
             "url"
           ],
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/BookingLocation": {
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "online_meeting_connection_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "phone",
+            "address",
+            "custom",
+            "google_meet",
+            "teams_meeting"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 500,
           "type": "string"
         }
       }
