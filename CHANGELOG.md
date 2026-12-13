@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.31 · 2026-12-13
+
+- Share a workspace signature with selected Gmail and Outlook mailboxes. Verify paragraph breaks, drafts and local quote times.
+- Include partner submissions and automation app connections in the catalog of 641 tools and 642 operations.
+
 ## 2.8.30 · 2026-12-13
 
 - Check the reward type before describing a referral link, and use the recorded currency for partner commissions and refunds.
