@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.28 · 2026-12-13
+
+- Verify the selected Outlook mailbox, watched folder and draft or send result with an incoming message.
+
 ## 2.8.27 · 2026-12-13
 
 - Find Loop recording and transcription preferences, review automatic triage eligibility and resend a signed webhook for a single call.
