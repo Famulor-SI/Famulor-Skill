@@ -126,6 +126,10 @@ visit or a call. Apply it only when these are the two intended options.
   the returned ID as `location` in `create_booking`. Do not guess which
   of two addresses is meant. A call to a guest needs a phone number and a
   video meeting needs an email.
+- Preserve the exact slot and its time offset while asking for the location.
+  In a message or email, use the offered start unchanged. If the guest asks
+  for 08:00 in Berlin in December, 08:00 with offset +01:00 is 07:00 UTC.
+  Verify the guest's local time and the chosen location in the saved booking.
 - Test one non-default selection and a locked default on the actual assigned
   channel. Confirm the location in the booking result, distinguish a pending
   request from a confirmed booking, and keep simulated evidence separate.

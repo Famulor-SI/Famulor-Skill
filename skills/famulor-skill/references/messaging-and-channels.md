@@ -1,6 +1,6 @@
 # Messaging, web chat, and email
 
-For scheduling in messages or email, follow [native booking locations](assistant-design.md#native-booking-locations). If choice is enabled, keep the guest’s selection across turns. Confirm only the location returned with the booking.
+For scheduling in messages or email, follow [native booking locations](assistant-design.md#native-booking-locations). If choice is enabled, keep the guest’s selection across turns. Keep the time offset on the offered slot. Confirm the local time and location from the saved booking.
 
 Use this reference when designing or changing a customer-facing text assistant, connecting a channel, or checking why a reply differs between channels. Read [assistant design](assistant-design.md) for the shared business prompt, [messaging tools](toolsets/messaging.md) for channel operations, and [call and history tools](toolsets/calls.md) for conversation evidence. Discover the live schema before executing an operation.
 
