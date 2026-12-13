@@ -4,7 +4,7 @@ description: Design, configure, test and improve Famulor voice, WhatsApp, webcha
 license: MIT
 metadata:
   author: Famulor
-  version: "2.8.24"
+  version: "2.8.25"
   homepage: https://github.com/Famulor-SI/Famulor-Skill
 ---
 
@@ -120,7 +120,7 @@ For a concrete target, use one [worked example](references/examples/README.md) a
 
 ## Channel and outcome checks
 
-**History:** `list_history` is an omnichannel index. Use a detail tool when available; a preview is not a full transcript. Use `get_call` for call detail and `get_email_history_item` for a native email thread. Do not infer active speech processing from a text-chat configuration's voice settings.
+**History:** `list_history` is an omnichannel index. Use a detail tool when available; a preview is not a full transcript. Use `get_call` for call detail and `get_email_history_item` for a native email thread. Do not infer active speech processing from a text-chat configuration's voice settings. For a requested bulk Inbox status change, use `update_history_inbox_statuses` with the selected History IDs and kinds. Use `solved` to mark them as done or `open` to reopen them. Check each result and retry only entries that still need a change.
 
 **Voice and messaging:** customer assistant handoff supports voice, web chat, messaging and native email; Milian is the separate platform copilot. Distinguish assistant handoff, transfer to a human, pause for human takeover and conversation end. Confirm a booking, send or transfer only from its successful tool result. A transfer tool can refuse outside its own hours while the call continues. Quick replies stay off until enabled; one assistant setting covers the website widget, Test Chat and WhatsApp Cloud and Coexistence conversations ([quick replies](references/messaging-and-channels.md#whatsapp-quick-replies)). A voice test can run real tools; review its effects before execution. A caller who never spoke is not scored.
 
