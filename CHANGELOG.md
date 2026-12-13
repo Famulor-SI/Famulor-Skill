@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.33 · 2026-12-13
+
+- Look up a recent dashboard suggestion, verify its evidence and manage Milian Autopilot for a workspace.
+- Preserve the supplied script and distinguish a saved configuration from a successful call test.
+
 ## 2.8.32 · 2026-12-13
 
 - Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
