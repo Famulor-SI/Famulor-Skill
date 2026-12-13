@@ -84,7 +84,8 @@ def render_reference(group, tools, date):
     for tool in sorted(tools, key=lambda x: x["name"]):
         annotations = tool["annotations"]
         effect = "Read-only" if annotations["readOnlyHint"] else ("Delete/destructive" if annotations["destructiveHint"] else "Write/action")
-        scopes = " or ".join(tool["scopes"]) or "None"
+        joiner = " and " if tool.get("requireAllScopes") else " or "
+        scopes = joiner.join(tool["scopes"]) or "None"
         execution = {"forbidden": "Immediate", "optional": "Task optional", "required": "Task required"}[tool["taskSupport"]]
         lines.append(f"| `{tool['name']}` | {effect} | `{cell(scopes)}` | {execution} | {cell(public_description(tool['description']))} |")
     return "\n".join(lines) + "\n"

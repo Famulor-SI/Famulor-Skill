@@ -1,6 +1,6 @@
 # Automations API operations
 
-Reviewed 2026-12-12. 44 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-13. 46 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -9,6 +9,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | Operation ID / SDK method suffix | HTTP endpoint | CLI command | Purpose |
 | --- | --- | --- | --- |
 | `cancelCrmSyncRun` | `POST /crm-syncs/{id}/runs/{runId}/cancel` | `famulor cancel-crm-sync-run` | [Cancel CRM sync run](https://docs.famulor.io/api-reference/automations/cancel-crm-sync-run) |
+| `connectAutomationPartnerApp` | `POST /automations/partner-apps` | `famulor connect-automation-partner-app` | [Connect a published partner app](https://docs.famulor.io/api-reference/automations/connect-a-published-partner-app) |
 | `createAssistantAutomation` | `POST /assistants/{id}/automations` | `famulor create-assistant-automation` | [Create and connect an assistant automation](https://docs.famulor.io/api-reference/automations/create-and-connect-an-assistant-automation) |
 | `createAutomation` | `POST /automations` | `famulor create-automation` | [Create automation](https://docs.famulor.io/api-reference/automations/create-automation) |
 | `createAutomationConnection` | `POST /automations/connections` | `famulor create-automation-connection` | [Create automation connection](https://docs.famulor.io/api-reference/automations/create-automation-connection) |
@@ -36,6 +37,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listAutomationAiActions` | `GET /automations/ai-actions` | `famulor list-automation-ai-actions` | [List Milian AI automation actions](https://docs.famulor.io/api-reference/automations/list-milian-ai-automation-actions) |
 | `listAutomationConnections` | `GET /automations/connections` | `famulor list-automation-connections` | [List automation connections](https://docs.famulor.io/api-reference/automations/list-automation-connections) |
 | `listAutomationFolders` | `GET /automation-folders` | `famulor list-automation-folders` | [List automation folders](https://docs.famulor.io/api-reference/introduction) |
+| `listAutomationPartnerApps` | `GET /automations/partner-apps` | `famulor list-automation-partner-apps` | [List published partner apps](https://docs.famulor.io/api-reference/automations/list-published-partner-apps) |
 | `listAutomationRuns` | `GET /automations/{id}/runs` | `famulor list-automation-runs` | [List automation runs](https://docs.famulor.io/api-reference/automations/list-automation-runs) |
 | `listAutomationTemplates` | `GET /automation-templates` | `famulor list-automation-templates` | [List automation templates](https://docs.famulor.io/api-reference/introduction) |
 | `listAutomations` | `GET /automations` | `famulor list-automations` | [List automations](https://docs.famulor.io/api-reference/automations/list-automations) |

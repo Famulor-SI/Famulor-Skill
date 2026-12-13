@@ -1,9 +1,43 @@
 # Changelog
 
-## 2.8.24 · 2026-12-12
+## 2.8.32 · 2026-12-13
 
 - Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
 - Refresh the phone number and Loop route contracts across API, CLI, SDK and MCP.
+
+## 2.8.31 · 2026-12-13
+
+- Share a workspace signature with selected Gmail and Outlook mailboxes. Verify paragraph breaks, drafts and local quote times.
+- Include partner submissions and automation app connections in the catalog of 641 tools and 642 operations.
+
+## 2.8.30 · 2026-12-13
+
+- Check the reward type before describing a referral link, and use the recorded currency for partner commissions and refunds.
+
+## 2.8.29 · 2026-12-13
+
+- Configure separate Loop triage, Inbox categories and routing rules, then test the matching fields.
+
+## 2.8.28 · 2026-12-13
+
+- Verify the selected Outlook mailbox, watched folder and draft or send result with an incoming message.
+
+## 2.8.27 · 2026-12-13
+
+- Find Loop recording and transcription preferences, review automatic triage eligibility and resend a signed webhook for a single call.
+
+## 2.8.26 · 2026-12-13
+
+- Check when the completed reply and its interactive cards appear in web chat, Test Chat and WhatsApp.
+
+## 2.8.25 · 2026-12-13
+
+- Update the Inbox status for selected History entries and check each result before retrying.
+
+## 2.8.24 · 2026-12-12
+
+- Review workspace results, hourly counts and matched credit charges. Preview a proposed improvement and request approval before a billed chat comparison.
+- Update the reference for 633 tools and 634 API operations with command and TypeScript mappings.
 
 ## 2.8.23 · 2026-12-12
 

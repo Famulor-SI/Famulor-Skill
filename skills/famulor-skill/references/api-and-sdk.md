@@ -4,7 +4,7 @@ Use the interface already connected to the user's workspace. MCP fits interactiv
 
 ## Find any endpoint
 
-The [complete operation index](api/index.md) covers **634 public REST operations across 42 areas**, reviewed on 2026-12-12. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
+The [complete operation index](api/index.md) covers **642 public REST operations across 42 areas**, reviewed on 2026-12-13. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
 
 For exact request shapes without loading the entire catalog:
 
@@ -248,6 +248,19 @@ famulor send-sms --from-number-id NUMBER_UUID --to +4915112345678 --body "Hello"
 
 The submit command is illustrative: replace 500 with the accepted current quote. Sender approval and activation must precede sending; the only exception is a registered test number while a booked sender is in review, which uses RCS without SMS fallback; the assistant answers it only when automatic replies are on for that connection. Senders in network review are re-checked automatically every 15 minutes; `refreshCompanySender` or `refresh-sms-rcs-sender` checks immediately. See [messaging and channels](messaging-and-channels.md) for complete consent, branding, length and fallback checks. CLI/SDK and native connector distribution are separate releases; inspect the installed version's actual methods before execution.
 
+
+To use a configured workspace signature in a Gmail or Outlook connection, verify the mailbox and default before writing. Run either the command or its SDK equivalent once. Omit the field to keep the current setting or set it to false to opt out.
+
+```bash
+famulor get-email-settings
+famulor update-messaging-connector CONNECTOR_UUID --use-workspace-signature true
+```
+
+```typescript
+await client.api.updateMessagingConnector({
+  path: { id: connectorId }, body: { use_workspace_signature: true },
+});
+```
 
 Choose incoming routing explicitly when a company sender has several connections:
 
