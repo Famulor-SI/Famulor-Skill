@@ -1,9 +1,14 @@
 # Changelog
 
-## 2.8.32 · 2026-12-13
+## 2.8.33 · 2026-12-13
 
 - Find out what needs a person today with the History Inbox: choose a view, sort and source, flag an entry for a person, mention a teammate and adjust the rules per workspace, assistant or Loop. The Inbox is off until a workspace owner or admin switches it on.
 - Update the catalog to 643 tools and 645 operations.
+
+## 2.8.32 · 2026-12-13
+
+- Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.
+- Refresh the phone number and Loop route contracts across API, CLI, SDK and MCP.
 
 ## 2.8.31 · 2026-12-13
 
