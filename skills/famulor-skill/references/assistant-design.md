@@ -104,6 +104,35 @@ For every action, establish four things:
 
 For booking: ask only for missing details, check availability, let the customer choose, confirm the concrete booking details when needed, then invoke the actual booking tool. An offered slot, an intake form or “I'll book that” is not a confirmed appointment. Do not keep asking permission for an action the customer has already clearly authorized with all necessary details.
 
+### Native booking locations
+
+For a native calendar read the event type first. In `update_booking_event_type`,
+send the complete ordered `locations` list (up to eight). Keep the default
+first, retain existing online meeting account selections, and set
+`ask_location` only if instructed. This is the same setting as the one in
+the native integration. Changing it does not grant booking permission.
+
+For example, the following patch allows the assistant to offer an office
+visit or a call. Apply it only when these are the two intended options.
+
+```json
+{"locations":[{"type":"address","value":"16 Park Road"},{"type":"phone","value":""}],"ask_location":true}
+```
+
+- With choice off, always use the default. Do not promise another location.
+- With choice on and several locations, ask once if the guest has not
+  selected one. If they have no preference use the first. For a direct
+  booking, read `requirements.locations` from `get_booking_slots`. Pass
+  the returned ID as `location` in `create_booking`. Do not guess which
+  of two addresses is meant. A call to a guest needs a phone number and a
+  video meeting needs an email.
+- Test one non-default selection and a locked default on the actual assigned
+  channel. Confirm the location in the booking result, distinguish a pending
+  request from a confirmed booking, and keep simulated evidence separate.
+  Guests and staff can still select any available location.
+
+### Cal.com
+
 For Cal.com, the availability result lists the event type's meeting locations and the booking tool accepts the one the customer chose; without a choice, Cal.com's default location applies. With the integration setting **Ask callers which location they prefer** (`ask_location`; Booking → Integrations → Cal.com → Meeting location), the assistant asks before booking whenever the event type offers at least two locations, unless the customer already chose one; no preference books the default. Do not repeat that question in the prompt when the setting is on. For a phone-call location during a call, Famulor uses the caller's number unless the caller names another. Confirmation emails use the conversation language, falling back to the assistant's primary language.
 
 Tool names in sample prompts are roles to map to the actual assigned callable names. Listing a tool in prose does not give the assistant access to it. Prefer a small relevant toolset and precise descriptions over several tools with overlapping purposes.

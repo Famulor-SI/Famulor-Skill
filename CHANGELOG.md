@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.33 · 2026-12-13
+
+- Set a default meeting location per native event type and choose whether the assistant asks. Check the booked location across calls, chat, messages and email.
+- Map the ordered locations and assistant preference to the event type contract and the selected location to a booking.
+
 ## 2.8.32 · 2026-12-13
 
 - Connect or disconnect individual inbound numbers without moving the assistant’s other lines. Show how to verify the current destination and safely change a Loop route.

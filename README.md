@@ -12,6 +12,8 @@
 
 [Famulor](https://www.famulor.io) builds AI assistants for phone calls, websites and messaging. This open-source skill teaches your AI client how to design their prompts, configure their tools, test their behavior and work with your Famulor workspace.
 
+For multi-location bookings, [set the default and test assistant choice](skills/famulor-skill/references/assistant-design.md#native-booking-locations) before enabling the calendar for customers.
+
 **Start with a business task.** The skill selects the relevant channel guide and current tools, instead of loading hundreds of endpoint descriptions into every conversation.
 
 ```bash
