@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.26 · 2026-12-13
+
+- Check when the completed reply and its interactive cards appear in web chat, Test Chat and WhatsApp.
+
 ## 2.8.25 · 2026-12-13
 
 - Update the Inbox status for selected History entries and check each result before retrying.
