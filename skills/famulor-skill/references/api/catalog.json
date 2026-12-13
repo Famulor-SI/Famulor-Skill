@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "38ee46d17bd5bb587232668e3af15a010daa26762fa55a608726e9fc3cc91bdb",
+  "openapiSha256": "eda44ef3817e3e3747b600338e438df83da4195a91a1cee517a49460d4445268",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -51964,6 +51964,12 @@
             ]
           },
           {
+            "name": "use_workspace_signature",
+            "flag": "--use-workspace-signature",
+            "required": false,
+            "type": "boolean"
+          },
+          {
             "name": "extra_actions_enabled",
             "flag": "--extra-actions-enabled",
             "required": false,
@@ -62641,6 +62647,9 @@
         },
         "sms_delivery_mode": {
           "$ref": "#/components/schemas/SmsDeliveryMode"
+        },
+        "use_workspace_signature": {
+          "type": "boolean"
         },
         "watch_id": {
           "nullable": true,
