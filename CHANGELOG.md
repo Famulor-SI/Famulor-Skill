@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.35 · 2026-12-14
+
+- Link the hotel front desk example and the offline booking checks from the first steps and the voice booking recipe.
+
 ## 2.8.34 · 2026-12-14
 
 - Set a default meeting location per native event type and choose whether the assistant asks. Check the booked location across calls, chat, messages and email.
