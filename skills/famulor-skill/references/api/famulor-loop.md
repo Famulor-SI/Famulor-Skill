@@ -1,6 +1,6 @@
 # Famulor Loop API operations
 
-Reviewed 2026-12-01. 38 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-13. 48 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -19,8 +19,12 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getLoop` | `GET /loop` | `famulor get-loop` | [Get Famulor Loop access and settings](https://docs.famulor.io/api-reference/famulor-loop/get-famulor-loop-access-and-settings) |
 | `getLoopAvailability` | `GET /loop/availability` | `famulor get-loop-availability` | [Get personal Loop availability](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-availability) |
 | `getLoopCall` | `GET /loop/calls/{id}` | `famulor get-loop-call` | [Get a Loop call](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call) |
+| `getLoopCallTranscription` | `GET /loop/calls/{id}/transcription` | `famulor get-loop-call-transcription` | [Get Loop call transcription status](https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-transcription-status) |
 | `getLoopDialingPreferences` | `GET /loop/preferences` | `famulor get-loop-dialing-preferences` | [Get personal Loop dialing preferences](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-dialing-preferences) |
+| `getLoopMemberAvailability` | `GET /loop/members/{id}/availability` | `famulor get-loop-member-availability` | [Get availability for a Loop member](https://docs.famulor.io/api-reference/famulor-loop/get-availability-for-a-loop-member) |
 | `getLoopNumberRoute` | `GET /loop/number-routes/{id}` | `famulor get-loop-number-route` | [Get a Loop phone number route](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-phone-number-route) |
+| `getLoopPostCallConfig` | `GET /loop/post-call/config` | `famulor get-loop-post-call-config` | [Get workspace Loop analysis fields](https://docs.famulor.io/api-reference/famulor-loop/get-workspace-loop-analysis-fields) |
+| `getLoopPostCallPreferences` | `GET /loop/post-call` | `famulor get-loop-post-call-preferences` | [Get my Loop post-call preferences](https://docs.famulor.io/api-reference/famulor-loop/get-my-loop-post-call-preferences) |
 | `getLoopPresence` | `GET /loop/presence` | `famulor get-loop-presence` | [Get personal Loop presence](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-presence) |
 | `getLoopQueue` | `GET /loop/queues/{id}` | `famulor get-loop-queue` | [Get a Loop call queue](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call-queue) |
 | `getLoopRecording` | `GET /loop/recording` | `famulor get-loop-recording` | [Get Loop call recording](https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-recording) |
@@ -30,18 +34,24 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listLoopCalls` | `GET /loop/calls` | `famulor list-loop-calls` | [List Loop calls](https://docs.famulor.io/api-reference/famulor-loop/list-loop-calls) |
 | `listLoopDevices` | `GET /loop/devices` | `famulor list-loop-devices` | [List personal Loop devices](https://docs.famulor.io/api-reference/famulor-loop/list-personal-loop-devices) |
 | `listLoopDirectory` | `GET /loop/directory` | `famulor list-loop-directory` | [List the Loop directory](https://docs.famulor.io/api-reference/famulor-loop/list-the-loop-directory) |
+| `listLoopMemberTranscription` | `GET /loop/post-call/members` | `famulor list-loop-member-transcription` | [List Loop transcription settings by member](https://docs.famulor.io/api-reference/famulor-loop/list-loop-transcription-settings-by-member) |
 | `listLoopNumberRoutes` | `GET /loop/number-routes` | `famulor list-loop-number-routes` | [List Loop phone number routes](https://docs.famulor.io/api-reference/famulor-loop/list-loop-phone-number-routes) |
 | `listLoopQueues` | `GET /loop/queues` | `famulor list-loop-queues` | [List Loop call queues](https://docs.famulor.io/api-reference/famulor-loop/list-loop-call-queues) |
 | `listLoopRecalls` | `GET /loop/recalls` | `famulor list-loop-recalls` | [List personal Loop Recall items](https://docs.famulor.io/api-reference/famulor-loop/list-personal-loop-recall-items) |
 | `listLoopRingGroups` | `GET /loop/ring-groups` | `famulor list-loop-ring-groups` | [List Loop ring groups](https://docs.famulor.io/api-reference/famulor-loop/list-loop-ring-groups) |
 | `listLoopRoutingRules` | `GET /loop/routing-rules` | `famulor list-loop-routing-rules` | [List Loop routing rules](https://docs.famulor.io/api-reference/famulor-loop/list-loop-routing-rules) |
 | `renameLoopDevice` | `PATCH /loop/devices/{id}` | `famulor rename-loop-device` | [Rename a personal Loop device](https://docs.famulor.io/api-reference/famulor-loop/rename-a-personal-loop-device) |
+| `requestLoopCallTranscription` | `POST /loop/calls/{id}/transcription` | `famulor request-loop-call-transcription` | [Start or repeat Loop call transcription](https://docs.famulor.io/api-reference/famulor-loop/start-or-repeat-loop-call-transcription) |
 | `revokeLoopDevice` | `DELETE /loop/devices/{id}` | `famulor revoke-loop-device` | [Revoke a personal Loop device](https://docs.famulor.io/api-reference/famulor-loop/revoke-a-personal-loop-device) |
 | `setLoopNumberRoute` | `PUT /loop/number-routes/{id}` | `famulor set-loop-number-route` | [Set a Loop phone number route](https://docs.famulor.io/api-reference/famulor-loop/set-a-loop-phone-number-route) |
 | `setLoopPresence` | `PATCH /loop/presence` | `famulor set-loop-presence` | [Set personal Loop presence](https://docs.famulor.io/api-reference/famulor-loop/set-personal-loop-presence) |
 | `setLoopRecording` | `POST /loop/recording` | `famulor set-loop-recording` | [Start or stop Loop recording](https://docs.famulor.io/api-reference/famulor-loop/start-or-stop-loop-recording) |
 | `updateLoopAvailability` | `PATCH /loop/availability` | `famulor update-loop-availability` | [Update personal Loop availability](https://docs.famulor.io/api-reference/famulor-loop/update-personal-loop-availability) |
 | `updateLoopDialingPreferences` | `PATCH /loop/preferences` | `famulor update-loop-dialing-preferences` | [Update personal Loop dialing preferences](https://docs.famulor.io/api-reference/famulor-loop/update-personal-loop-dialing-preferences) |
+| `updateLoopMemberAvailability` | `PATCH /loop/members/{id}/availability` | `famulor update-loop-member-availability` | [Update availability for a Loop member](https://docs.famulor.io/api-reference/famulor-loop/update-availability-for-a-loop-member) |
+| `updateLoopMemberTranscription` | `PATCH /loop/post-call/members/{id}` | `famulor update-loop-member-transcription` | [Update Loop transcription for a member](https://docs.famulor.io/api-reference/famulor-loop/update-loop-transcription-for-a-member) |
+| `updateLoopPostCallConfig` | `PATCH /loop/post-call/config` | `famulor update-loop-post-call-config` | [Update workspace Loop analysis fields](https://docs.famulor.io/api-reference/famulor-loop/update-workspace-loop-analysis-fields) |
+| `updateLoopPostCallPreferences` | `PATCH /loop/post-call` | `famulor update-loop-post-call-preferences` | [Update my Loop post-call preferences](https://docs.famulor.io/api-reference/famulor-loop/update-my-loop-post-call-preferences) |
 | `updateLoopQueue` | `PATCH /loop/queues/{id}` | `famulor update-loop-queue` | [Update a Loop call queue](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-call-queue) |
 | `updateLoopRingGroup` | `PATCH /loop/ring-groups/{id}` | `famulor update-loop-ring-group` | [Update a Loop ring group](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-ring-group) |
 | `updateLoopRoutingRule` | `PATCH /loop/routing-rules/{id}` | `famulor update-loop-routing-rule` | [Update a Loop routing rule](https://docs.famulor.io/api-reference/famulor-loop/update-a-loop-routing-rule) |

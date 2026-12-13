@@ -1,11 +1,73 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-13",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "dc8672b36e19ea730ea8885d6abe1f008733eb83aec7a945986c6d5b7129cdee",
+  "openapiSha256": "d84fc3a9e59e237f182fd5e39f8204eb9558409a5a9a14b60f97b2b767be05f8",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
+    {
+      "operationId": "acceptPartnerLead",
+      "method": "POST",
+      "path": "/partner/leads/{id}/accept",
+      "group": "Partner Program",
+      "summary": "Accept partner customer request",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "accept-partner-lead",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.acceptPartnerLead",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
     {
       "operationId": "actOnLoopRecall",
       "method": "POST",
@@ -275,7 +337,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -305,7 +368,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -2023,6 +2087,221 @@
       "binaryResponse": false
     },
     {
+      "operationId": "checkPhoneNumberVerificationAddress",
+      "method": "POST",
+      "path": "/phone-numbers/verifications/address-check",
+      "group": "Phone Numbers",
+      "summary": "Check a local number address",
+      "documentation": "https://docs.famulor.io/api-reference/phone-numbers/check-a-local-number-address",
+      "cli": {
+        "command": "check-phone-number-verification-address",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "country",
+            "flag": "--country",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "AT",
+              "CH",
+              "DE"
+            ]
+          },
+          {
+            "name": "postal_code",
+            "flag": "--postal-code",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "city",
+            "flag": "--city",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "prefix",
+            "flag": "--prefix",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "street",
+            "flag": "--street",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirm_street_lookup",
+            "flag": "--confirm-street-lookup",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.checkPhoneNumberVerificationAddress",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "country",
+              "postal_code"
+            ],
+            "type": "object",
+            "properties": {
+              "city": {
+                "maxLength": 120,
+                "type": "string"
+              },
+              "confirm_street_lookup": {
+                "type": "boolean"
+              },
+              "country": {
+                "enum": [
+                  "AT",
+                  "CH",
+                  "DE"
+                ],
+                "type": "string"
+              },
+              "postal_code": {
+                "maxLength": 16,
+                "minLength": 1,
+                "type": "string"
+              },
+              "prefix": {
+                "maxLength": 32,
+                "type": "string"
+              },
+              "street": {
+                "maxLength": 150,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "compareAssistantTest",
+      "method": "POST",
+      "path": "/assistants/{id}/tests/{testId}/compare",
+      "group": "Simulations",
+      "summary": "Compare assistant instructions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "compare-assistant-test",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "testId",
+            "in": "path",
+            "flag": "test-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "version_id",
+            "flag": "--version-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "confirmation_id",
+            "flag": "--confirmation-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.compareAssistantTest",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "testId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "confirmation_id": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "completeMessengerFacebookLogin",
       "method": "POST",
       "path": "/messenger/facebook-login",
@@ -2424,6 +2703,115 @@
         ],
         "409": [],
         "429": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "connectAutomationPartnerApp",
+      "method": "POST",
+      "path": "/automations/partner-apps",
+      "group": "Automations",
+      "summary": "Connect a published partner app",
+      "documentation": "https://docs.famulor.io/api-reference/automations/connect-a-published-partner-app",
+      "cli": {
+        "command": "connect-automation-partner-app",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "slug",
+            "flag": "--slug",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "revision",
+            "flag": "--revision",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "values",
+            "flag": "--values",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "oauth_connection_id",
+            "flag": "--oauth-connection-id",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.connectAutomationPartnerApp",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "slug",
+              "revision",
+              "name"
+            ],
+            "type": "object",
+            "properties": {
+              "name": {
+                "pattern": "^[a-zA-Z][a-zA-Z0-9 _.-]{0,63}$",
+                "type": "string"
+              },
+              "oauth_connection_id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "revision": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "writeOnly": true,
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [],
+        "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
           "application/json"
         ]
       },
@@ -4780,6 +5168,15 @@
               },
               "trigger": {
                 "type": "object",
+                "properties": {
+                  "trigger_config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               }
             },
@@ -5131,6 +5528,12 @@
             ]
           },
           {
+            "name": "location",
+            "flag": "--location",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "allow_outside_availability",
             "flag": "--allow-outside-availability",
             "required": false,
@@ -5370,6 +5773,19 @@
             "flag": "--location-value",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "ask_location",
+            "flag": "--ask-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "locations",
+            "flag": "--locations",
+            "required": false,
+            "type": "array",
+            "itemType": "object"
           },
           {
             "name": "online_meeting_connection_id",
@@ -6984,6 +7400,12 @@
             "required": true,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -7012,6 +7434,9 @@
                 "items": {
                   "$ref": "#/components/schemas/HistoryCategoryInput"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -7113,6 +7538,12 @@
               "urgent"
             ],
             "nullable": true
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -8357,6 +8788,86 @@
         "403": [],
         "409": [],
         "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "createPartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions",
+      "group": "Partner Program",
+      "summary": "Save a private contribution draft",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/save-a-private-contribution-draft",
+      "cli": {
+        "command": "create-partner-submission",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": true,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.createPartnerSubmission",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "idempotency_key",
+              "draft"
+            ],
+            "type": "object",
+            "properties": {
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
       },
       "binaryResponse": false
     },
@@ -9944,7 +10455,8 @@
             "enum": [
               "api",
               "mcp",
-              "builtin"
+              "builtin",
+              "code"
             ]
           },
           {
@@ -10181,7 +10693,8 @@
               "booking.requested",
               "booking.rejected",
               "booking.cancelled",
-              "booking.rescheduled"
+              "booking.rescheduled",
+              "loop.call.completed"
             ],
             "itemType": "string"
           },
@@ -10690,6 +11203,68 @@
           "application/json"
         ],
         "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "declinePartnerLead",
+      "method": "POST",
+      "path": "/partner/leads/{id}/decline",
+      "group": "Partner Program",
+      "summary": "Decline partner customer request",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "decline-partner-lead",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.declinePartnerLead",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
           "application/json"
         ],
         "401": [
@@ -14852,7 +15427,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -14886,7 +15462,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -16219,7 +16796,7 @@
       "method": "POST",
       "path": "/automations/trigger-test-data",
       "group": "Automations",
-      "summary": "Preview or capture conversation trigger data",
+      "summary": "Preview conversation and Loop trigger data",
       "documentation": "https://docs.famulor.io/api-reference/introduction",
       "cli": {
         "command": "get-automation-trigger-test-data",
@@ -16300,9 +16877,13 @@
                   "platform": {
                     "type": "string"
                   },
+                  "trigger_config": {
+                    "$ref": "#/components/schemas/LoopCompletedTriggerFilters"
+                  },
                   "type": {
                     "enum": [
-                      "conversation.started"
+                      "conversation.started",
+                      "loop.call.completed"
                     ],
                     "type": "string"
                   }
@@ -18471,7 +19052,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -18494,7 +19076,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -19119,6 +19702,91 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getLoopCallTranscription",
+      "method": "GET",
+      "path": "/loop/calls/{id}/transcription",
+      "group": "Famulor Loop",
+      "summary": "Get Loop call transcription status",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-transcription-status",
+      "cli": {
+        "command": "get-loop-call-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "personal",
+              "workspace"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopCallTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "personal",
+              "workspace"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getLoopDialingPreferences",
       "method": "GET",
       "path": "/loop/preferences",
@@ -19139,6 +19807,68 @@
       },
       "responses": {
         "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLoopMemberAvailability",
+      "method": "GET",
+      "path": "/loop/members/{id}/availability",
+      "group": "Famulor Loop",
+      "summary": "Get availability for a Loop member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-availability-for-a-loop-member",
+      "cli": {
+        "command": "get-loop-member-availability",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopMemberAvailability",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
           "application/json"
         ],
         "401": [
@@ -19207,6 +19937,82 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLoopPostCallConfig",
+      "method": "GET",
+      "path": "/loop/post-call/config",
+      "group": "Famulor Loop",
+      "summary": "Get workspace Loop analysis fields",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-workspace-loop-analysis-fields",
+      "cli": {
+        "command": "get-loop-post-call-config",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopPostCallConfig",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getLoopPostCallPreferences",
+      "method": "GET",
+      "path": "/loop/post-call",
+      "group": "Famulor Loop",
+      "summary": "Get my Loop post-call preferences",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-my-loop-post-call-preferences",
+      "cli": {
+        "command": "get-loop-post-call-preferences",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopPostCallPreferences",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
           "application/json"
         ],
         "429": [
@@ -19773,6 +20579,66 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getMilianAutopilot",
+      "method": "GET",
+      "path": "/settings/milian-autopilot",
+      "group": "Milian",
+      "summary": "Get Milian Autopilot",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "get-milian-autopilot",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getMilianAutopilot",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getMilianSuggestion",
+      "method": "GET",
+      "path": "/milian/suggestion",
+      "group": "Milian",
+      "summary": "Get Milian suggestion",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "get-milian-suggestion",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getMilianSuggestion",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getOutboundLimits",
       "method": "GET",
       "path": "/settings/outbound-limits",
@@ -19799,6 +20665,112 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getPartnerSubmission",
+      "method": "GET",
+      "path": "/partner/submissions/{id}",
+      "group": "Partner Program",
+      "summary": "Get a partner contribution and feedback",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/get-a-partner-contribution-and-feedback",
+      "cli": {
+        "command": "get-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getPartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getPartnerSummary",
+      "method": "GET",
+      "path": "/partner",
+      "group": "Partner Program",
+      "summary": "Get partner summary",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/get-partner-summary",
+      "cli": {
+        "command": "get-partner-summary",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getPartnerSummary",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ],
         "429": [
@@ -22560,6 +23532,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getWorkspaceBriefing",
+      "method": "GET",
+      "path": "/workspace/briefing",
+      "group": "Dashboards",
+      "summary": "Get workspace briefing",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-workspace-briefing",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getWorkspaceBriefing",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getWorkspaceCountry",
       "method": "GET",
       "path": "/settings/workspace-country",
@@ -24075,9 +25079,27 @@
         "hidden": false,
         "parameters": [
           {
+            "name": "match",
+            "in": "query",
+            "flag": "--match",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ]
+          },
+          {
             "name": "search",
             "in": "query",
             "flag": "--search",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "contact_fields",
+            "in": "query",
+            "flag": "--contact-fields",
             "required": false,
             "type": "string"
           },
@@ -24179,6 +25201,20 @@
             "type": "string"
           },
           {
+            "name": "next_attempt_from",
+            "in": "query",
+            "flag": "--next-attempt-from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "next_attempt_to",
+            "in": "query",
+            "flag": "--next-attempt-to",
+            "required": false,
+            "type": "string"
+          },
+          {
             "name": "attempts_min",
             "in": "query",
             "flag": "--attempts-min",
@@ -24255,7 +25291,27 @@
       "sdkMethod": "client.api.listAudienceContacts",
       "parameters": [
         {
+          "name": "match",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "all",
+              "any"
+            ],
+            "type": "string"
+          }
+        },
+        {
           "name": "search",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "contact_fields",
           "in": "query",
           "required": false,
           "schema": {
@@ -24374,6 +25430,24 @@
         },
         {
           "name": "created_to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        {
+          "name": "next_attempt_from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        {
+          "name": "next_attempt_to",
           "in": "query",
           "required": false,
           "schema": {
@@ -24592,6 +25666,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.listAutomationFolders",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listAutomationPartnerApps",
+      "method": "GET",
+      "path": "/automations/partner-apps",
+      "group": "Automations",
+      "summary": "List published partner apps",
+      "documentation": "https://docs.famulor.io/api-reference/automations/list-published-partner-apps",
+      "cli": {
+        "command": "list-automation-partner-apps",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listAutomationPartnerApps",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -28031,6 +29143,16 @@
             "flag": "--assistant-id",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
           }
         ],
         "bodyFields": []
@@ -28043,6 +29165,17 @@
           "required": false,
           "schema": {
             "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
             "type": "string"
           }
         }
@@ -28960,6 +30093,92 @@
               "personal",
               "workspace"
             ]
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "flag": "--status",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "flag": "--direction",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "inbox_status",
+            "in": "query",
+            "flag": "--inbox-status",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "flag": "--priority",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "flag": "--severity",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "flag": "--assignee",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "flag": "--date-range",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ]
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "flag": "--from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "flag": "--to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "min_duration",
+            "in": "query",
+            "flag": "--min-duration",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "max_duration",
+            "in": "query",
+            "flag": "--max-duration",
+            "required": false,
+            "type": "integer"
           }
         ],
         "bodyFields": []
@@ -28996,6 +30215,107 @@
               "workspace"
             ],
             "type": "string"
+          }
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inbox_status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "assignee",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "date_range",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "min_duration",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "max_duration",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
           }
         }
       ],
@@ -29077,6 +30397,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.listLoopDirectory",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listLoopMemberTranscription",
+      "method": "GET",
+      "path": "/loop/post-call/members",
+      "group": "Famulor Loop",
+      "summary": "List Loop transcription settings by member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/list-loop-transcription-settings-by-member",
+      "cli": {
+        "command": "list-loop-member-transcription",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listLoopMemberTranscription",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -30034,6 +31392,329 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerCustomers",
+      "method": "GET",
+      "path": "/partner/customers",
+      "group": "Partner Program",
+      "summary": "List partner customers",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-customers",
+      "cli": {
+        "command": "list-partner-customers",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "flag": "--status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "prepared",
+              "transferred",
+              "paying",
+              "cancelled"
+            ]
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerCustomers",
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "prepared",
+              "transferred",
+              "paying",
+              "cancelled"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerLeads",
+      "method": "GET",
+      "path": "/partner/leads",
+      "group": "Partner Program",
+      "summary": "List partner customer requests",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "list-partner-leads",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerLeads",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerLedger",
+      "method": "GET",
+      "path": "/partner/ledger",
+      "group": "Partner Program",
+      "summary": "List partner commission ledger",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-commission-ledger",
+      "cli": {
+        "command": "list-partner-ledger",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "currency",
+            "in": "query",
+            "flag": "--currency",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerLedger",
+      "parameters": [
+        {
+          "name": "currency",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerPayouts",
+      "method": "GET",
+      "path": "/partner/payouts",
+      "group": "Partner Program",
+      "summary": "List partner payouts",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-payouts",
+      "cli": {
+        "command": "list-partner-payouts",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerPayouts",
+      "parameters": [
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listPartnerSubmissions",
+      "method": "GET",
+      "path": "/partner/submissions",
+      "group": "Partner Program",
+      "summary": "List partner contributions",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/list-partner-contributions",
+      "cli": {
+        "command": "list-partner-submissions",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "flag": "--offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPartnerSubmissions",
+      "parameters": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 1000000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -36202,6 +37883,12 @@
             "required": true,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "loop_only",
+            "flag": "--loop-only",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -36229,6 +37916,9 @@
                   "format": "uuid",
                   "type": "string"
                 }
+              },
+              "loop_only": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -37443,6 +39133,24 @@
             "required": false,
             "type": "array",
             "itemType": "object"
+          },
+          {
+            "name": "location",
+            "flag": "--location",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "request_location",
+            "flag": "--request-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "location_button_label",
+            "flag": "--location-button-label",
+            "required": false,
+            "type": "string"
           }
         ]
       },
@@ -37495,6 +39203,40 @@
                   "messaging"
                 ],
                 "type": "string"
+              },
+              "location": {
+                "required": [
+                  "latitude",
+                  "longitude"
+                ],
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "maxLength": 300,
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "maximum": 90,
+                    "minimum": -90,
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "maximum": 180,
+                    "minimum": -180,
+                    "type": "number"
+                  },
+                  "name": {
+                    "maxLength": 100,
+                    "type": "string"
+                  }
+                }
+              },
+              "location_button_label": {
+                "maxLength": 64,
+                "type": "string"
+              },
+              "request_location": {
+                "type": "boolean"
               },
               "text": {
                 "maxLength": 8000,
@@ -37687,6 +39429,126 @@
       "binaryResponse": false
     },
     {
+      "operationId": "requestLoopCallTranscription",
+      "method": "POST",
+      "path": "/loop/calls/{id}/transcription",
+      "group": "Famulor Loop",
+      "summary": "Start or repeat Loop call transcription",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/start-or-repeat-loop-call-transcription",
+      "cli": {
+        "command": "request-loop-call-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "personal",
+              "workspace"
+            ]
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "request_id",
+            "flag": "--request-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "expected_generation",
+            "flag": "--expected-generation",
+            "required": true,
+            "type": "integer"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.requestLoopCallTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "personal",
+              "workspace"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "request_id",
+              "expected_generation"
+            ],
+            "type": "object",
+            "properties": {
+              "expected_generation": {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "request_id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "202": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "requestOutboundLimitIncrease",
       "method": "POST",
       "path": "/settings/outbound-limits/requests",
@@ -37740,6 +39602,87 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "requestPartnerPayout",
+      "method": "POST",
+      "path": "/partner/payouts",
+      "group": "Partner Program",
+      "summary": "Request partner payout",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/request-partner-payout",
+      "cli": {
+        "command": "request-partner-payout",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "flag": "--idempotency-key",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "idempotency_key",
+            "flag": "--body-idempotency-key",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.requestPartnerPayout",
+      "parameters": [
+        {
+          "name": "Idempotency-Key",
+          "in": "header",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ],
         "409": [
@@ -37843,6 +39786,70 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resetLoopHistoryCategories",
+      "method": "DELETE",
+      "path": "/history/categories",
+      "group": "History",
+      "summary": "Reset Loop categories to the workspace default",
+      "documentation": "https://docs.famulor.io/api-reference/history/reset-loop-categories-to-the-workspace-default",
+      "cli": {
+        "command": "reset-loop-history-categories",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "loop"
+            ]
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resetLoopHistoryCategories",
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "enum": [
+              "loop"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ]
       },
@@ -38086,6 +40093,9 @@
       },
       "responses": {
         "200": [
+          "application/json"
+        ],
+        "403": [
           "application/json"
         ],
         "409": [
@@ -39263,7 +41273,8 @@
             "enum": [
               "call",
               "messaging",
-              "email"
+              "email",
+              "loop"
             ]
           },
           {
@@ -39313,7 +41324,8 @@
                 "enum": [
                   "call",
                   "messaging",
-                  "email"
+                  "email",
+                  "loop"
                 ],
                 "type": "string"
               }
@@ -40821,6 +42833,12 @@
         ],
         "bodyFields": [
           {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "target_type",
             "flag": "--target-type",
             "required": true,
@@ -40877,6 +42895,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -41359,6 +43380,87 @@
           "application/json"
         ],
         "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "setTeamMemberGroups",
+      "method": "PATCH",
+      "path": "/team-members/{id}/triage-access",
+      "group": "Workspaces",
+      "summary": "Set the workspace groups of a member",
+      "documentation": "https://docs.famulor.io/api-reference/workspaces/set-the-workspace-groups-of-a-member",
+      "cli": {
+        "command": "set-team-member-groups",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "group_ids",
+            "flag": "--group-ids",
+            "required": true,
+            "type": "array",
+            "itemType": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.setTeamMemberGroups",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "group_ids"
+            ],
+            "type": "object",
+            "properties": {
+              "group_ids": {
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ]
       },
@@ -42373,6 +44475,115 @@
       "binaryResponse": false
     },
     {
+      "operationId": "submitPartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/{id}/submit",
+      "group": "Partner Program",
+      "summary": "Send a saved revision for review",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/send-a-saved-revision-for-review",
+      "cli": {
+        "command": "submit-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "expected_version",
+            "flag": "--expected-version",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "message",
+            "flag": "--message",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.submitPartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "expected_version",
+              "idempotency_key"
+            ],
+            "type": "object",
+            "properties": {
+              "expected_version": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              },
+              "message": {
+                "maxLength": 2400,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "submitPhoneNumberVerification",
       "method": "POST",
       "path": "/phone-numbers/verifications",
@@ -43251,13 +45462,23 @@
       "method": "POST",
       "path": "/tools/test",
       "group": "Tools",
-      "summary": "Test HTTP tool",
-      "documentation": "https://docs.famulor.io/api-reference/tools/test-http-tool",
+      "summary": "Test HTTP or code tool",
+      "documentation": "https://docs.famulor.io/api-reference/tools/test-http-or-code-tool",
       "cli": {
         "command": "test-tool",
         "hidden": false,
         "parameters": [],
         "bodyFields": [
+          {
+            "name": "type",
+            "flag": "--type",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "api",
+              "code"
+            ]
+          },
           {
             "name": "tool_id",
             "flag": "--tool-id",
@@ -43281,6 +45502,18 @@
             "flag": "--call-values",
             "required": false,
             "type": "object"
+          },
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "variables",
+            "flag": "--variables",
+            "required": false,
+            "type": "object"
           }
         ]
       },
@@ -43290,28 +45523,41 @@
         "required": true,
         "content": {
           "application/json": {
-            "required": [
-              "config"
-            ],
-            "type": "object",
-            "properties": {
-              "call_values": {
+            "oneOf": [
+              {
+                "required": [
+                  "config"
+                ],
                 "type": "object",
-                "additionalProperties": true
+                "properties": {
+                  "call_values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "tool_id": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "api"
+                    ],
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
               },
-              "config": {
-                "type": "object",
-                "additionalProperties": true
-              },
-              "tool_id": {
-                "format": "uuid",
-                "type": "string"
-              },
-              "values": {
-                "type": "object",
-                "additionalProperties": true
+              {
+                "$ref": "#/components/schemas/CodeToolTestRequest"
               }
-            }
+            ]
           }
         }
       },
@@ -45542,6 +47788,15 @@
               },
               "trigger": {
                 "type": "object",
+                "properties": {
+                  "trigger_config": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               }
             },
@@ -45908,6 +48163,19 @@
             "flag": "--location-value",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "ask_location",
+            "flag": "--ask-location",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "locations",
+            "flag": "--locations",
+            "required": false,
+            "type": "array",
+            "itemType": "object"
           },
           {
             "name": "online_meeting_connection_id",
@@ -48002,6 +50270,111 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateHistoryInboxStatuses",
+      "method": "PATCH",
+      "path": "/history/triage/status",
+      "group": "History",
+      "summary": "Change Inbox status for multiple conversations",
+      "documentation": "https://docs.famulor.io/api-reference/history/change-inbox-status-for-multiple-conversations",
+      "cli": {
+        "command": "update-history-inbox-statuses",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "records",
+            "flag": "--records",
+            "required": true,
+            "type": "array",
+            "itemType": "object"
+          },
+          {
+            "name": "inbox_status",
+            "flag": "--inbox-status",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "on_hold",
+              "solved",
+              "closed"
+            ]
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateHistoryInboxStatuses",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "records",
+              "inbox_status"
+            ],
+            "type": "object",
+            "properties": {
+              "inbox_status": {
+                "enum": [
+                  "open",
+                  "pending",
+                  "on_hold",
+                  "solved",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              "records": {
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "required": [
+                    "kind",
+                    "id"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "call",
+                        "email",
+                        "messaging",
+                        "loop"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateHistoryRoutingRule",
       "method": "PATCH",
       "path": "/history/routing-rules/{id}",
@@ -48316,7 +50689,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ]
           },
           {
@@ -48406,7 +50780,8 @@
             "enum": [
               "call",
               "email",
-              "messaging"
+              "messaging",
+              "loop"
             ],
             "type": "string"
           }
@@ -48488,6 +50863,12 @@
               "group",
               "person"
             ]
+          },
+          {
+            "name": "loop_triage_enabled",
+            "flag": "--loop-triage-enabled",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -49152,6 +51533,286 @@
         "404": [
           "application/json"
         ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopMemberAvailability",
+      "method": "PATCH",
+      "path": "/loop/members/{id}/availability",
+      "group": "Famulor Loop",
+      "summary": "Update availability for a Loop member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-availability-for-a-loop-member",
+      "cli": {
+        "command": "update-loop-member-availability",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "schedule_enabled",
+            "flag": "--schedule-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "weekly_availability",
+            "flag": "--weekly-availability",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "timezone",
+            "flag": "--timezone",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "fallback",
+            "flag": "--fallback",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "recall_appointment_calendar_id",
+            "flag": "--recall-appointment-calendar-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopMemberAvailability",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopAvailabilityPatch"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopMemberTranscription",
+      "method": "PATCH",
+      "path": "/loop/post-call/members/{id}",
+      "group": "Famulor Loop",
+      "summary": "Update Loop transcription for a member",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-loop-transcription-for-a-member",
+      "cli": {
+        "command": "update-loop-member-transcription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "transcription_enabled",
+            "flag": "--transcription-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "settings_locked",
+            "flag": "--settings-locked",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopMemberTranscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopMemberTranscriptionInput"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopPostCallConfig",
+      "method": "PATCH",
+      "path": "/loop/post-call/config",
+      "group": "Famulor Loop",
+      "summary": "Update workspace Loop analysis fields",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-workspace-loop-analysis-fields",
+      "cli": {
+        "command": "update-loop-post-call-config",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "fields",
+            "flag": "--fields",
+            "required": true,
+            "type": "array",
+            "itemType": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopPostCallConfig",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopPostCallConfig"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateLoopPostCallPreferences",
+      "method": "PATCH",
+      "path": "/loop/post-call",
+      "group": "Famulor Loop",
+      "summary": "Update my Loop post-call preferences",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/update-my-loop-post-call-preferences",
+      "cli": {
+        "command": "update-loop-post-call-preferences",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "transcription_enabled",
+            "flag": "--transcription-enabled",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateLoopPostCallPreferences",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/LoopPostCallPreferenceInput"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "422": [],
         "429": [
           "application/json"
         ],
@@ -49871,6 +52532,12 @@
             ]
           },
           {
+            "name": "use_workspace_signature",
+            "flag": "--use-workspace-signature",
+            "required": false,
+            "type": "boolean"
+          },
+          {
             "name": "extra_actions_enabled",
             "flag": "--extra-actions-enabled",
             "required": false,
@@ -49981,6 +52648,198 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateMilianAutopilot",
+      "method": "PATCH",
+      "path": "/settings/milian-autopilot",
+      "group": "Milian",
+      "summary": "Update Milian Autopilot",
+      "documentation": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions",
+      "cli": {
+        "command": "update-milian-autopilot",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateMilianAutopilot",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "enabled"
+            ],
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updatePartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/{id}",
+      "group": "Partner Program",
+      "summary": "Edit a partner contribution or ask a question",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/edit-a-partner-contribution-or-ask-a-question",
+      "cli": {
+        "command": "update-partner-submission",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "action",
+            "flag": "--action",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "save",
+              "ask",
+              "withdraw",
+              "edit",
+              "update"
+            ]
+          },
+          {
+            "name": "expected_version",
+            "flag": "--expected-version",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "idempotency_key",
+            "flag": "--idempotency-key",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "message",
+            "flag": "--message",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": false,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updatePartnerSubmission",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "action",
+              "expected_version",
+              "idempotency_key"
+            ],
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "save",
+                  "ask",
+                  "withdraw",
+                  "edit",
+                  "update"
+                ],
+                "type": "string"
+              },
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "expected_version": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "idempotency_key": {
+                "maxLength": 100,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "type": "string"
+              },
+              "message": {
+                "maxLength": 2400,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updatePhoneNumber",
       "method": "PATCH",
       "path": "/phone-numbers/{id}",
@@ -50000,6 +52859,12 @@
           }
         ],
         "bodyFields": [
+          {
+            "name": "inbound_assignment",
+            "flag": "--inbound-assignment",
+            "required": false,
+            "type": "object"
+          },
           {
             "name": "assistant_id",
             "flag": "--assistant-id",
@@ -50069,6 +52934,9 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -51777,7 +54645,8 @@
             "enum": [
               "api",
               "mcp",
-              "builtin"
+              "builtin",
+              "code"
             ]
           },
           {
@@ -52825,6 +55694,83 @@
           "application/json"
         ],
         "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "validatePartnerSubmission",
+      "method": "POST",
+      "path": "/partner/submissions/validate",
+      "group": "Partner Program",
+      "summary": "Check a partner contribution",
+      "documentation": "https://docs.famulor.io/api-reference/partner-program/check-a-partner-contribution",
+      "cli": {
+        "command": "validate-partner-submission",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "id",
+            "flag": "--id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "flag": "--draft",
+            "required": true,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.validatePartnerSubmission",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "draft"
+            ],
+            "type": "object",
+            "properties": {
+              "draft": {
+                "$ref": "#/components/schemas/PartnerSubmissionDraft"
+              },
+              "id": {
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
           "application/json"
         ],
         "429": [
@@ -54560,6 +57506,10 @@
           ],
           "type": "string"
         },
+        "location": {
+          "maxLength": 500,
+          "type": "string"
+        },
         "name": {
           "maxLength": 128,
           "minLength": 1,
@@ -54608,6 +57558,9 @@
       ],
       "type": "object",
       "properties": {
+        "ask_location": {
+          "type": "boolean"
+        },
         "availability": {
           "type": "object"
         },
@@ -54718,6 +57671,13 @@
         "location_value": {
           "maxLength": 500,
           "type": "string"
+        },
+        "locations": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/BookingLocation"
+          }
         },
         "max_days_ahead": {
           "type": "integer"
@@ -54891,6 +57851,13 @@
       "maxLength": 500,
       "type": "string"
     },
+    "#/components/schemas/BookingEventTypeInput/properties/locations": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/BookingLocation"
+      }
+    },
     "#/components/schemas/BookingEventTypeInput/properties/max_days_ahead": {
       "type": "integer"
     },
@@ -54980,6 +57947,9 @@
     "#/components/schemas/BookingEventTypeUpdateInput": {
       "type": "object",
       "properties": {
+        "ask_location": {
+          "type": "boolean"
+        },
         "availability": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/availability"
         },
@@ -55027,6 +57997,9 @@
         },
         "location_value": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/location_value"
+        },
+        "locations": {
+          "$ref": "#/components/schemas/BookingEventTypeInput/properties/locations"
         },
         "max_days_ahead": {
           "$ref": "#/components/schemas/BookingEventTypeInput/properties/max_days_ahead"
@@ -55126,6 +58099,35 @@
             "checkbox",
             "url"
           ],
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/BookingLocation": {
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "online_meeting_connection_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "enum": [
+            "phone",
+            "address",
+            "custom",
+            "google_meet",
+            "teams_meeting"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 500,
           "type": "string"
         }
       }
@@ -55469,6 +58471,38 @@
           "format": "uuid",
           "type": "string"
         },
+        "branches": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "required": [
+              "name",
+              "latitude",
+              "longitude"
+            ],
+            "type": "object",
+            "properties": {
+              "address": {
+                "maxLength": 300,
+                "type": "string"
+              },
+              "latitude": {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              "longitude": {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              "name": {
+                "maxLength": 100,
+                "type": "string"
+              }
+            }
+          }
+        },
         "briefing_ask_first": {
           "type": "boolean"
         },
@@ -55602,6 +58636,21 @@
               "type": "null"
             }
           ]
+        },
+        "location_button_label": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "location_request": {
+          "type": "boolean"
+        },
+        "location_share": {
+          "enum": [
+            "fixed",
+            "dynamic",
+            "off"
+          ],
+          "type": "string"
         },
         "login": {
           "oneOf": [
@@ -55757,6 +58806,7 @@
             "send_email",
             "send_whatsapp_template",
             "notify_team",
+            "location",
             "check_business_hours",
             "schedule_callback",
             "collect_payment_card",
@@ -57066,6 +60116,163 @@
         }
       }
     },
+    "#/components/schemas/CodeToolConfig": {
+      "required": [
+        "code"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "maxLength": 50000,
+          "type": "string"
+        },
+        "credentials": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CodeToolCredentialRef"
+          }
+        },
+        "filler_phrase": {
+          "maxLength": 200,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputs": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CodeToolInput"
+          }
+        },
+        "speak_after": {
+          "type": "boolean"
+        },
+        "timeout_ms": {
+          "maximum": 30000,
+          "minimum": 1000,
+          "type": "integer"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolCredentialRef": {
+      "required": [
+        "name",
+        "connection_id"
+      ],
+      "type": "object",
+      "properties": {
+        "connection_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$",
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolInput": {
+      "required": [
+        "name",
+        "type",
+        "source"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "enum": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "name": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "llm",
+            "fixed",
+            "variable",
+            "secret"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "variable": {
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_.]{0,63}$",
+          "type": "string"
+        }
+      }
+    },
+    "#/components/schemas/CodeToolTestRequest": {
+      "required": [
+        "type",
+        "config"
+      ],
+      "type": "object",
+      "properties": {
+        "config": {
+          "$ref": "#/components/schemas/CodeToolConfig"
+        },
+        "name": {
+          "maxLength": 64,
+          "type": "string"
+        },
+        "tool_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "code"
+          ],
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "variables": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
     "#/components/schemas/ConfigurableMemoryChannel": {
       "enum": [
         "voice",
@@ -58234,6 +61441,9 @@
           "format": "uuid",
           "type": "string"
         },
+        "loop_only": {
+          "type": "boolean"
+        },
         "match": {
           "enum": [
             "all",
@@ -58566,6 +61776,9 @@
           "maximum": 99,
           "minimum": 50,
           "type": "integer"
+        },
+        "loop_triage_enabled": {
+          "type": "boolean"
         },
         "may_change": {
           "type": "object",
@@ -59303,6 +62516,55 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/LoopAvailabilityPatch": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "fallback": {
+          "$ref": "#/components/schemas/LoopAvailabilityFallbackInput"
+        },
+        "recall_appointment_calendar_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schedule_enabled": {
+          "type": "boolean"
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weekly_availability": {
+          "$ref": "#/components/schemas/LoopWeeklyAvailability"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopCompletedTriggerFilters": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "inbound",
+            "outbound"
+          ],
+          "type": "string"
+        },
+        "membership_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "ring_group_id": {
+          "format": "uuid",
+          "type": "string"
+        }
+      }
+    },
     "#/components/schemas/LoopDeviceRenameInput": {
       "required": [
         "label"
@@ -59330,6 +62592,19 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/LoopMemberTranscriptionInput": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "settings_locked": {
+          "type": "boolean"
+        },
+        "transcription_enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/LoopNumberRouteInput": {
       "required": [
         "target_type",
@@ -59337,6 +62612,29 @@
       ],
       "type": "object",
       "properties": {
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
         "target_id": {
           "format": "uuid",
           "type": [
@@ -59354,6 +62652,131 @@
             "assistant"
           ],
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopPostCallConfig": {
+      "required": [
+        "fields"
+      ],
+      "type": "object",
+      "properties": {
+        "fields": {
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "required": [
+              "name",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "allow_multiple": {
+                "type": "boolean"
+              },
+              "choices": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "description": {
+                "maxLength": 500,
+                "type": "string"
+              },
+              "fallback_value": {
+                "type": "string"
+              },
+              "fields": {
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "allow_multiple": {
+                      "type": "boolean"
+                    },
+                    "choices": {
+                      "maxItems": 100,
+                      "type": "array",
+                      "items": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "description": {
+                      "maxLength": 500,
+                      "type": "string"
+                    },
+                    "fallback_value": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "enum": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "enum"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "name": {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "enum",
+                  "object",
+                  "list",
+                  "json"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/LoopPostCallPreferenceInput": {
+      "required": [
+        "transcription_enabled"
+      ],
+      "type": "object",
+      "properties": {
+        "transcription_enabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -60150,6 +63573,9 @@
         "sms_delivery_mode": {
           "$ref": "#/components/schemas/SmsDeliveryMode"
         },
+        "use_workspace_signature": {
+          "type": "boolean"
+        },
         "watch_id": {
           "nullable": true,
           "type": "string"
@@ -60825,6 +64251,146 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/PartnerSubmissionDraft": {
+      "required": [
+        "kind",
+        "title",
+        "website",
+        "contact",
+        "use_case",
+        "prerequisites",
+        "data_use",
+        "test_steps",
+        "expected",
+        "channels",
+        "rights",
+        "clean",
+        "accessible"
+      ],
+      "type": "object",
+      "properties": {
+        "accessible": {
+          "type": "boolean"
+        },
+        "channels": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "enum": [
+              "voice",
+              "chat",
+              "messaging",
+              "email",
+              "automation"
+            ],
+            "type": "string"
+          }
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "contact": {
+          "maxLength": 254,
+          "type": "string"
+        },
+        "data_use": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "expected": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "files": {
+          "required": [
+            "manifest",
+            "readme"
+          ],
+          "type": "object",
+          "properties": {
+            "automation": {
+              "maxLength": 524288,
+              "type": "string"
+            },
+            "logo": {
+              "maxLength": 136536,
+              "type": "string"
+            },
+            "manifest": {
+              "maxLength": 98304,
+              "type": "string"
+            },
+            "readme": {
+              "maxLength": 65536,
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "kind": {
+          "enum": [
+            "mcp",
+            "api_tool",
+            "automation",
+            "native"
+          ],
+          "type": "string"
+        },
+        "prerequisites": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "rights": {
+          "type": "boolean"
+        },
+        "test_steps": {
+          "maxLength": 3200,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "use_case": {
+          "maxLength": 1600,
+          "type": "string"
+        },
+        "website": {
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/PhoneNumberInboundTarget": {
+      "required": [
+        "kind",
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "assistant",
+            "member",
+            "extension",
+            "ring_group",
+            "queue",
+            "route",
+            "external",
+            "voicemail"
+          ],
+          "type": "string"
+        }
+      }
+    },
     "#/components/schemas/PhoneNumberPurchase": {
       "required": [
         "number",
@@ -60873,6 +64439,32 @@
         },
         "direction_outbound": {
           "type": "boolean"
+        },
+        "inbound_assignment": {
+          "required": [
+            "assistant_id",
+            "expected_target"
+          ],
+          "type": "object",
+          "properties": {
+            "assistant_id": {
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "expected_target": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PhoneNumberInboundTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
         },
         "label": {
           "type": [
@@ -61607,7 +65199,8 @@
           "enum": [
             "email",
             "messaging",
-            "call"
+            "call",
+            "loop"
           ],
           "type": "string"
         },
@@ -61631,6 +65224,68 @@
         }
       },
       "additionalProperties": false
+    },
+    "#/components/schemas/SegmentContactFieldCondition": {
+      "oneOf": [
+        {
+          "required": [
+            "field",
+            "op",
+            "value"
+          ],
+          "type": "object",
+          "properties": {
+            "field": {
+              "enum": [
+                "name",
+                "phone",
+                "email"
+              ],
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "equals",
+                "not_equals",
+                "contains",
+                "not_contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "maxLength": 254,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        },
+        {
+          "required": [
+            "field",
+            "op"
+          ],
+          "type": "object",
+          "properties": {
+            "field": {
+              "enum": [
+                "name",
+                "phone",
+                "email"
+              ],
+              "type": "string"
+            },
+            "op": {
+              "enum": [
+                "is_set",
+                "is_empty"
+              ],
+              "type": "string"
+            }
+          }
+        }
+      ]
     },
     "#/components/schemas/SegmentFilters": {
       "type": "object",
@@ -61711,6 +65366,13 @@
             "type": "string"
           }
         },
+        "contact_fields": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SegmentContactFieldCondition"
+          }
+        },
         "created_at": {
           "type": "object",
           "properties": {
@@ -61740,6 +65402,26 @@
         },
         "dnc": {
           "type": "boolean"
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "type": "string"
+        },
+        "next_attempt_at": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "to": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
         },
         "qa": {
           "required": [
@@ -63069,7 +66751,8 @@
       "type": "object",
       "properties": {
         "config": {
-          "type": "object"
+          "type": "object",
+          "additionalProperties": true
         },
         "description": {
           "maxLength": 1000,
@@ -63090,7 +66773,8 @@
           "enum": [
             "api",
             "mcp",
-            "builtin"
+            "builtin",
+            "code"
           ],
           "type": "string"
         }
@@ -63155,7 +66839,7 @@
       "type": "object",
       "properties": {
         "events": {
-          "maxItems": 5,
+          "maxItems": 8,
           "minItems": 1,
           "type": "array",
           "items": {
@@ -63166,7 +66850,8 @@
               "booking.requested",
               "booking.rejected",
               "booking.cancelled",
-              "booking.rescheduled"
+              "booking.rescheduled",
+              "loop.call.completed"
             ],
             "type": "string"
           }
@@ -63251,6 +66936,14 @@
               "type": "number"
             }
           }
+        },
+        "chat_reply_style": {
+          "enum": [
+            "blur",
+            "classic",
+            "shimmer"
+          ],
+          "type": "string"
         },
         "color_scheme": {
           "enum": [
@@ -63366,6 +67059,31 @@
           "type": "object",
           "additionalProperties": {
             "type": "string"
+          }
+        },
+        "launcher_offsets": {
+          "type": "object",
+          "properties": {
+            "desktop_bottom": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "desktop_side": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mobile_bottom": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mobile_side": {
+              "maximum": 160,
+              "minimum": 0,
+              "type": "integer"
+            }
           }
         },
         "launcher_style": {

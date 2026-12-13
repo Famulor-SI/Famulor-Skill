@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-01: **610 operations across 41 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-13: **645 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -20,7 +20,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | API Keys | 4 | [API Keys](api-keys.md) |
 | Account | 4 | [Account](account.md) |
 | Assistants | 27 | [Assistants](assistants.md) |
-| Automations | 44 | [Automations](automations.md) |
+| Automations | 46 | [Automations](automations.md) |
 | Avatars | 7 | [Avatars](avatars.md) |
 | Billing | 19 | [Billing](billing.md) |
 | Bookings | 17 | [Bookings](bookings.md) |
@@ -30,17 +30,18 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Campaigns | 19 | [Campaigns](campaigns.md) |
 | Carrier Connections | 12 | [Carrier Connections](carrier-connections.md) |
 | Catalog | 3 | [Catalog](catalog.md) |
-| Dashboards | 12 | [Dashboards](dashboards.md) |
-| Famulor Loop | 38 | [Famulor Loop](famulor-loop.md) |
-| History | 40 | [History](history.md) |
+| Dashboards | 13 | [Dashboards](dashboards.md) |
+| Famulor Loop | 48 | [Famulor Loop](famulor-loop.md) |
+| History | 42 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
 | Knowledge Bases | 31 | [Knowledge Bases](knowledge-bases.md) |
 | Leads | 19 | [Leads](leads.md) |
 | Messaging | 36 | [Messaging](messaging.md) |
 | Migrations | 2 | [Migrations](migrations.md) |
-| Milian | 2 | [Milian](milian.md) |
+| Milian | 5 | [Milian](milian.md) |
 | Milian Missions | 26 | [Milian Missions](milian-missions.md) |
-| Phone Numbers | 16 | [Phone Numbers](phone-numbers.md) |
+| Partner Program | 14 | [Partner Program](partner-program.md) |
+| Phone Numbers | 17 | [Phone Numbers](phone-numbers.md) |
 | Playbooks | 7 | [Playbooks](playbooks.md) |
 | QA | 3 | [QA](qa.md) |
 | SIP Trunks | 5 | [SIP Trunks](sip-trunks.md) |
@@ -48,7 +49,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Segments | 6 | [Segments](segments.md) |
 | Settings | 35 | [Settings](settings.md) |
 | Shopify | 16 | [Shopify](shopify.md) |
-| Simulations | 6 | [Simulations](simulations.md) |
+| Simulations | 7 | [Simulations](simulations.md) |
 | Suppression | 4 | [Suppression](suppression.md) |
 | Tools | 26 | [Tools](tools.md) |
 | Translation | 7 | [Translation](translation.md) |
@@ -57,4 +58,4 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Webhook Subscriptions | 4 | [Webhook Subscriptions](webhook-subscriptions.md) |
 | White Label | 29 | [White Label](white-label.md) |
 | Widgets | 7 | [Widgets](widgets.md) |
-| Workspaces | 14 | [Workspaces](workspaces.md) |
+| Workspaces | 15 | [Workspaces](workspaces.md) |

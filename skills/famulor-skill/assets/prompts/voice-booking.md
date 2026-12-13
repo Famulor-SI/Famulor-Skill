@@ -1,6 +1,6 @@
 # Appointment-booking voice assistant
 
-Adapt this for a One Prompt assistant, or move each task into the corresponding Agent node of a flow. Replace every bracketed label before saving. Configure greeting, supported languages, timezone, calendar connection, booking tools and the unavailable path separately. This template does not configure an integration.
+Adapt this for a One Prompt assistant, or move each task into the corresponding Agent node of a flow. Replace every bracketed label before saving. Configure a greeting with a short AI disclosure, for example “Hello, you've reached [business]. I'm [name], the AI assistant. Which appointment can I book for you?”, and configure supported languages, timezone, calendar connection, booking tools and the unavailable path separately. This template does not configure an integration.
 
 ## System prompt template
 
@@ -53,6 +53,8 @@ Use [actual end-call tool] only when the booking or fallback is settled and
 the caller is finished. Avoid repeating its configured farewell.
 ```
 
-Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, unsupported cancellation.
+For Magicline Connect trial sessions, confirm the total participant count before booking. Confirm it from the booking receipt. If a repeat requests a different count, or the existing receipt does not verify that count, explain that the studio needs to check or change the existing booking.
+
+Suggested checks: successful booking, missing contact field, ambiguous timezone, no available slots, slot conflict, uncertain write result, correction during booking, changed participant count on a repeated booking, unsupported cancellation.
 
 Run the [offline voice-agent test cases](https://github.com/Famulor-SI/voice-agent-test-cases#run-the-examples) to check that the assistant confirms a booking only after the booking tool reports success, and offers an alternative if the tool fails.

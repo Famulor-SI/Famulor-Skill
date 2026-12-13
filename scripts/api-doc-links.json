@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "method": "GET",
+    "path": "/milian/suggestion",
+    "url": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions"
+  },
+  {
+    "method": "GET",
+    "path": "/settings/milian-autopilot",
+    "url": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions"
+  },
+  {
+    "method": "PATCH",
+    "path": "/settings/milian-autopilot",
+    "url": "https://docs.famulor.io/api-reference/milian#manage-dashboard-suggestions"
+  }
+]
