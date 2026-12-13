@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.29 · 2026-12-13
+
+- Configure separate Loop triage, Inbox categories and routing rules, then test the matching fields.
+
 ## 2.8.28 · 2026-12-13
 
 - Verify the selected Outlook mailbox, watched folder and draft or send result with an incoming message.
