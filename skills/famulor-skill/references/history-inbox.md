@@ -13,7 +13,7 @@ Use `list_history` with `inbox_view`, or `GET /history/inbox` (`calls:read`). Ot
 | Choice | Values |
 | --- | --- |
 | `inbox_view` (REST `view`) | `mine_or_unassigned` (default for a user), `mine` (assigned to you or mentioning you), `unassigned`, `my_groups`, `open` (everything that needs a person), `solved` (solved or closed in the last 30 days), `ai_done` (handled by the assistant; no Loop calls) |
-| `sort` | `waiting` (longest first, default), `sla` (nearest unmet deadline), `priority`, `newest` |
+| `sort` | `waiting` (longest first, default), `sla` (earliest due date or unmet reply target; "Due soonest" in the app), `priority`, `newest` |
 | `kind` | any of `call`, `email`, `messaging`, `loop` (a standalone task has the History kind `task`) |
 | Narrow further | `type`, `assistant_id`, `priority`, `severity`, `group`, `category`, `date_range`, `from`, `to`, or a saved `view_id` |
 
@@ -74,7 +74,7 @@ famulor create-history-task --title "Prepare offer for Mueller GmbH" --due-at 20
 
 ## Due dates
 
-`due_at` is available on every Inbox entry, conversation or task. Set it with `update_history_triage` (any entry) or `create_history_task` and `update_history_task` (tasks). Read it back afterwards. In the web Inbox the **Due** column and the **Due soonest** sort use the due date or the reply target, whichever comes first. The API sort values stay `waiting`, `sla`, `priority` and `newest`; to find tasks that are due, use `list_history_tasks` with `due_before`.
+`due_at` is available on every Inbox entry, conversation or task. Set it with `update_history_triage` (any entry) or `create_history_task` and `update_history_task` (tasks). Read it back afterwards. The **Due soonest** sort of the app is `sort=sla` in the API: it orders by the due date or the reply target, whichever comes first. To find tasks that are due, use `list_history_tasks` with `due_before`.
 
 ## Hand a note to Milian
 
