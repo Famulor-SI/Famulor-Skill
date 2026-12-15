@@ -1,6 +1,6 @@
 # History Inbox
 
-**Preview only.** Before using these steps, verify that the connected workspace exposes the relevant operations, parameters and tools. The included catalog covers the released service. If Inbox settings or tasks are unavailable, use [History](api/history.md) and `get_history_triage` for existing entries. Do not promise a new task, a due date or a reply from Milian. A bulk status tool alone does not establish support for standalone tasks.
+**Workspace availability.** Before using these steps, verify that the connected workspace exposes the relevant operations, parameters and tools. If Inbox settings or tasks are unavailable, use [History](api/history.md) and `get_history_triage` for existing entries. Do not promise a new task, a due date or a reply from Milian. A bulk status tool alone does not establish support for standalone tasks.
 
 Check the live schemas before using each example. Ask before changing workspace rules, assigning a person, adding a note, creating or deleting a task, or spending credits. A test of this guide must not send a message or start a call without approval.
 

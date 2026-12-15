@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.38 · 2026-12-16
+
+- Document workspace-level anonymous call blocking and how to verify the setting. Refresh the catalog to 656 tools and 660 operations.
+
 ## 2.8.37 · 2026-12-14
 
 - Add the History Inbox preview for views, rules, follow-up tasks, due dates, mentions and Milian notes. Check availability before using these steps and use the existing History triage tools where needed.
