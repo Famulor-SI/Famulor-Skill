@@ -464,3 +464,11 @@ For a customer-facing price explanation, read the current workspace rates with R
 | `rcs_received` | Variable, message | Incoming RCS usage with no fixed rate; inspect actual received-message charges in History. |
 
 A null amount means variable or usage-based pricing, never free usage. An explicit fixed zero remains zero. Creation is also the unit for existing voice-clone and custom-avatar charges. SMS fallback follows SMS delivery pricing. Keep setup, the fixed sending fee and variable delivery/receipt usage separate, and do not present a fixed base fee as the total delivery price.
+
+## Connect an app through a custom channel
+
+In Workspace settings → Channels, select Custom channel and assign the intended assistant. Direct replies need API Access via plan or add-on. Without it, use Webhook. Store separate inbound and signing secrets on your server and keep them out of chat. The HTTPS callback receives signed `message.reply` events. Verify the timestamp and signature over the raw body and deduplicate by event ID. The conversation-ended webhook serves a different purpose.
+
+For direct mode, use `send_custom_channel_message` (CLI `famulor send-custom-channel-message`, TypeScript `client.customChannels.send`). Ask permission before a live test. Messages consume credits and can execute real actions. Supply the connection ID, a stable `user_id`, a unique `message_id` and `text`. For a follow-up, include the returned `conversation_id` with that user on the same connection. Start a fresh conversation by omitting it. Reuse a message ID only for an identical retry. Never infer ownership of a contact from an external user ID.
+
+For a pending request, read `get_custom_channel_request` (CLI `famulor get-custom-channel-request`, TypeScript `client.customChannels.getRequest`) with the channel and request IDs. Verify the answer and follow-up in the same History conversation. A queued or paused state does not establish that the assistant replied.

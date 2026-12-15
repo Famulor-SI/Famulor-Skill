@@ -29,38 +29,36 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 645)
+        self.assertEqual(len(operations), 660)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         comparison = index["compareAssistantTest"]
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 645)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 645)
+        self.assertEqual(len({op["operationId"] for op in operations}), 660)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 660)
         self.assertEqual(len({op["group"] for op in operations}), 42)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])
             self.assertFalse(op["path"].startswith(("/api/", "/admin/", "/internal/")))
 
-    def test_preview_stays_separate_from_published_operations(self):
+    def test_inbox_is_available_in_the_public_catalog(self):
         guide = (SKILL / "references/history-inbox.md").read_text()
         availability = guide.split("## Check", 1)[0]
-        self.assertIn("Preview only", availability)
+        self.assertNotIn("Preview only", availability)
         self.assertIn("verify", availability)
         self.assertIn("get_history_triage", availability)
         self.assertEqual(len(self.inbox_preview["operations"]), 8)
         self.assertEqual(len(self.inbox_preview["tools"]), 7)
         self.assertIn("--dry-run", guide.split("famulor create-history-task", 1)[1].splitlines()[0])
-        # Promote the guide and run the preview checks against the live
-        # catalog together when these operations become available.
         published = {op["operationId"] for op in self.catalog["operations"]}
         for op in self.inbox_preview["operations"]:
-            self.assertNotIn(op["operationId"], published)
+            self.assertIn(op["operationId"], published)
         toolsets = "\n".join(p.read_text() for p in (SKILL / "references/toolsets").glob("*.md"))
         for tool in self.inbox_preview["tools"]:
-            self.assertNotIn(f"`{tool}`", toolsets)
+            self.assertIn(f"`{tool}`", toolsets)
             self.assertIn(f"`{tool}`", guide)
 
     def test_history_inbox_workflow(self):

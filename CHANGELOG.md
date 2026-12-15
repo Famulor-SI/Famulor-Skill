@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.38 · 2026-12-16
+
+- Connect an application via a direct custom channel or a signed reply webhook. Use stable user and conversation IDs for follow-ups.
+- Refresh the catalog to 658 tools and 660 operations, including History Inbox and task operations.
+
 ## 2.8.37 · 2026-12-14
 
 - Add the History Inbox preview for views, rules, follow-up tasks, due dates, mentions and Milian notes. Check availability before using these steps and use the existing History triage tools where needed.
