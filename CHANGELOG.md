@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.38 · 2026-12-16
+
+- Review knowledge base excerpts, confirm FAQ drafts and ask for missing details within the selected knowledge base.
+- Refresh the bundled tool and API catalogs and verify History Inbox coverage.
+
 ## 2.8.37 · 2026-12-14
 
 - Add the History Inbox preview for views, rules, follow-up tasks, due dates, mentions and Milian notes. Check availability before using these steps and use the existing History triage tools where needed.
