@@ -1,6 +1,6 @@
 # History API operations
 
-Reviewed 2026-12-16. 50 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-16. 52 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -40,6 +40,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listHistorySlaPolicies` | `GET /history/sla-policies` | `famulor list-history-sla-policies` | [List SLA policies](https://docs.famulor.io/api-reference/history/list-sla-policies) |
 | `listHistoryTasks` | `GET /history/tasks` | `famulor list-history-tasks` | [List Inbox tasks](https://docs.famulor.io/api-reference/introduction) |
 | `listHistoryViews` | `GET /history/views` | `famulor list-history-views` | [List saved History views](https://docs.famulor.io/api-reference/history/list-saved-history-views) |
+| `listWidgetHandoffs` | `GET /widget-handoffs` | `famulor list-widget-handoffs` | [List website chat handoffs](https://docs.famulor.io/api-reference/history/list-website-chat-handoffs) |
 | `removeAssistantRoutingRules` | `DELETE /history/routing-rules` | `famulor remove-assistant-routing-rules` | [Send an assistant back to the workspace rules](https://docs.famulor.io/api-reference/history/send-an-assistant-back-to-the-workspace-rules) |
 | `reorderHistoryRoutingRules` | `PUT /history/routing-rules/order` | `famulor reorder-history-routing-rules` | [Set the order of a rule set](https://docs.famulor.io/api-reference/history/set-the-order-of-a-rule-set) |
 | `reorderHistorySlaPolicies` | `PUT /history/sla-policies/order` | `famulor reorder-history-sla-policies` | [Set the order of the SLA policies](https://docs.famulor.io/api-reference/history/set-the-order-of-the-sla-policies) |
@@ -58,3 +59,4 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `updateHistoryTriageSettings` | `PATCH /history/triage-settings` | `famulor update-history-triage-settings` | [Update Milian triage settings](https://docs.famulor.io/api-reference/history/update-milian-triage-settings) |
 | `updateHistoryView` | `PATCH /history/views/{id}` | `famulor update-history-view` | [Update a saved History view](https://docs.famulor.io/api-reference/history/update-a-saved-history-view) |
 | `updateInboxLabelSettings` | `PATCH /inbox-labels/settings` | `famulor update-inbox-label-settings` | [Update message label settings](https://docs.famulor.io/api-reference/history/update-message-label-settings) |
+| `updateWidgetHandoff` | `POST /widget-handoffs` | `famulor update-widget-handoff` | [Take over, reply to, release or close a website chat](https://docs.famulor.io/api-reference/history/take-over-reply-to-release-or-close-a-website-chat) |

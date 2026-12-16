@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-16",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "c1c522abd9ea2948614b29f4519bb35f08ad13aa2b41215a535951a8c5f0ac19",
+  "openapiSha256": "11a68fed36e8173eaf7dac152f64082bf7aa8264b5329685a867e87ca384e8b6",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -36181,6 +36181,94 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listWidgetHandoffs",
+      "method": "GET",
+      "path": "/widget-handoffs",
+      "group": "History",
+      "summary": "List website chat handoffs",
+      "documentation": "https://docs.famulor.io/api-reference/history/list-website-chat-handoffs",
+      "cli": {
+        "command": "list-widget-handoffs",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "query",
+            "flag": "--call-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "flag": "--after",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "widget_id",
+            "in": "query",
+            "flag": "--widget-id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listWidgetHandoffs",
+      "parameters": [
+        {
+          "name": "call_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "widget_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listWorkspaceGroups",
       "method": "GET",
       "path": "/workspace-groups",
@@ -57114,6 +57202,111 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateWidgetHandoff",
+      "method": "POST",
+      "path": "/widget-handoffs",
+      "group": "History",
+      "summary": "Take over, reply to, release or close a website chat",
+      "documentation": "https://docs.famulor.io/api-reference/history/take-over-reply-to-release-or-close-a-website-chat",
+      "cli": {
+        "command": "update-widget-handoff",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "call_id",
+            "flag": "--call-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "flag": "--action",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "takeover",
+              "reply",
+              "release",
+              "close"
+            ]
+          },
+          {
+            "name": "revision",
+            "flag": "--revision",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "text",
+            "flag": "--text",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateWidgetHandoff",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "call_id",
+              "action",
+              "revision"
+            ],
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "takeover",
+                  "reply",
+                  "release",
+                  "close"
+                ],
+                "type": "string"
+              },
+              "call_id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "revision": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "text": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [],
+        "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateWorkspaceCountry",
       "method": "PATCH",
       "path": "/settings/workspace-country",
@@ -69858,6 +70051,9 @@
           "type": "string"
         },
         "chat_attachments_enabled": {
+          "type": "boolean"
+        },
+        "chat_handoff_enabled": {
           "type": "boolean"
         },
         "chat_headline": {
