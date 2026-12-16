@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-13: **645 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-16: **664 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -22,7 +22,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Assistants | 27 | [Assistants](assistants.md) |
 | Automations | 46 | [Automations](automations.md) |
 | Avatars | 7 | [Avatars](avatars.md) |
-| Billing | 19 | [Billing](billing.md) |
+| Billing | 23 | [Billing](billing.md) |
 | Bookings | 17 | [Bookings](bookings.md) |
 | Callbacks | 2 | [Callbacks](callbacks.md) |
 | Caller IDs | 4 | [Caller IDs](caller-ids.md) |
@@ -32,11 +32,11 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Catalog | 3 | [Catalog](catalog.md) |
 | Dashboards | 13 | [Dashboards](dashboards.md) |
 | Famulor Loop | 48 | [Famulor Loop](famulor-loop.md) |
-| History | 42 | [History](history.md) |
+| History | 52 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
-| Knowledge Bases | 31 | [Knowledge Bases](knowledge-bases.md) |
+| Knowledge Bases | 32 | [Knowledge Bases](knowledge-bases.md) |
 | Leads | 19 | [Leads](leads.md) |
-| Messaging | 36 | [Messaging](messaging.md) |
+| Messaging | 38 | [Messaging](messaging.md) |
 | Migrations | 2 | [Migrations](migrations.md) |
 | Milian | 5 | [Milian](milian.md) |
 | Milian Missions | 26 | [Milian Missions](milian-missions.md) |
@@ -47,7 +47,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | SIP Trunks | 5 | [SIP Trunks](sip-trunks.md) |
 | SMS | 10 | [SMS](sms.md) |
 | Segments | 6 | [Segments](segments.md) |
-| Settings | 35 | [Settings](settings.md) |
+| Settings | 37 | [Settings](settings.md) |
 | Shopify | 16 | [Shopify](shopify.md) |
 | Simulations | 7 | [Simulations](simulations.md) |
 | Suppression | 4 | [Suppression](suppression.md) |

@@ -4,7 +4,7 @@ Use the interface already connected to the user's workspace. MCP fits interactiv
 
 ## Find any endpoint
 
-The [complete operation index](api/index.md) covers **642 public REST operations across 42 areas**, reviewed on 2026-12-13. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
+The [complete operation index](api/index.md) covers **662 public REST operations across 42 areas**, reviewed on 2026-12-16. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
 
 For exact request shapes without loading the entire catalog:
 
@@ -326,3 +326,7 @@ Use a user credential with lead write access. Submit up to 200 rows per request 
 Read the phone number’s current `inbound_target` with `famulor get-phone-number <id>`. To connect or disconnect only that number, send `inbound_assignment` to `famulor update-phone-number <id> --inbound-assignment '<json>'`, `PATCH /phone-numbers/{id}`, or the MCP tool `assign_phone_number`. The object contains `assistant_id` and `expected_target`. Use `expected_target: null` only for an unassigned number. Use `assistant_id: null` to disconnect the number. Read the current destination again after an HTTP 409.
 
 Confirm with the workspace operator before replacing an active route. To change a Loop destination to an assistant while keeping that assistant’s other numbers, use `famulor set-loop-number-route <id>` or `set_loop_number_route` with the destination assistant and the same `inbound_assignment` object. Keep outgoing caller ID configured separately.
+
+## Review one knowledge base
+
+Resolve the workspace and knowledge base before reading any excerpts. Use `list_document_chunks` with `include_facts=true` to compare source passages. For missing sales and support questions, confirm credit use before calling `suggest_faq_questions`. Omit the topic to infer it from that knowledge base. Show each draft with its source. Ask for missing details and only call `create_faq_entry` after the user approves the exact question and answer. Verify with `search_knowledge_base`. Check the original document too if its content is outdated.

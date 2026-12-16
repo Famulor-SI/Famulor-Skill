@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-16",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "d84fc3a9e59e237f182fd5e39f8204eb9558409a5a9a14b60f97b2b767be05f8",
+  "openapiSha256": "11a68fed36e8173eaf7dac152f64082bf7aa8264b5329685a867e87ca384e8b6",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -338,7 +338,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ]
           },
           {
@@ -355,6 +356,19 @@
             "flag": "--body",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "mentioned_user_ids",
+            "flag": "--mentioned-user-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "ask_milian",
+            "flag": "--ask-milian",
+            "required": false,
+            "type": "boolean"
           }
         ]
       },
@@ -369,7 +383,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ],
             "type": "string"
           }
@@ -393,10 +408,21 @@
             ],
             "type": "object",
             "properties": {
+              "ask_milian": {
+                "type": "boolean"
+              },
               "body": {
                 "maxLength": 5000,
                 "minLength": 1,
                 "type": "string"
+              },
+              "mentioned_user_ids": {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
               }
             },
             "additionalProperties": false
@@ -820,6 +846,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -1538,6 +1565,53 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "cancelAddonSubscription",
+      "method": "POST",
+      "path": "/billing/addon-subscriptions/{id}/cancel",
+      "group": "Billing",
+      "summary": "Cancel add-on renewal",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "cancel-addon-subscription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.cancelAddonSubscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "403": [],
+        "404": [],
+        "409": []
       },
       "binaryResponse": false
     },
@@ -7666,6 +7740,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -7715,6 +7790,160 @@
         "content": {
           "application/json": {
             "$ref": "#/components/schemas/HistorySlaPolicyInput"
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "createHistoryTask",
+      "method": "POST",
+      "path": "/history/tasks",
+      "group": "History",
+      "summary": "Create an Inbox task",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "create-history-task",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "title",
+            "flag": "--title",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "flag": "--description",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "assignee_id",
+            "flag": "--assignee-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "due_at",
+            "flag": "--due-at",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "priority",
+            "flag": "--priority",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          {
+            "name": "category_ids",
+            "flag": "--category-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "note",
+            "flag": "--note",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "created_via",
+            "flag": "--created-via",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "api",
+              "zapier",
+              "n8n"
+            ]
+          },
+          {
+            "name": "lead_id",
+            "flag": "--lead-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_name",
+            "flag": "--contact-name",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_phone",
+            "flag": "--contact-phone",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_email",
+            "flag": "--contact-email",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "source_kind",
+            "flag": "--source-kind",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop"
+            ],
+            "nullable": true
+          },
+          {
+            "name": "source_id",
+            "flag": "--source-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.createHistoryTask",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/HistoryTaskInput"
           }
         }
       },
@@ -8402,7 +8631,8 @@
               "line",
               "sendblue",
               "linq",
-              "zernio"
+              "zernio",
+              "custom"
             ]
           },
           {
@@ -8689,6 +8919,29 @@
             "flag": "--rcs-default-connector",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "channel_key",
+            "flag": "--channel-key",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "delivery_mode",
+            "flag": "--delivery-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "direct",
+              "webhook"
+            ]
+          },
+          {
+            "name": "reply_webhook_url",
+            "flag": "--reply-webhook-url",
+            "required": false,
+            "type": "string"
           }
         ]
       },
@@ -12688,6 +12941,59 @@
       "binaryResponse": false
     },
     {
+      "operationId": "deleteHistoryTask",
+      "method": "DELETE",
+      "path": "/history/tasks/{id}",
+      "group": "History",
+      "summary": "Delete an Inbox task",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "delete-history-task",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.deleteHistoryTask",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "deleteHistoryView",
       "method": "DELETE",
       "path": "/history/views/{id}",
@@ -15428,7 +15734,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ]
           },
           {
@@ -15463,7 +15770,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ],
             "type": "string"
           }
@@ -15562,6 +15870,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.getAiInferenceSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getAnonymousCallBlocking",
+      "method": "GET",
+      "path": "/settings/anonymous-calls",
+      "group": "Settings",
+      "summary": "Get anonymous call blocking",
+      "documentation": "https://docs.famulor.io/api-reference/settings/get-anonymous-call-blocking",
+      "cli": {
+        "command": "get-anonymous-call-blocking",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getAnonymousCallBlocking",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -18139,6 +18485,71 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getCustomChannelRequest",
+      "method": "GET",
+      "path": "/custom-channels/{channelId}/requests/{requestId}",
+      "group": "Messaging",
+      "summary": "Retrieve a custom channel response",
+      "documentation": "https://docs.famulor.io/api-reference/messaging/retrieve-a-custom-channel-response",
+      "cli": {
+        "command": "get-custom-channel-request",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "flag": "channel-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "requestId",
+            "in": "path",
+            "flag": "request-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getCustomChannelRequest",
+      "parameters": [
+        {
+          "name": "channelId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "requestId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "403": [],
+        "404": [],
+        "409": []
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getCustomDomainLinkPreview",
       "method": "GET",
       "path": "/custom-domain/link-preview",
@@ -18948,6 +19359,38 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getHistoryInboxSettings",
+      "method": "GET",
+      "path": "/history/inbox/settings",
+      "group": "History",
+      "summary": "Get Inbox settings",
+      "documentation": "https://docs.famulor.io/api-reference/history/get-inbox-settings",
+      "cli": {
+        "command": "get-history-inbox-settings",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getHistoryInboxSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getHistoryRoutingRule",
       "method": "GET",
       "path": "/history/routing-rules/{id}",
@@ -19033,6 +19476,59 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getHistoryTask",
+      "method": "GET",
+      "path": "/history/tasks/{id}",
+      "group": "History",
+      "summary": "Get an Inbox task",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-history-task",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getHistoryTask",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getHistoryTriage",
       "method": "GET",
       "path": "/history/triage/{kind}/{id}",
@@ -19053,7 +19549,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ]
           },
           {
@@ -19077,7 +19574,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ],
             "type": "string"
           }
@@ -24531,6 +25029,32 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listAddonSubscriptions",
+      "method": "GET",
+      "path": "/billing/addon-subscriptions",
+      "group": "Billing",
+      "summary": "List add-on subscriptions",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "list-addon-subscriptions",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listAddonSubscriptions",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listAddonTrials",
       "method": "GET",
       "path": "/billing/addon-trials",
@@ -28450,6 +28974,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -28738,6 +29263,7 @@
                 "sendblue",
                 "linq",
                 "zernio",
+                "custom",
                 "freshdesk",
                 "gmail",
                 "outlook",
@@ -29127,6 +29653,384 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listHistoryInbox",
+      "method": "GET",
+      "path": "/history/inbox",
+      "group": "History",
+      "summary": "List the Inbox",
+      "documentation": "https://docs.famulor.io/api-reference/history/list-the-inbox",
+      "cli": {
+        "command": "list-history-inbox",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "flag": "--view",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "mine_or_unassigned",
+              "mine",
+              "unassigned",
+              "my_groups",
+              "open",
+              "solved",
+              "ai_done"
+            ]
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "flag": "--sort",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "waiting",
+              "sla",
+              "priority",
+              "newest"
+            ]
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "flag": "--kind",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop",
+              "task"
+            ]
+          },
+          {
+            "name": "view_id",
+            "in": "query",
+            "flag": "--view-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "flag": "--type",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "assistant_id",
+            "in": "query",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "assignee",
+            "in": "query",
+            "flag": "--assignee",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "flag": "--priority",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "flag": "--severity",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "flag": "--group",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "flag": "--category",
+            "required": false,
+            "type": "array"
+          },
+          {
+            "name": "date_range",
+            "in": "query",
+            "flag": "--date-range",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ]
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "flag": "--from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "flag": "--to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "flag": "--limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "flag": "--offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listHistoryInbox",
+      "parameters": [
+        {
+          "name": "view",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/InboxView"
+          }
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/InboxSort"
+          }
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "call",
+                "email",
+                "messaging",
+                "loop",
+                "task"
+              ],
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "view_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "assistant_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "assignee",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TriagePriority"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "style": "form",
+          "explode": false
+        },
+        {
+          "name": "date_range",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "today",
+              "yesterday",
+              "last_7_days",
+              "last_30_days",
+              "last_90_days",
+              "this_month",
+              "last_month"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listHistoryRoutingFields",
       "method": "GET",
       "path": "/history/routing-rules/fields",
@@ -29253,6 +30157,259 @@
       },
       "responses": {
         "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listHistoryTasks",
+      "method": "GET",
+      "path": "/history/tasks",
+      "group": "History",
+      "summary": "List Inbox tasks",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "list-history-tasks",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "flag": "--status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "on_hold",
+              "solved",
+              "closed",
+              "unresolved"
+            ]
+          },
+          {
+            "name": "assignee_id",
+            "in": "query",
+            "flag": "--assignee-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "lead_id",
+            "in": "query",
+            "flag": "--lead-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "contact_phone",
+            "in": "query",
+            "flag": "--contact-phone",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "contact_email",
+            "in": "query",
+            "flag": "--contact-email",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "source_kind",
+            "in": "query",
+            "flag": "--source-kind",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop"
+            ]
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "flag": "--source-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "assistant_id",
+            "in": "query",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "flag": "--q",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "due_before",
+            "in": "query",
+            "flag": "--due-before",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "flag": "--limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "flag": "--cursor",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listHistoryTasks",
+      "parameters": [
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "open",
+              "pending",
+              "on_hold",
+              "solved",
+              "closed",
+              "unresolved"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "assignee_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "lead_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "contact_phone",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "contact_email",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "source_kind",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "name": "source_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "assistant_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        {
+          "name": "due_before",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
           "application/json"
         ],
         "401": [
@@ -29792,6 +30949,13 @@
             "flag": "--offset",
             "required": false,
             "type": "integer"
+          },
+          {
+            "name": "include_facts",
+            "in": "query",
+            "flag": "--include-facts",
+            "required": false,
+            "type": "boolean"
           }
         ],
         "bodyFields": []
@@ -29833,6 +30997,14 @@
           "schema": {
             "minimum": 0,
             "type": "integer"
+          }
+        },
+        {
+          "name": "include_facts",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean"
           }
         }
       ],
@@ -30954,7 +32126,8 @@
               "zoho_mail",
               "agent_mail",
               "instagram",
-              "zulip"
+              "zulip",
+              "custom"
             ]
           }
         ],
@@ -30996,7 +32169,8 @@
               "zoho_mail",
               "agent_mail",
               "instagram",
-              "zulip"
+              "zulip",
+              "custom"
             ],
             "type": "string"
           }
@@ -33962,6 +35136,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -34994,6 +36169,94 @@
       },
       "responses": {
         "200": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listWidgetHandoffs",
+      "method": "GET",
+      "path": "/widget-handoffs",
+      "group": "History",
+      "summary": "List website chat handoffs",
+      "documentation": "https://docs.famulor.io/api-reference/history/list-website-chat-handoffs",
+      "cli": {
+        "command": "list-widget-handoffs",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "query",
+            "flag": "--call-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "flag": "--after",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "widget_id",
+            "in": "query",
+            "flag": "--widget-id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listWidgetHandoffs",
+      "parameters": [
+        {
+          "name": "call_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        {
+          "name": "widget_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
           "application/json"
         ],
         "429": [
@@ -40211,6 +41474,112 @@
       "binaryResponse": false
     },
     {
+      "operationId": "resumeAddonSubscription",
+      "method": "POST",
+      "path": "/billing/addon-subscriptions/{id}/resume",
+      "group": "Billing",
+      "summary": "Resume add-on renewal",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "resume-addon-subscription",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.resumeAddonSubscription",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "403": [],
+        "404": [],
+        "409": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "resumeAddonTrial",
+      "method": "POST",
+      "path": "/billing/addon-trials/resume",
+      "group": "Billing",
+      "summary": "Resume add-on trial renewal",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "resume-addon-trial",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "service",
+            "flag": "--service",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "whitelabel",
+              "phone_system",
+              "fallbacks",
+              "revenue_automation"
+            ]
+          }
+        ]
+      },
+      "sdkMethod": "client.api.resumeAddonTrial",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "service"
+            ],
+            "type": "object",
+            "properties": {
+              "service": {
+                "enum": [
+                  "whitelabel",
+                  "phone_system",
+                  "fallbacks",
+                  "revenue_automation"
+                ],
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "403": [],
+        "409": []
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "resumeCampaign",
       "method": "POST",
       "path": "/campaigns/{id}/resume",
@@ -42006,6 +43375,94 @@
         "503": [
           "application/json"
         ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "sendCustomChannelMessage",
+      "method": "POST",
+      "path": "/custom-channels/{channelId}/messages",
+      "group": "Messaging",
+      "summary": "Ask an assistant through a custom channel",
+      "documentation": "https://docs.famulor.io/api-reference/messaging/ask-an-assistant-through-a-custom-channel",
+      "cli": {
+        "command": "send-custom-channel-message",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "flag": "channel-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "message_id",
+            "flag": "--message-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "user_id",
+            "flag": "--user-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "conversation_id",
+            "flag": "--conversation-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "flag": "--text",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "variables",
+            "flag": "--variables",
+            "required": false,
+            "type": "object"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.sendCustomChannelMessage",
+      "parameters": [
+        {
+          "name": "channelId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/CustomChannelMessage"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "202": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [],
+        "402": [],
+        "403": [],
+        "404": [],
+        "409": []
       },
       "binaryResponse": false
     },
@@ -45034,6 +46491,110 @@
       "binaryResponse": false
     },
     {
+      "operationId": "suggestKnowledgeBaseFaqQuestions",
+      "method": "POST",
+      "path": "/knowledge-bases/{id}/faq-suggestions",
+      "group": "Knowledge Bases",
+      "summary": "Find missing FAQ questions",
+      "documentation": "https://docs.famulor.io/api-reference/knowledge-bases/find-missing-faq-questions",
+      "cli": {
+        "command": "suggest-knowledge-base-faq-questions",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "locale",
+            "flag": "--locale",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "es"
+            ]
+          },
+          {
+            "name": "topic",
+            "flag": "--topic",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.suggestKnowledgeBaseFaqQuestions",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "locale"
+            ],
+            "type": "object",
+            "properties": {
+              "locale": {
+                "enum": [
+                  "en",
+                  "de",
+                  "fr",
+                  "es"
+                ],
+                "type": "string"
+              },
+              "topic": {
+                "maxLength": 500,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "402": [],
+        "403": [
+          "application/json"
+        ],
+        "404": [],
+        "409": [
+          "application/json"
+        ],
+        "422": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "switchTwilioRegion",
       "method": "POST",
       "path": "/carrier-connections/{id}/numbers/{numberId}/region-switch",
@@ -46018,6 +47579,66 @@
                   "us"
                 ],
                 "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateAnonymousCallBlocking",
+      "method": "PATCH",
+      "path": "/settings/anonymous-calls",
+      "group": "Settings",
+      "summary": "Update anonymous call blocking",
+      "documentation": "https://docs.famulor.io/api-reference/settings/update-anonymous-call-blocking",
+      "cli": {
+        "command": "update-anonymous-call-blocking",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "block_anonymous_calls",
+            "flag": "--block-anonymous-calls",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateAnonymousCallBlocking",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "block_anonymous_calls"
+            ],
+            "type": "object",
+            "properties": {
+              "block_anonymous_calls": {
+                "type": "boolean"
               }
             }
           }
@@ -50270,6 +51891,84 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateHistoryInboxSettings",
+      "method": "PUT",
+      "path": "/history/inbox/settings",
+      "group": "History",
+      "summary": "Change an Inbox rule layer",
+      "documentation": "https://docs.famulor.io/api-reference/history/change-an-inbox-rule-layer",
+      "cli": {
+        "command": "update-history-inbox-settings",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "scope",
+            "flag": "--scope",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "workspace",
+              "loop",
+              "assistant"
+            ]
+          },
+          {
+            "name": "assistant_id",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "rules",
+            "flag": "--rules",
+            "required": false,
+            "type": "object"
+          },
+          {
+            "name": "reset",
+            "flag": "--reset",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateHistoryInboxSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/HistoryInboxLayerUpdate"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateHistoryInboxStatuses",
       "method": "PATCH",
       "path": "/history/triage/status",
@@ -50345,7 +52044,8 @@
                         "call",
                         "email",
                         "messaging",
-                        "loop"
+                        "loop",
+                        "task"
                       ],
                       "type": "string"
                     }
@@ -50585,6 +52285,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -50670,6 +52371,210 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updateHistoryTask",
+      "method": "PATCH",
+      "path": "/history/tasks/{id}",
+      "group": "History",
+      "summary": "Change an Inbox task",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "update-history-task",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "title",
+            "flag": "--title",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "flag": "--description",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "lead_id",
+            "flag": "--lead-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_name",
+            "flag": "--contact-name",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_phone",
+            "flag": "--contact-phone",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "contact_email",
+            "flag": "--contact-email",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "source_kind",
+            "flag": "--source-kind",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "call",
+              "email",
+              "messaging",
+              "loop"
+            ],
+            "nullable": true
+          },
+          {
+            "name": "source_id",
+            "flag": "--source-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "expected_updated_at",
+            "flag": "--expected-updated-at",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "inbox_status",
+            "flag": "--inbox-status",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "open",
+              "pending",
+              "on_hold",
+              "solved",
+              "closed"
+            ]
+          },
+          {
+            "name": "priority",
+            "flag": "--priority",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          {
+            "name": "severity",
+            "flag": "--severity",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "sev1",
+              "sev2",
+              "sev3",
+              "sev4"
+            ],
+            "nullable": true
+          },
+          {
+            "name": "assignee_id",
+            "flag": "--assignee-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "group_id",
+            "flag": "--group-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "add_category_ids",
+            "flag": "--add-category-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "remove_category_ids",
+            "flag": "--remove-category-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "due_at",
+            "flag": "--due-at",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateHistoryTask",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/HistoryTaskUpdate"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updateHistoryTriage",
       "method": "PATCH",
       "path": "/history/triage/{kind}/{id}",
@@ -50690,7 +52595,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ]
           },
           {
@@ -50767,6 +52673,19 @@
             "required": false,
             "type": "array",
             "itemType": "string"
+          },
+          {
+            "name": "needs_human",
+            "flag": "--needs-human",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "due_at",
+            "flag": "--due-at",
+            "required": false,
+            "type": "string",
+            "nullable": true
           }
         ]
       },
@@ -50781,7 +52700,8 @@
               "call",
               "email",
               "messaging",
-              "loop"
+              "loop",
+              "task"
             ],
             "type": "string"
           }
@@ -50869,6 +52789,31 @@
             "flag": "--loop-triage-enabled",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "inbox_enabled",
+            "flag": "--inbox-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "used_fields",
+            "flag": "--used-fields",
+            "required": false,
+            "type": "array",
+            "enum": [
+              "priority",
+              "severity",
+              "categories",
+              "group"
+            ],
+            "itemType": "string"
+          },
+          {
+            "name": "display_labels",
+            "flag": "--display-labels",
+            "required": false,
+            "type": "object"
           }
         ]
       },
@@ -52610,6 +54555,47 @@
             "flag": "--rcs-default-connector",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "channel_key",
+            "flag": "--channel-key",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "test_reply_webhook",
+            "flag": "--test-reply-webhook",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "delivery_mode",
+            "flag": "--delivery-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "direct",
+              "webhook"
+            ]
+          },
+          {
+            "name": "reply_webhook_url",
+            "flag": "--reply-webhook-url",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "webhook_secret",
+            "flag": "--webhook-secret",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "signing_secret",
+            "flag": "--signing-secret",
+            "required": false,
+            "type": "string"
           }
         ]
       },
@@ -53596,6 +55582,13 @@
             "nullable": true
           },
           {
+            "name": "loop_months",
+            "flag": "--loop-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
             "name": "leads_months",
             "flag": "--leads-months",
             "required": false,
@@ -53668,6 +55661,160 @@
           {
             "name": "whatsapp_months",
             "flag": "--whatsapp-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "linear_months",
+            "flag": "--linear-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "notion_months",
+            "flag": "--notion-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "twitch_months",
+            "flag": "--twitch-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "mattermost_months",
+            "flag": "--mattermost-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "webex_months",
+            "flag": "--webex-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "lark_months",
+            "flag": "--lark-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "line_months",
+            "flag": "--line-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "sendblue_months",
+            "flag": "--sendblue-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "linq_months",
+            "flag": "--linq-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "zernio_months",
+            "flag": "--zernio-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "freshdesk_months",
+            "flag": "--freshdesk-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "gmail_months",
+            "flag": "--gmail-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "outlook_months",
+            "flag": "--outlook-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "zendesk_months",
+            "flag": "--zendesk-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "servicenow_months",
+            "flag": "--servicenow-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "intercom_months",
+            "flag": "--intercom-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "zoho_mail_months",
+            "flag": "--zoho-mail-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "agent_mail_months",
+            "flag": "--agent-mail-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "instagram_months",
+            "flag": "--instagram-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "zulip_months",
+            "flag": "--zulip-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "tasks_months",
+            "flag": "--tasks-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "custom_months",
+            "flag": "--custom-months",
             "required": false,
             "type": "integer",
             "nullable": true
@@ -55045,6 +57192,111 @@
         "200": [
           "application/json"
         ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateWidgetHandoff",
+      "method": "POST",
+      "path": "/widget-handoffs",
+      "group": "History",
+      "summary": "Take over, reply to, release or close a website chat",
+      "documentation": "https://docs.famulor.io/api-reference/history/take-over-reply-to-release-or-close-a-website-chat",
+      "cli": {
+        "command": "update-widget-handoff",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "call_id",
+            "flag": "--call-id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "flag": "--action",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "takeover",
+              "reply",
+              "release",
+              "close"
+            ]
+          },
+          {
+            "name": "revision",
+            "flag": "--revision",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "text",
+            "flag": "--text",
+            "required": false,
+            "type": "string"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateWidgetHandoff",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "call_id",
+              "action",
+              "revision"
+            ],
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "takeover",
+                  "reply",
+                  "release",
+                  "close"
+                ],
+                "type": "string"
+              },
+              "call_id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "revision": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "text": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [],
+        "409": [],
         "429": [
           "application/json"
         ],
@@ -58453,6 +60705,15 @@
       ],
       "type": "object",
       "properties": {
+        "allow_create": {
+          "type": "boolean"
+        },
+        "allow_find": {
+          "type": "boolean"
+        },
+        "allow_update": {
+          "type": "boolean"
+        },
         "allowed_hosts": {
           "maxItems": 20,
           "minItems": 1,
@@ -58558,6 +60819,21 @@
           ],
           "type": "string"
         },
+        "default_assignee_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "default_category_ids": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
         "description": {
           "type": [
             "string",
@@ -58636,6 +60912,9 @@
               "type": "null"
             }
           ]
+        },
+        "include_team_tasks": {
+          "type": "boolean"
         },
         "location_button_label": {
           "maxLength": 64,
@@ -58809,6 +61088,8 @@
             "location",
             "check_business_hours",
             "schedule_callback",
+            "create_recall_request",
+            "tasks",
             "collect_payment_card",
             "set_variable",
             "browser_use"
@@ -60335,6 +62616,7 @@
         "sendblue",
         "linq",
         "zernio",
+        "custom",
         "freshdesk",
         "gmail",
         "outlook",
@@ -60728,6 +63010,46 @@
         }
       }
     },
+    "#/components/schemas/CustomChannelMessage": {
+      "required": [
+        "message_id",
+        "user_id",
+        "text"
+      ],
+      "type": "object",
+      "properties": {
+        "conversation_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "message_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._:@-]+$",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "user_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._:@-]+$",
+          "type": "string"
+        },
+        "variables": {
+          "maxProperties": 32,
+          "type": "object",
+          "additionalProperties": {
+            "maxLength": 512,
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/CustomDomainLinkPreviewUpdate": {
       "minProperties": 1,
       "type": "object",
@@ -60797,6 +63119,9 @@
       "type": "object",
       "properties": {
         "agent_mail": {
+          "$ref": "#/components/schemas/DarkWindowChannelConfig"
+        },
+        "custom": {
           "$ref": "#/components/schemas/DarkWindowChannelConfig"
         },
         "discord": {
@@ -61389,6 +63714,7 @@
         "sendblue",
         "linq",
         "zernio",
+        "custom",
         "freshdesk",
         "gmail",
         "outlook",
@@ -61401,6 +63727,39 @@
         "zulip"
       ],
       "type": "string"
+    },
+    "#/components/schemas/HistoryInboxLayerUpdate": {
+      "required": [
+        "scope"
+      ],
+      "type": "object",
+      "properties": {
+        "assistant_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "reset": {
+          "type": "boolean"
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "scope": {
+          "enum": [
+            "workspace",
+            "loop",
+            "assistant"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "#/components/schemas/HistoryRoutingRuleInput": {
       "required": [
@@ -61761,6 +64120,234 @@
       },
       "additionalProperties": false
     },
+    "#/components/schemas/HistoryTaskInput": {
+      "required": [
+        "title"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category_ids": {
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "contact_email": {
+          "maxLength": 320,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_name": {
+          "maxLength": 200,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_phone": {
+          "maxLength": 64,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_via": {
+          "enum": [
+            "api",
+            "zapier",
+            "n8n"
+          ],
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 20000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lead_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "priority": {
+          "$ref": "#/components/schemas/TriagePriority"
+        },
+        "source_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_kind": {
+          "enum": [
+            "call",
+            "email",
+            "messaging",
+            "loop",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/HistoryTaskUpdate": {
+      "type": "object",
+      "properties": {
+        "add_category_ids": {
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "assignee_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_email": {
+          "maxLength": 320,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_name": {
+          "maxLength": 200,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_phone": {
+          "maxLength": 64,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "maxLength": 20000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_updated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "group_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inbox_status": {
+          "$ref": "#/components/schemas/InboxStatus"
+        },
+        "lead_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "$ref": "#/components/schemas/TriagePriority"
+        },
+        "remove_category_ids": {
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "severity": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/TriageSeverity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_kind": {
+          "enum": [
+            "call",
+            "email",
+            "messaging",
+            "loop",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/HistoryTriageSettingsUpdate": {
       "type": "object",
       "properties": {
@@ -61776,6 +64363,16 @@
           "maximum": 99,
           "minimum": 50,
           "type": "integer"
+        },
+        "display_labels": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/TriageDisplayLabels"
+            }
+          ]
+        },
+        "inbox_enabled": {
+          "type": "boolean"
         },
         "loop_triage_enabled": {
           "type": "boolean"
@@ -61803,6 +64400,18 @@
         },
         "triage_enabled": {
           "type": "boolean"
+        },
+        "used_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "priority",
+              "severity",
+              "categories",
+              "group"
+            ],
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
@@ -61824,6 +64433,13 @@
             "null"
           ]
         },
+        "due_at": {
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "group_id": {
           "format": "uuid",
           "type": [
@@ -61833,6 +64449,9 @@
         },
         "inbox_status": {
           "$ref": "#/components/schemas/InboxStatus"
+        },
+        "needs_human": {
+          "type": "boolean"
         },
         "priority": {
           "$ref": "#/components/schemas/TriagePriority"
@@ -61920,11 +64539,24 @@
             "type": "string"
           }
         },
+        "inbox_sort": {
+          "$ref": "#/components/schemas/InboxSort"
+        },
         "inbox_status": {
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/InboxStatus"
           }
+        },
+        "inbox_view": {
+          "$ref": "#/components/schemas/InboxView"
+        },
+        "layout": {
+          "enum": [
+            "list",
+            "board"
+          ],
+          "type": "string"
         },
         "max_duration": {
           "minimum": 0,
@@ -62048,6 +64680,7 @@
               "sendblue",
               "linq",
               "zernio",
+              "custom",
               "freshdesk",
               "gmail",
               "outlook",
@@ -62078,6 +64711,15 @@
         }
       }
     },
+    "#/components/schemas/InboxSort": {
+      "enum": [
+        "waiting",
+        "sla",
+        "priority",
+        "newest"
+      ],
+      "type": "string"
+    },
     "#/components/schemas/InboxStatus": {
       "enum": [
         "open",
@@ -62085,6 +64727,18 @@
         "on_hold",
         "solved",
         "closed"
+      ],
+      "type": "string"
+    },
+    "#/components/schemas/InboxView": {
+      "enum": [
+        "mine_or_unassigned",
+        "mine",
+        "unassigned",
+        "my_groups",
+        "open",
+        "solved",
+        "ai_done"
       ],
       "type": "string"
     },
@@ -63364,6 +66018,11 @@
         "channel_access_token": {
           "type": "string"
         },
+        "channel_key": {
+          "nullable": true,
+          "type": "string",
+          "writeOnly": true
+        },
         "channel_secret": {
           "type": "string"
         },
@@ -63376,6 +66035,13 @@
         "conversation_ended_webhook_url": {
           "format": "uri",
           "nullable": true,
+          "type": "string"
+        },
+        "delivery_mode": {
+          "enum": [
+            "direct",
+            "webhook"
+          ],
           "type": "string"
         },
         "display_phone_number": {
@@ -63446,7 +66112,8 @@
             "line",
             "sendblue",
             "linq",
-            "zernio"
+            "zernio",
+            "custom"
           ],
           "type": "string"
         },
@@ -63464,13 +66131,18 @@
         "refresh_token": {
           "type": "string"
         },
+        "reply_webhook_url": {
+          "format": "uri",
+          "type": "string"
+        },
         "response_delay_sec": {
           "maximum": 30,
           "minimum": 0,
           "type": "integer"
         },
         "signing_secret": {
-          "type": "string"
+          "type": "string",
+          "writeOnly": true
         },
         "sms_delivery_mode": {
           "$ref": "#/components/schemas/SmsDeliveryMode"
@@ -63494,7 +66166,8 @@
           "type": "string"
         },
         "webhook_secret": {
-          "type": "string"
+          "type": "string",
+          "writeOnly": true
         },
         "whatsapp_outbound_voice_enabled": {
           "type": "boolean"
@@ -63520,9 +66193,21 @@
           "format": "uuid",
           "type": "string"
         },
+        "channel_key": {
+          "nullable": true,
+          "type": "string",
+          "writeOnly": true
+        },
         "conversation_ended_webhook_url": {
           "format": "uri",
           "nullable": true,
+          "type": "string"
+        },
+        "delivery_mode": {
+          "enum": [
+            "direct",
+            "webhook"
+          ],
           "type": "string"
         },
         "expected_updated_at": {
@@ -63565,13 +66250,25 @@
           ],
           "type": "string"
         },
+        "reply_webhook_url": {
+          "format": "uri",
+          "type": "string"
+        },
         "response_delay_sec": {
           "maximum": 30,
           "minimum": 0,
           "type": "integer"
         },
+        "signing_secret": {
+          "type": "string",
+          "writeOnly": true
+        },
         "sms_delivery_mode": {
           "$ref": "#/components/schemas/SmsDeliveryMode"
+        },
+        "test_reply_webhook": {
+          "type": "boolean",
+          "writeOnly": true
         },
         "use_workspace_signature": {
           "type": "boolean"
@@ -63592,6 +66289,10 @@
             "folder"
           ],
           "type": "string"
+        },
+        "webhook_secret": {
+          "type": "string",
+          "writeOnly": true
         }
       }
     },
@@ -64935,7 +67636,15 @@
       "minProperties": 1,
       "type": "object",
       "properties": {
+        "agent_mail_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "calls_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "custom_months": {
           "nullable": true,
           "type": "integer"
         },
@@ -64947,7 +67656,27 @@
           "nullable": true,
           "type": "integer"
         },
+        "freshdesk_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "gchat_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "gmail_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "instagram_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "intercom_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "lark_months": {
           "nullable": true,
           "type": "integer"
         },
@@ -64955,7 +67684,43 @@
           "nullable": true,
           "type": "integer"
         },
+        "line_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "linear_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "linq_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "loop_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "mattermost_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "messenger_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "notion_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "outlook_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "sendblue_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "servicenow_months": {
           "nullable": true,
           "type": "integer"
         },
@@ -64967,6 +67732,10 @@
           "nullable": true,
           "type": "integer"
         },
+        "tasks_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "teams_months": {
           "nullable": true,
           "type": "integer"
@@ -64975,11 +67744,35 @@
           "nullable": true,
           "type": "integer"
         },
+        "twitch_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "webex_months": {
+          "nullable": true,
+          "type": "integer"
+        },
         "whatsapp_months": {
           "nullable": true,
           "type": "integer"
         },
         "x_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "zendesk_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "zernio_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "zoho_mail_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "zulip_months": {
           "nullable": true,
           "type": "integer"
         }
@@ -66659,6 +69452,351 @@
       ],
       "type": "string"
     },
+    "#/components/schemas/TriageDisplayLabels": {
+      "type": "object",
+      "properties": {
+        "priorities": {
+          "type": "object",
+          "properties": {
+            "high": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "low": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "normal": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "urgent": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "severities": {
+          "type": "object",
+          "properties": {
+            "sev1": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "sev2": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "sev3": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "sev4": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "statuses": {
+          "type": "object",
+          "properties": {
+            "closed": {
+              "type": "object",
+              "properties": {
+                "hidden": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "on_hold": {
+              "type": "object",
+              "properties": {
+                "hidden": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "open": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "pending": {
+              "type": "object",
+              "properties": {
+                "hidden": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "solved": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "maxLength": 32,
+                  "type": "string"
+                },
+                "tone": {
+                  "enum": [
+                    "blue",
+                    "purple",
+                    "pink",
+                    "red",
+                    "orange",
+                    "amber",
+                    "green",
+                    "teal",
+                    "gray"
+                  ],
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/TriagePriority": {
       "enum": [
         "low",
@@ -66913,6 +70051,9 @@
           "type": "string"
         },
         "chat_attachments_enabled": {
+          "type": "boolean"
+        },
+        "chat_handoff_enabled": {
           "type": "boolean"
         },
         "chat_headline": {
