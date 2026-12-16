@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-15",
+  "reviewedAt": "2026-12-16",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "e480392d88da0edf4431a74302a81dccd2a6be5f052e28971030f4ac40081c57",
+  "openapiSha256": "aa9293e7ffd46e11385d79ee89f118785a40562b8bc3f07a7582949d5c3b1ba1",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -15870,6 +15870,44 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.getAiInferenceSettings",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getAnonymousCallBlocking",
+      "method": "GET",
+      "path": "/settings/anonymous-calls",
+      "group": "Settings",
+      "summary": "Get anonymous call blocking",
+      "documentation": "https://docs.famulor.io/api-reference/settings/get-anonymous-call-blocking",
+      "cli": {
+        "command": "get-anonymous-call-blocking",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getAnonymousCallBlocking",
       "parameters": [],
       "requestBody": {
         "required": false,
@@ -47438,6 +47476,66 @@
                   "us"
                 ],
                 "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateAnonymousCallBlocking",
+      "method": "PATCH",
+      "path": "/settings/anonymous-calls",
+      "group": "Settings",
+      "summary": "Update anonymous call blocking",
+      "documentation": "https://docs.famulor.io/api-reference/settings/update-anonymous-call-blocking",
+      "cli": {
+        "command": "update-anonymous-call-blocking",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "block_anonymous_calls",
+            "flag": "--block-anonymous-calls",
+            "required": true,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateAnonymousCallBlocking",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "required": [
+              "block_anonymous_calls"
+            ],
+            "type": "object",
+            "properties": {
+              "block_anonymous_calls": {
+                "type": "boolean"
               }
             }
           }
