@@ -69,6 +69,10 @@ Once a default path is set, use **Test path** with a clear reply, an ambiguous r
 
 Full Duplex is a Realtime variant, not another engine value: `realtime_variant` is `standard` or `full_duplex`. Discover its current availability and cost. Full Duplex manages conversational turns itself; ordinary announcements can be rephrased, and speaking over an action does not prove its cancellation. Do not assume output-text filters can screen native speech. Use the product's supported consent settings and test the actual language and tool workflow. See [engine modes](https://docs.famulor.io/assistants/engine-modes).
 
+When Gemini Live Duplex 1 appears in the workspace catalog, use English, choose **Caller speaks first**, keep interruptions enabled, and leave consent, flows and output filters off for this model. Use **Get Models** with `type=realtime`, `mode=realtime` and `realtime_variant=full_duplex`, then **Get Voices** with the selected model to find a compatible voice. Check the returned catalog again before changing a saved assistant.
+
+When offered, Fish Audio Transcribe Stream 2 is a Pipeline speech-recognition model. Fish Audio Realtime 1 Mini is a Standard Realtime model with its own conversation voice. Read the applicable model and voice catalogs for the workspace and confirm the resolved model in a test call.
+
 ### Configure assistant LLM backups
 
 Read the assistant and its fallback settings before changing them. Use
