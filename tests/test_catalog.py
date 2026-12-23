@@ -29,7 +29,7 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 660)
+        self.assertEqual(len(operations), 674)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         self.assertEqual(index["getAnonymousCallBlocking"]["method"], "GET")
@@ -39,9 +39,9 @@ class PublicCatalogTests(unittest.TestCase):
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 660)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 660)
-        self.assertEqual(len({op["group"] for op in operations}), 42)
+        self.assertEqual(len({op["operationId"] for op in operations}), 674)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 674)
+        self.assertEqual(len({op["group"] for op in operations}), 43)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])
@@ -50,7 +50,7 @@ class PublicCatalogTests(unittest.TestCase):
     def test_history_inbox_contract_matches_published_operations(self):
         guide = (SKILL / "references/history-inbox.md").read_text()
         availability = guide.split("## Check", 1)[0]
-        self.assertIn("Workspace availability", availability)
+        self.assertIn("Check availability", availability)
         self.assertIn("verify", availability)
         self.assertIn("get_history_triage", availability)
         self.assertEqual(len(self.inbox_preview["operations"]), 8)
@@ -59,8 +59,7 @@ class PublicCatalogTests(unittest.TestCase):
         published = {op["operationId"]: op for op in self.catalog["operations"]}
         for op in self.inbox_preview["operations"]:
             current = published[op["operationId"]]
-            self.assertEqual(current["method"], op["method"])
-            self.assertEqual(current["path"], op["path"])
+            self.assertEqual((current["method"], current["path"]), (op["method"], op["path"]))
             self.assertEqual(current["cli"]["command"], op["cli"]["command"])
         toolsets = "\n".join(p.read_text() for p in (SKILL / "references/toolsets").glob("*.md"))
         for tool in self.inbox_preview["tools"]:
@@ -174,6 +173,56 @@ class PublicCatalogTests(unittest.TestCase):
                      "AiWidget.setConsent", "aiWidgetQueue", "metadata.attribution", "data.attribution",
                      "interactive_responses", "allow_all_origins", "origin_include_www", "origin_allow_http",
                      "color_scheme", "text_overrides", "terms_enabled", "terms_accepted", "powered_by_hidden"):
+            self.assertIn(term, guide)
+
+    def test_widget_continuity_and_team_chat(self):
+        theme = self.catalog["definitions"]["#/components/schemas/WidgetTheme"]["properties"]
+        self.assertEqual(theme["continue_on_navigation"]["type"], "boolean")
+        self.assertEqual(theme["chat_handoff_enabled"]["type"], "boolean")
+        self.assertEqual(theme["chat_survey"]["enum"], ["emoji", "stars"])
+        guide = (SKILL / "references/messaging-and-channels.md").read_text()
+        pages = guide.split("### Conversations across pages", 1)[1].split("\n### ", 1)[0]
+        for term in ("continue_on_navigation", "on by default", "up to 30 seconds", "up to 2 minutes",
+                     "Continue across pages", "complete theme"):
+            self.assertIn(term, pages)
+        team = guide.split("### Team chat and ratings", 1)[1].split("\n### ", 1)[0]
+        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        for operation, tool in (("listWidgetHandoffs", "list_widget_handoffs"),
+                                ("updateWidgetHandoff", "update_widget_handoff"),
+                                ("getWidgetHandoffReport", "get_widget_handoff_report")):
+            self.assertIn("famulor " + operations[operation]["cli"]["command"], team)
+            self.assertIn(tool, team)
+        fields = {f["name"] for f in operations["updateWidgetHandoff"]["cli"]["bodyFields"] if f["required"]}
+        self.assertEqual(fields, {"call_id", "action", "revision"})
+
+    def test_assistant_drafts_and_playbooks(self):
+        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        guide = (SKILL / "references/assistant-design.md").read_text()
+        for action, method, suffix in (("get", "GET", ""), ("save", "PATCH", ""),
+                                       ("publish", "POST", "/publish"), ("discard", "DELETE", "")):
+            op = operations[action + "AssistantDraft"]
+            self.assertEqual((op["method"], op["path"]), (method, "/assistants/{id}/draft" + suffix))
+            self.assertIn("famulor " + op["cli"]["command"], guide)
+            self.assertIn(action + "_assistant_draft", guide)
+        self.assertIn("use_draft", {f["name"] for f in operations["runAssistantTest"]["cli"]["bodyFields"]})
+        self.assertIn("use_draft", (SKILL / "references/testing-and-evaluation.md").read_text())
+        definitions = self.catalog["definitions"]
+        self.assertEqual(definitions["#/components/schemas/AssistantInput"]["properties"]["playbook_ids"]["maxItems"], 25)
+        self.assertEqual(definitions["#/components/schemas/MissionVersionSpec"]["properties"]["playbooks"]["maxItems"], 3)
+        steps = definitions["#/components/schemas/PlaybookStep"]["properties"]["type"]["enum"]
+        section = guide.split("### Playbooks", 1)[1].split("\n## ", 1)[0]
+        for step in steps:
+            self.assertIn(f"`{step}`", section)
+
+    def test_hold_music_upload_and_addon_renewals(self):
+        operations = {op["operationId"]: op for op in self.catalog["operations"]}
+        guide = (SKILL / "references/api-and-sdk.md").read_text()
+        upload = operations["createHoldMusicUpload"]
+        self.assertEqual({f["name"] for f in upload["cli"]["bodyFields"] if f["required"]},
+                         {"name", "content_type", "size_bytes", "rights_confirmed"})
+        self.assertIn("hold_music", self.catalog["definitions"]["#/components/schemas/LoopSettingsInput"]["properties"])
+        for term in ("create_hold_music_upload", "complete_hold_music_upload", "rights_confirmed", "custom:<id>",
+                     "list_addon_subscriptions", "cancel_addon_subscription", "resume_addon_subscription"):
             self.assertIn(term, guide)
 
     def test_channel_send_builtins_keep_destination_in_configuration(self):

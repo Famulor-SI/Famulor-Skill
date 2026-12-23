@@ -47,6 +47,7 @@ The template gallery holds ready-made sequences for calls, SMS & RCS, WhatsApp a
 
 - An outcome's `condition` is either `{"type": "prompt", "description": "..."}`, where an AI matches the description against the call transcript, or `{"type": "rules", "match": "all" | "any", "rules": [...]}`, which checks call data without AI.
 - Built-in outcomes: **No response** (every attempt unanswered or voicemail), **Other** (answered, nothing matched) and **Do not call** (the contact asked not to be called again or is suppressed). Do not call is detected automatically, wins over custom outcomes and ends the contact.
+- A recorded network announcement, such as “The person you are calling is not available,” counts as unanswered when **On voicemail** is set to **Hang up** and the workspace uses the **Global** AI region. The call shows **No answer** and the next attempt follows. If it is unclear who is speaking, the conversation continues.
 - A destination is another step (`{"type": "node", "node_id": ...}`, at least 5 minutes after an answered call), `retry` (next attempt of the same step; with none left, No response applies) or `{"type": "end", "successful": true | false}`. A successful end counts the contact as **Converted**.
 - `global_outcomes` are sequence-wide outcomes that end the contact; `save_to_field` can write a value to a contact field when an outcome applies.
 

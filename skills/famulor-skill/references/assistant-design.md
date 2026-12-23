@@ -24,7 +24,7 @@ Channel instructions supplement the base prompt. They do not replace platform sa
 
 ## Discover before editing
 
-1. Locate the right workspace and assistant. Read the existing assistant and relevant versions before modifying it.
+1. Locate the right workspace and assistant. Read the existing assistant, an unpublished [draft](#save-a-draft-and-publish-it-later) and relevant versions before modifying it.
 2. Resolve models, voices and languages using `get_models`, `get_voices` and `get_languages`. Check mode compatibility and current availability. Do not copy identifiers from examples.
 3. Inspect only the capabilities needed: prompt templates, assigned tools, integrations, knowledge sources, variable definitions and connected channels.
 4. Reuse the user's existing requirements. Ask for missing decisions that change the result: the desired outcome, caller/customer audience, permitted actions, supported languages and human fallback.
@@ -66,6 +66,8 @@ Once a default path is set, use **Test path** with a clear reply, an ambiguous r
 | Realtime | `realtime` | Native speech and a compatible conversation voice; do not assume separate TTS controls apply |
 | Half-cascade | `half_cascade` | Realtime understanding with a separate speech voice |
 | Translate | `translation` | A two-person interpreter; stored assistant prompts, tools, knowledge and flows do not execute in this mode |
+
+Check a model's limits before switching a saved assistant to it. Muse Realtime Voice 1.0 (Standard, Global workspaces) needs interruptions on, and it does not work with a consent prompt at the start of the call or with flows that use **Condition** steps or **Force tool call**. Gemini Live 1, where offered, does not run flows, and a running call cannot be handed to an assistant that uses it. Never switch off a consent prompt just to make a model fit; let the user decide. See [models and voices](https://docs.famulor.io/assistants/models-and-voices).
 
 Full Duplex is a Realtime variant, not another engine value: `realtime_variant` is `standard` or `full_duplex`. Discover its current availability and cost. Full Duplex manages conversational turns itself; ordinary announcements can be rephrased, and speaking over an action does not prove its cancellation. Do not assume output-text filters can screen native speech. Use the product's supported consent settings and test the actual language and tool workflow. See [engine modes](https://docs.famulor.io/assistants/engine-modes).
 
@@ -141,6 +143,22 @@ For Cal.com, the availability result lists the event type's meeting locations an
 
 Tool names in sample prompts are roles to map to the actual assigned callable names. Listing a tool in prose does not give the assistant access to it. Prefer a small relevant toolset and precise descriptions over several tools with overlapping purposes.
 
+### Playbooks
+
+A playbook is the workspace's own instruction for one process, such as a return or a rescheduled appointment. Write it once and use it in assistants, Milian chat and Missions. Keep identity, tone and general policy in the assistant's prompt, and move a process that several assistants share into a playbook.
+
+- **How an assistant uses it:** it sees the title and **When to use** of each assigned playbook and loads the steps when a conversation fits. This works in phone and web calls, website chat, messaging and email, but not in Translate mode. Write **When to use** as a concrete customer intent.
+- **Format:** `freeform` takes `body`. `structured` takes `steps` instead: `ask` (with an optional `done_when`), `say`, `say_exact`, `if` (with `branches` and `otherwise`), `tool`, `playbook` and `end`, at most 60 including branches.
+- **Status:** creating and updating only save a draft. A workspace owner or admin activates it (`activate_playbook`), with at most 25 active playbooks. Ask before activating. Assistants always follow the active version, so a new version applies from the next reply or call without publishing the assistant.
+- **Permissions:** a playbook grants no tools or access. A `tool` step needs that tool on the assistant. Compare the steps with the assigned tools before you report the playbook as working.
+
+1. Look for an existing playbook with `list_playbooks`. Create one with `create_playbook_draft` or change it with `update_playbook_draft`, show the steps, and activate it after approval.
+2. Read the assistant, then send the complete list of playbook `id` values as `playbook_ids` to `update_assistant` or `save_assistant_draft` (at most 25). The list replaces the current one; `[]` or `null` removes all. In the CLI, use `--playbook-ids`.
+3. Read the assistant and the playbook back. `assistants` on the playbook shows who uses it.
+4. Test one conversation that fits **When to use** and one that does not. Check that the steps ran in order and that each tool result is real.
+
+For a Mission, set `playbooks` in the version `spec` to up to three `skill_id` values such as `ws-callback-handling`. Every run starts with the active version. The Mission needs Read access, and every attached playbook must be active before you publish. [Playbook guide](https://docs.famulor.io/assistants/playbooks)
+
 ## Variables, memory and extraction
 
 For voice and website Test Chat, use `{{key}}` for defined runtime variables. Configure definitions and sources before relying on substitution. Missing double-brace values become empty, so the prompt must describe a sensible fallback: omit an unknown name and ask for a required appointment date. Do not insert JavaScript, conditional template syntax or invented filters into placeholders. Messaging and email can receive values as separate context rather than substitute the base prompt; use [messaging and channels](messaging-and-channels.md) and verify the actual path.
@@ -156,5 +174,23 @@ Extraction records what happened; it does not enforce the conversation. Define s
 Apply the requested change once material choices are resolved. Show a reviewable prompt or concise change summary; do not add another permission step when the user has already authorized the concrete change. Read the assistant back and check the prompt, mode, language, greeting, tools and affected channel settings.
 
 Use [testing and evaluation](testing-and-evaluation.md) to verify behavior. Report configuration saved, test passed, call completed and external action confirmed as separate states. Keep the previous version available for comparison or restoration.
+
+### Save a draft and publish it later
+
+`update_assistant` changes the live assistant at once. When the user wants to prepare or test a change first, save it as a draft. Calls, chats and widgets keep the published settings until the draft goes live.
+
+| Step | MCP | REST | CLI |
+| --- | --- | --- | --- |
+| Read the draft | `get_assistant_draft` | `GET /assistants/{id}/draft` | `famulor get-assistant-draft <id>` |
+| Save changes | `save_assistant_draft` | `PATCH /assistants/{id}/draft` | `famulor save-assistant-draft <id>` |
+| Go live | `publish_assistant_draft` | `POST /assistants/{id}/draft/publish` | `famulor publish-assistant-draft <id>` |
+| Drop it | `discard_assistant_draft` | `DELETE /assistants/{id}/draft` | `famulor discard-assistant-draft <id>` |
+
+1. Read the draft before you save. Each assistant has one draft that the whole workspace shares, so another person's unpublished changes can already be in it. The draft lists only settings that differ from the live assistant.
+2. Save only the requested fields. The draft takes the same settings as `update_assistant`. Settings you leave out keep their draft value.
+3. Test the draft with `use_draft: true` on `run_assistant_test`, or in the editor under **Test**.
+4. Publish only when the user asks to go live. The previous live settings stay in the version history. After `409 assistant_draft_conflict`, compare the settings in `details.fields` with the user. Send `overwrite_conflicts: true` only for values they chose.
+
+Some changes are never part of a draft: assigned tools, calendars, integrations, phone numbers, knowledge files, the picture and the on/off status apply right away. A draft request with `is_active` or `outbound_phone_number_id` is rejected. Report a saved draft as saved, not as live.
 
 Further customer documentation: [prompt writing](https://docs.famulor.io/assistants/prompt-writing), [variables](https://docs.famulor.io/assistants/variables), [flow builder](https://docs.famulor.io/flow-builder/overview), [built-in tools](https://docs.famulor.io/assistants/built-in-tools).

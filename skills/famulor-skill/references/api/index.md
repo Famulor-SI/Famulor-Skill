@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-16: **660 operations across 42 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-23: **674 operations across 43 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -31,12 +31,13 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Carrier Connections | 12 | [Carrier Connections](carrier-connections.md) |
 | Catalog | 3 | [Catalog](catalog.md) |
 | Dashboards | 13 | [Dashboards](dashboards.md) |
+| Drafts | 4 | [Drafts](drafts.md) |
 | Famulor Loop | 48 | [Famulor Loop](famulor-loop.md) |
-| History | 50 | [History](history.md) |
+| History | 53 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
 | Knowledge Bases | 32 | [Knowledge Bases](knowledge-bases.md) |
 | Leads | 19 | [Leads](leads.md) |
-| Messaging | 36 | [Messaging](messaging.md) |
+| Messaging | 38 | [Messaging](messaging.md) |
 | Migrations | 2 | [Migrations](migrations.md) |
 | Milian | 5 | [Milian](milian.md) |
 | Milian Missions | 26 | [Milian Missions](milian-missions.md) |
@@ -51,7 +52,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Shopify | 16 | [Shopify](shopify.md) |
 | Simulations | 7 | [Simulations](simulations.md) |
 | Suppression | 4 | [Suppression](suppression.md) |
-| Tools | 26 | [Tools](tools.md) |
+| Tools | 31 | [Tools](tools.md) |
 | Translation | 7 | [Translation](translation.md) |
 | Versions | 5 | [Versions](versions.md) |
 | Voices | 9 | [Voices](voices.md) |
