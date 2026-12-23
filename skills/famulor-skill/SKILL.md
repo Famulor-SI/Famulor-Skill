@@ -85,6 +85,10 @@ Use `get_workspace_briefing` in the settings toolset for the previous calendar d
 
 For a failed chat test, use `compare_assistant_test` in the assistants toolset with the assistant and test IDs, optionally including a saved version ID. Omit the confirmation ID to preview. Explain the missed criterion, proposed instruction and maximum credits. Only after explicit user approval repeat the same request with the returned confirmation ID. Reuse that ID on retries. Compare failed criteria across variants and report incomplete results. The scenario simulates external actions. It cannot verify voice quality or publish a change. Never apply the suggestion without a separate request.
 
+### Anonymous inbound calls
+
+Read the workspace policy with `get_consent_mode` using Settings read access. An absent field does not mean blocking is off. With explicit authorization, use `set_consent_mode` with only `block_anonymous_calls` and a boolean. This requires Settings write access and an owner or admin for user credentials. Read back the saved value. The default is off. Enabling it also rejects legitimate phone calls when the carrier omits caller ID. Switching it off leaves individual blocks in place. Do not place a test call without approval.
+
 ### Twilio regional number import
 
 Create a new connection for each Twilio voice region (US1, IE1 or AU1). In the dashboard, select the region, enter the same Twilio Account SID and enter the Auth Token for that region. IE1 defaults to the EU inbound SIP endpoint. You can choose another endpoint explicitly. For IE1 and AU1, that single regional token is sufficient for voice. The existing US1 SMS workflow requires saved US1 credentials or an optional US1 token supplied through the API. API clients can reuse a saved account by supplying its source connection ID instead of the Account SID. Import unused numbers whose active Voice region in Twilio matches the connection.

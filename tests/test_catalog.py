@@ -32,6 +32,9 @@ class PublicCatalogTests(unittest.TestCase):
         self.assertEqual(len(operations), 674)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
+        self.assertEqual(index["getAnonymousCallBlocking"]["method"], "GET")
+        self.assertEqual(index["updateAnonymousCallBlocking"]["method"], "PATCH")
+        self.assertEqual(index["updateAnonymousCallBlocking"]["path"], "/settings/anonymous-calls")
         comparison = index["compareAssistantTest"]
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
