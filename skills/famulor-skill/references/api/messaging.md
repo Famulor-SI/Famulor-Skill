@@ -1,6 +1,6 @@
 # Messaging API operations
 
-Reviewed 2026-12-13. 36 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-23. 38 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -18,6 +18,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `deleteEmailDomain` | `DELETE /email/domains/{id}` | `famulor delete-email-domain` | [Disconnect an email domain](https://docs.famulor.io/api-reference/messaging/disconnect-an-email-domain) |
 | `deleteMessagingConnector` | `DELETE /messaging-connectors/{id}` | `famulor delete-messaging-connector` | [Delete messaging connector](https://docs.famulor.io/api-reference/messaging/delete-messaging-connector) |
 | `deleteWhatsAppConnectorAsset` | `DELETE /whatsapp/connectors/{id}/assets` | `famulor delete-whatsapp-connector-asset` | [Remove WhatsApp sender logo / banner](https://docs.famulor.io/api-reference/messaging/remove-whatsapp-sender-logo-banner) |
+| `getCustomChannelRequest` | `GET /custom-channels/{channelId}/requests/{requestId}` | `famulor get-custom-channel-request` | [Retrieve a custom channel response](https://docs.famulor.io/api-reference/messaging/retrieve-a-custom-channel-response) |
 | `getEmailChannelOptions` | `GET /email/options` | `famulor get-email-channel-options` | [Get email channel options](https://docs.famulor.io/api-reference/messaging/get-email-channel-options) |
 | `getEmailDomain` | `GET /email/domains/{id}` | `famulor get-email-domain` | [Get an email domain](https://docs.famulor.io/api-reference/messaging/get-an-email-domain) |
 | `getEmailSettings` | `GET /email/settings` | `famulor get-email-settings` | [Get email channel defaults](https://docs.famulor.io/api-reference/messaging/get-email-channel-defaults) |
@@ -33,6 +34,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `listMessengerFacebookPages` | `POST /messenger/facebook-login/pages` | `famulor list-messenger-facebook-pages` | [List Facebook Pages for a user access token](https://docs.famulor.io/api-reference/messaging/list-facebook-pages-for-a-user-access-token) |
 | `listWhatsAppTemplates` | `GET /whatsapp/templates` | `famulor list-whatsapp-templates` | [List WhatsApp message templates](https://docs.famulor.io/api-reference/messaging/list-whatsapp-message-templates) |
 | `runWhatsAppCallingAction` | `POST /whatsapp/calling` | `famulor run-whatsapp-calling-action` | [Enable / resubscribe WhatsApp calling](https://docs.famulor.io/api-reference/messaging/enable-resubscribe-whatsapp-calling) |
+| `sendCustomChannelMessage` | `POST /custom-channels/{channelId}/messages` | `famulor send-custom-channel-message` | [Ask an assistant through a custom channel](https://docs.famulor.io/api-reference/messaging/ask-an-assistant-through-a-custom-channel) |
 | `startSlackOauth` | `POST /slack/oauth` | Browser flow / raw API | [Start Slack OAuth (Add to Slack)](https://docs.famulor.io/api-reference/messaging/start-slack-oauth-add-to-slack) |
 | `testMessagingConnectorEndedWebhook` | `POST /messaging-connectors/{id}/ended-webhook-test` | `famulor test-messaging-connector-ended-webhook` | [Send a test conversation.ended webhook](https://docs.famulor.io/api-reference/messaging/send-a-test-conversationended-webhook) |
 | `updateEmailAddress` | `PATCH /email/addresses/{id}` | `famulor update-email-address` | [Update an email address](https://docs.famulor.io/api-reference/messaging/update-an-email-address) |

@@ -1,6 +1,6 @@
 # Knowledge Bases API operations
 
-Reviewed 2026-12-13. 31 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-23. 32 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -36,6 +36,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `runDriveSource` | `POST /knowledge-bases/{id}/drive-sources/{sourceId}/run` | `famulor run-drive-source` | [Run a cloud drive sync now](https://docs.famulor.io/api-reference/knowledge-bases/run-a-cloud-drive-sync-now) |
 | `searchKnowledgeBase` | `POST /knowledge-bases/{id}/search` | `famulor search-knowledge-base` | [Search knowledge or query a table](https://docs.famulor.io/api-reference/knowledge-bases/search-knowledge-or-query-a-table) |
 | `setKnowledgeBaseAssistants` | `PUT /knowledge-bases/{id}/assistants` | `famulor set-knowledge-base-assistants` | [Replace assistants using a knowledge base](https://docs.famulor.io/api-reference/knowledge-bases/replace-assistants-using-a-knowledge-base) |
+| `suggestKnowledgeBaseFaqQuestions` | `POST /knowledge-bases/{id}/faq-suggestions` | `famulor suggest-knowledge-base-faq-questions` | [Find missing FAQ questions](https://docs.famulor.io/api-reference/knowledge-bases/find-missing-faq-questions) |
 | `updateCrawlSource` | `PATCH /knowledge-bases/{id}/crawl-sources/{sourceId}` | `famulor update-crawl-source` | [Update a crawl source](https://docs.famulor.io/api-reference/knowledge-bases/update-a-crawl-source) |
 | `updateDriveSource` | `PATCH /knowledge-bases/{id}/drive-sources/{sourceId}` | `famulor update-drive-source` | [Update a cloud drive source](https://docs.famulor.io/api-reference/knowledge-bases/update-a-cloud-drive-source) |
 | `updateKnowledgeBaseFaq` | `PATCH /knowledge-bases/{id}/faqs/{faqId}` | `famulor update-knowledge-base-faq` | [Review or update an FAQ entry](https://docs.famulor.io/api-reference/knowledge-bases/review-or-update-an-faq-entry) |
