@@ -22,7 +22,7 @@ Paths are relative to the [public API base](api-and-sdk.md). Read the effective 
 
 Workspace admins can turn on automatic recording under **Famulor Loop → After the call → Recording**. If policy permits, you can also start recording during a call. For Loop calls, Triage needs a recording and does not start one.
 
-Use the gear icon on the Loop phone to manage your personal transcription preference. Workspace owners and admins manage it for a member under **Famulor Loop → Extensions → … → Settings**. The key locks personal changes to transcription, working hours, unavailable forwarding and the Recall calendar. A lock-only request preserves the values. Group assignments in the dialog use the existing workspace groups and preserve category access.
+Use the gear icon on the Loop phone and **Transcribe recordings** to manage your personal transcription preference. Workspace owners and admins manage it for a member under **Settings → Famulor Loop → Extensions**, using the arrow at the end of the member's row. The key locks personal changes to transcription, working hours, unavailable forwarding and the Recall calendar. A lock-only request preserves the values. Group assignments in the dialog use the existing workspace groups and preserve category access.
 
 When automatic Triage is available and enabled for the workspace, Loop transcribes eligible new recordings using workspace credits, even if the member’s personal preference is off. Members cannot change that preference while Triage is active. Platform policy still applies, and an extension locked with transcription off stays off. Milian can analyze the call once the transcript is ready.
 
