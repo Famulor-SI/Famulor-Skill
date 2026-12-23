@@ -26,7 +26,7 @@ Turn the user's business outcome into a channel-appropriate assistant or a verif
 | Outreach campaigns: templates, call sequences, launch confirmation, local presence, analytics | [Campaigns and sequences](references/campaigns.md) |
 | Website widget: conversations across page changes, team chat and visitor ratings | [Conversations across pages](references/messaging-and-channels.md#conversations-across-pages) and [team chat](references/messaging-and-channels.md#team-chat-and-ratings) |
 | Own hold music for Loop and warm transfers | [Upload hold music](references/api-and-sdk.md#upload-hold-music) |
-| WhatsApp, SMS with optional RCS, website text chat, social messaging or email | [Messaging and channels](references/messaging-and-channels.md) |
+| WhatsApp, SMS with optional RCS, website text chat, social messaging, custom channels or email | [Messaging and channels](references/messaging-and-channels.md) |
 | Sending an approved WhatsApp template or notifying the team in Slack, Discord, Microsoft Teams or Google Chat during a conversation | [WhatsApp template and team notification tools](references/messaging-and-channels.md#whatsapp-template-and-team-notification-tools) |
 | Code tools and Run Code modules, including review before a live test | [Custom code](references/custom-code.md) |
 | Tests, simulations, regression cases or call-quality review | [Testing and evaluation](references/testing-and-evaluation.md) |

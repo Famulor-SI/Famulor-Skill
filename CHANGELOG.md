@@ -10,6 +10,7 @@
 - Promote the History Inbox guide from preview. Add website team requests and the workspace's own status names.
 - Note that a contact import updates known contacts and that network announcements count as unanswered calls.
 - Name the separate retention field for each category, including every messaging channel.
+- Connect an application via a direct custom channel or a signed reply webhook. Use stable user and conversation IDs for follow-ups.
 - Refresh the catalog to 670 tools and 674 operations.
 
 ## 2.8.37 · 2026-12-14
