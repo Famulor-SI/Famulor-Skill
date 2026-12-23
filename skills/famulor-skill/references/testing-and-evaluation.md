@@ -24,10 +24,11 @@ Do not automatically escalate from a text simulation to a real outbound call mer
 1. Preserve a baseline: assistant version or current configuration, selected language/mode and the behavior to change.
 2. Define observable criteria. Prefer “asks for a missing email before booking” over “is helpful.” Specify which external action must happen and which must not happen.
 3. Create a test with the available `create_assistant_test` schema. Include a caller persona, goal/script and success criteria. Use the live schema for supported options; do not infer run-mode parameters from the UI.
-4. Run the chosen test through `run_assistant_test`, or use `run_assistant_simulation_task` when a durable task is appropriate. Chat runs can complete in the response. Voice runs return a running state; poll `list_assistant_tests` and inspect the test's latest run. For a durable task, follow its returned task handle until completed or failed.
-5. Read transcript, tool calls, arguments, returned outcomes and criterion reasoning. A judge score alone is insufficient when a required external action matters.
-6. Validate the actual channel for consequential changes, then verify external effects through the corresponding read operation.
-7. Fix the smallest demonstrated cause, rerun the failed case and relevant neighboring cases, and retain the regression scenario.
+4. To check unpublished changes, save them as a [draft](assistant-design.md#save-a-draft-and-publish-it-later) and add `use_draft: true` to `run_assistant_test`. Without it the test runs the live assistant.
+5. Run the chosen test through `run_assistant_test`, or use `run_assistant_simulation_task` when a durable task is appropriate. Chat runs can complete in the response. Voice runs return a running state; poll `list_assistant_tests` and inspect the test's latest run. For a durable task, follow its returned task handle until completed or failed.
+6. Read transcript, tool calls, arguments, returned outcomes and criterion reasoning. A judge score alone is insufficient when a required external action matters.
+7. Validate the actual channel for consequential changes, then verify external effects through the corresponding read operation.
+8. Fix the smallest demonstrated cause, rerun the failed case and relevant neighboring cases, and retain the regression scenario.
 
 The CLI exposes the same test resources, for example `famulor list-assistant-tests <assistant-id>` and `famulor run-assistant-test <assistant-id> <test-id>`. Check `--help` for your installed version and the current request shape. The API and SDK catalogs in this skill describe the complete public surface.
 

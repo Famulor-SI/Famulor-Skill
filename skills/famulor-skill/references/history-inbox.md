@@ -1,6 +1,6 @@
 # History Inbox
 
-**Preview only.** Before using these steps, verify that the connected workspace exposes the relevant operations, parameters and tools. The included catalog covers the released service. If Inbox settings or tasks are unavailable, use [History](api/history.md) and `get_history_triage` for existing entries. Do not promise a new task, a due date or a reply from Milian. A bulk status tool alone does not establish support for standalone tasks.
+**Check availability.** Before using these steps, verify that the connected workspace exposes the relevant operations, parameters and tools. If Inbox settings or tasks are unavailable, use [History](api/history.md) and `get_history_triage` for existing entries. Do not promise a new task, a due date or a reply from Milian. A bulk status tool alone does not establish support for standalone tasks.
 
 Check the live schemas before using each example. Ask before changing workspace rules, assigning a person, adding a note, creating or deleting a task, or spending credits. A test of this guide must not send a message or start a call without approval.
 
@@ -18,8 +18,8 @@ Use `list_history` with `inbox_view`, or `GET /history/inbox` (`calls:read`). Ot
 | --- | --- |
 | `inbox_view` (REST `view`) | `mine_or_unassigned` (default for a user), `mine` (assigned to you or mentioning you), `unassigned`, `my_groups`, `open` (everything that needs a person), `solved` (solved or closed in the last 30 days), `ai_done` (handled by the assistant; no Loop calls) |
 | `sort` | `waiting` (longest first, default), `sla` (earliest due date or unmet reply target; "Due soonest" in the app), `priority`, `newest` |
-| `kind` | any of `call`, `email`, `messaging`, `loop` (a standalone task has the History kind `task`) |
-| Narrow further | `type`, `assistant_id`, `priority`, `severity`, `group`, `category`, `date_range`, `from`, `to`, or a saved `view_id` |
+| `kind` | any of `call`, `email`, `messaging`, `loop`, `task` |
+| Narrow further | `type`, `assistant_id`, `assignee` (user IDs, `me` or `unassigned`), `priority`, `severity`, `group`, `category`, `date_range`, `from`, `to`, or a saved `view_id` |
 
 ```bash
 famulor list-history-inbox --view open --sort priority --kind call,loop
@@ -40,7 +40,7 @@ Read the entry again after saving, as in [Loop history and triage](loop-history.
 
 ## Why an entry is in the Inbox
 
-On a list entry, `triage.inbox_reason` is one of `handoff_failed`, `loop_missed`, `outside_hours`, `no_ai_reply`, `not_successful`, `callback_requested`, `negative_sentiment`, `mention` or `manual`. The last two always apply. The first seven are rules a workspace can switch, and not every rule applies to every source: Loop calls know only `loop_missed` and `callback_requested`, and `no_ai_reply` applies to email and messaging. `callback_requested` follows the workspace's triage switch unless a layer sets it.
+On a list entry, `triage.inbox_reason` is one of `team_requested`, `handoff_failed`, `loop_missed`, `outside_hours`, `no_ai_reply`, `not_successful`, `callback_requested`, `negative_sentiment`, `mention` or `manual`. `mention` and `manual` always apply. `team_requested` means a website visitor is waiting for a person in the chat; it comes with the widget's [helpdesk handoff](messaging-and-channels.md#team-chat-and-ratings). The other seven are rules a workspace can switch, and not every rule applies to every source: Loop calls know only `loop_missed` and `callback_requested`, and `no_ai_reply` applies to email and messaging. `callback_requested` follows the workspace's triage switch unless a layer sets it.
 
 ## Change the rules
 
@@ -65,6 +65,12 @@ Reset an assistant to the workspace defaults.
 ```
 
 The fields a workspace uses in the Inbox (`priority`, `severity`, `categories`, `group`) are `used_fields` of `update_history_triage_settings`. Switching on `callback_requested` uses additional workspace credits and needs the Message labels and triage plan feature. Confirm the cost first.
+
+## Use the workspace's own names
+
+A workspace can rename and recolor statuses, priorities and severities, for example **Pending** as "Waiting for patient", and hide **Pending**, **On hold** and **Closed** from the menus. Read `display_labels` with `get_history_triage_settings` and use those names when you talk to the user. Only the display changes: filters, automations and API calls keep `pending`, `sev1` and the other stored values. Do not set a hidden status.
+
+To change names, an owner or admin sends `display_labels` with `update_history_triage_settings` (labels up to 32 characters). The object replaces all saved names, so read and merge it first. `{}` resets everything.
 
 ## Tasks
 
