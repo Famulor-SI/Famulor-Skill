@@ -128,7 +128,7 @@ Tasks written this way show the assistant's name in the activity and carry a lin
 
 ## Data retention
 
-Inspect `get_retention_settings` before quoting any retention period. Where separate categories are available, confirm the settings for Loop calls including recordings and voicemail, and for solved or closed Inbox tasks. Open tasks are kept under this policy. Internal notes, activity, Inbox state and Milian replies follow the underlying entry. Check the [retention guide](privacy-and-legal.md) before advising on deletion.
+Inspect `get_retention_settings` before quoting any retention period. Where separate categories are available, confirm the settings for Loop calls including recordings and voicemail, and for solved or closed Inbox tasks. Open tasks are kept under this policy. Where available, every category on the page, each messaging channel included, has its own field `<category>_months` in `update_retention_settings`. Internal notes, activity, Inbox state and Milian replies follow the underlying entry. Check the [retention guide](privacy-and-legal.md) before advising on deletion.
 
 ## Limits
 
