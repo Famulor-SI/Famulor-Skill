@@ -1,9 +1,19 @@
 # Changelog
 
-## 2.8.38 · 2026-12-16
+## 2.8.39 · 2026-12-23
 
+- Explain how website calls, avatar calls and chats continue when a visitor changes the page (`continue_on_navigation`, on by default), and how to switch it off.
+- Answer website visitors in the team chat, connect an external helpdesk and read visitor ratings.
+- Save assistant changes as a draft, test them and publish them later. Resolve conflicts with live changes.
+- Write playbooks, free-form or structured, and assign them to assistants and Missions.
+- Upload hold music for Loop and warm transfers, transfer to an extension on the customer's own phone system, and stop or resume add-on renewals.
+- Promote the History Inbox guide from preview. Add website team requests and the workspace's own status names.
+- Note that a contact import updates known contacts and that network announcements count as unanswered calls.
+- Name the separate retention field for each category, including every messaging channel.
+- Connect an application via a direct custom channel or a signed reply webhook. Use stable user and conversation IDs for follow-ups.
+- Block anonymous inbound calls for a workspace and verify the setting.
 - Review knowledge base excerpts, confirm FAQ drafts and ask for missing details within the selected knowledge base.
-- Refresh the bundled tool and API catalogs and verify History Inbox coverage.
+- Refresh the catalog to 670 tools and 674 operations.
 
 ## 2.8.37 · 2026-12-14
 

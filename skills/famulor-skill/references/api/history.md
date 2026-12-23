@@ -1,6 +1,6 @@
 # History API operations
 
-Reviewed 2026-12-16. 52 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-23. 53 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -32,6 +32,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `getHistoryView` | `GET /history/views/{id}` | `famulor get-history-view` | [Get a saved History view](https://docs.famulor.io/api-reference/history/get-a-saved-history-view) |
 | `getInboxLabelSettings` | `GET /inbox-labels/settings` | `famulor get-inbox-label-settings` | [Get message label settings](https://docs.famulor.io/api-reference/history/get-message-label-settings) |
 | `getMessagingHistoryItem` | `GET /history/messaging/{id}` | `famulor get-messaging-history-item` | [Get a messaging conversation](https://docs.famulor.io/api-reference/history/get-a-messaging-conversation) |
+| `getWidgetHandoffReport` | `GET /widget-handoffs/report` | `famulor get-widget-handoff-report` | [Get team chat and Inbox report](https://docs.famulor.io/api-reference/history/get-team-chat-and-inbox-report) |
 | `listHistory` | `GET /history` | `famulor list-history` | [List conversation history](https://docs.famulor.io/api-reference/history/list-conversation-history) |
 | `listHistoryCategories` | `GET /history/categories` | `famulor list-history-categories` | [List Inbox categories](https://docs.famulor.io/api-reference/history/list-inbox-categories) |
 | `listHistoryInbox` | `GET /history/inbox` | `famulor list-history-inbox` | [List the Inbox](https://docs.famulor.io/api-reference/history/list-the-inbox) |
