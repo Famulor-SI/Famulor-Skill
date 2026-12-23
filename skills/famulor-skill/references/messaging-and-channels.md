@@ -266,6 +266,41 @@ Other channels and web voice calls keep listing items as text. Image and link UR
 
 For widget voice, turn on **Voice calls** under **General → Channels** to reveal **Voice presence**. Choose the visualizer style or configure an avatar there.
 
+### Conversations across pages
+
+A running conversation continues when the visitor reloads the page or opens another page of the same website in the same tab. This covers voice calls, avatar calls and text chats and is on by default. A missing `continue_on_navigation` counts as `true`.
+
+| Conversation | What happens after a page change | If the visitor does not come back |
+| --- | --- | --- |
+| Voice or avatar call | The call reconnects by itself after a few seconds. The assistant keeps the context, and consent, form and terms are not asked again. | The call waits up to 30 seconds and then ends. This time counts toward the call duration. |
+| Text chat | Earlier messages, cards and maps are still there, and the assistant continues the same conversation. | The chat waits up to 2 minutes and then ends. |
+
+**×** ends a call right away. In a chat it only minimizes the window; **New chat** in the chat header starts over. Some browsers, such as Safari on iPhone, can ask for microphone access again after a page change.
+
+To end conversations at every page change, turn off **Web widget → General → Continue across pages** or set `theme.continue_on_navigation` to `false`. The theme object replaces the saved theme, so read the widget first and send the complete theme. Change this only when the customer asks for it.
+
+To verify, start a call on an allowed page, open a second page of the same site and ask about something said before the change. Repeat it with a chat, then check in History that each test is one conversation.
+
+### Team chat and ratings
+
+Visitors can ask for a person in the website chat. Turn on **Web widget → Text chat → Helpdesk handoff** (`theme.chat_handoff_enabled`, off by default). A teammate opens the conversation in History or the Inbox, selects **Take over chat** and replies there. With the Inbox on, the chat appears there right away with the reason **Team requested**. This is a handoff inside the website chat, not a phone transfer.
+
+With the handoff on, **Satisfaction survey** (`theme.chat_survey`: `emoji` or `stars`, omit for off) asks the visitor for one rating after a teammate has replied and closed the chat. Leaving the queue, a timeout or a return to the AI asks nothing. Change the question per language in `theme.text_overrides`.
+
+| Task | MCP | REST | CLI |
+| --- | --- | --- | --- |
+| Read waiting and active chats, or one chat by `call_id` | `list_widget_handoffs` | `GET /widget-handoffs` | `famulor list-widget-handoffs` |
+| Take over, reply, return to AI or close | `update_widget_handoff` | `POST /widget-handoffs` | `famulor update-widget-handoff` |
+| Ratings, first reply and resolution time | `get_widget_handoff_report` | `GET /widget-handoffs/report` | `famulor get-widget-handoff-report` |
+
+Reading needs `calls:read` and acting also `calls:write`. Reading or answering chats also needs unrestricted Inbox access. To connect an external helpdesk:
+
+1. Poll the list from your server. Read `data.chats` and pass `data.next` as `after` until it is empty. Start each new poll without a cursor. Never put the API key in the website.
+2. Send `takeover` with the `call_id` and the latest `revision` for a `waiting` chat. In an `active` chat, `reply` takes `text` of up to 2,000 characters. `release` returns the visitor to the AI, and `close` ends the session for everyone.
+3. After a `409`, read the chat again and use the new `revision`. Do not send the same reply twice.
+
+A reply reaches a real visitor. Send one only when the user asked for that reply. In the report, CSAT is the share of actual ratings of 4 or 5. No ratings return `null`, which is not a score of zero. The period covers up to 90 days by creation date.
+
 ### Domains, style, texts, terms and branding
 
 These widget settings are on the widget (`update_widget_connector`, `PATCH /api/v1/widget-connectors/{id}`, `famulor update-widget-connector`), not on the assistant. Read the widget first. Domain settings are top-level fields; everything else is inside `theme`, which replaces the saved theme.
@@ -277,6 +312,7 @@ These widget settings are on the widget (`update_widget_connector`, `PATCH /api/
 | **Include www variants** | `origin_include_www` | On by default: `example.com` also covers `www.example.com`, and the other way round. |
 | **Allow http** | `origin_allow_http` | Off for new widgets. Voice needs HTTPS anyway; turn it on only for a text chat on an http page. Older widgets allow http for entries without `https://` until it is turned off. |
 | **Appearance → Position** | `theme.position` and `theme.launcher_offsets` | Choose the lower corner and add whole pixels from 0 to 160 using `desktop_bottom`, `desktop_side`, `mobile_bottom` and `mobile_side`. Mobile applies below 768 px. Use 0 for default spacing. Inline widgets ignore the offsets. |
+| **General → Continue across pages** | `theme.continue_on_navigation` | On by default. Calls and chats continue on the next page ([details](#conversations-across-pages)). |
 | **Style** | `theme.color_scheme` (`light`, `dark`, `auto`), `background_color`, `text_color`, `border_color`, `accent_text_color` (hex), `corner_radius` (0–32), `button_radius` (0–24, empty = fully round) | Empty fields keep the defaults. If the editor shows **Low contrast**, the text on accent is hard to read. |
 | **General → Text chat → Reply style** | `theme.chat_reply_style` | `blur` (default) brings words into focus as they arrive. `classic` shows dots, then text immediately. `shimmer` shows a shimmering typing label, then text immediately. Hover or focus to preview. Click or tap to select, then save. Voice captions stay the same. |
 | **Text chat → Reply delay** | `theme.chat_reply_delay` | Set the minimum wait separately from the reply style. The assistant can start processing right away. |
@@ -409,6 +445,8 @@ Use synthetic customer data and an explicitly authorized test recipient or owned
 | Website pre-chat and upload | Actual supplied values/content used, no claim of invisible page access. |
 | Website widget and Test Chat cards | Ask for several matching items. Check that the reply text and cards appear together and that the images and links match the tool result. With Cards off, the answer is text. |
 | WhatsApp cards | With the service window open, use a test conversation that returns two items. Check that the first send follows tool completion and that the reply is followed by two separate cards in the same order as the items. |
+| Website page change | A call and a chat continue on the second page with their context and stay one History record each. With **Continue across pages** off, both end. |
+| Website team chat | The request appears as waiting, the teammate's reply reaches the visitor, and the rating appears only after a reply and **Finish**. |
 | Website terms of use | Cancel starts nothing; Accept starts the call or chat, and `metadata.terms_accepted` is on the record. |
 | Website visitor source and context | A campaign URL's allowlisted parameters and the landing page are in History and `metadata.attribution`. Without consent, nothing is remembered across pages. `setContext` values are variables, not contact fields. |
 | Inactivity and conversation-ended automation | Correct final history/outcome and expected automation event; a test webhook remains labeled a test. |
@@ -464,3 +502,11 @@ For a customer-facing price explanation, read the current workspace rates with R
 | `rcs_received` | Variable, message | Incoming RCS usage with no fixed rate; inspect actual received-message charges in History. |
 
 A null amount means variable or usage-based pricing, never free usage. An explicit fixed zero remains zero. Creation is also the unit for existing voice-clone and custom-avatar charges. SMS fallback follows SMS delivery pricing. Keep setup, the fixed sending fee and variable delivery/receipt usage separate, and do not present a fixed base fee as the total delivery price.
+
+## Connect an app through a custom channel
+
+In Workspace settings → Channels, select Custom channel and assign the intended assistant. Direct replies need API Access via plan or add-on. Without it, use Webhook. Store separate inbound and signing secrets on your server and keep them out of chat. The HTTPS callback receives signed `message.reply` events. Verify the timestamp and signature over the raw body and deduplicate by event ID. The conversation-ended webhook serves a different purpose.
+
+For direct mode, use `send_custom_channel_message` (CLI `famulor send-custom-channel-message`, TypeScript `client.customChannels.send`). Ask permission before a live test. Messages consume credits and can execute real actions. Supply the connection ID, a stable `user_id`, a unique `message_id` and `text`. For a follow-up, include the returned `conversation_id` with that user on the same connection. Start a fresh conversation by omitting it. Reuse a message ID only for an identical retry. Never infer ownership of a contact from an external user ID.
+
+For a pending request, read `get_custom_channel_request` (CLI `famulor get-custom-channel-request`, TypeScript `client.customChannels.getRequest`) with the channel and request IDs. Verify the answer and follow-up in the same History conversation. A queued or paused state does not establish that the assistant replied.
