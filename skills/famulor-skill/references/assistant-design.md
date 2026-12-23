@@ -71,6 +71,10 @@ Check a model's limits before switching a saved assistant to it. Muse Realtime V
 
 Full Duplex is a Realtime variant, not another engine value: `realtime_variant` is `standard` or `full_duplex`. Discover its current availability and cost. Full Duplex manages conversational turns itself; ordinary announcements can be rephrased, and speaking over an action does not prove its cancellation. Do not assume output-text filters can screen native speech. Use the product's supported consent settings and test the actual language and tool workflow. See [engine modes](https://docs.famulor.io/assistants/engine-modes).
 
+When Gemini Live Duplex 1 appears in the workspace catalog, it answers in the assistant's language. Choose **Caller speaks first** and keep interruptions enabled. The model works only without a consent prompt, flows and output filters, so choose another model when the assistant needs them. Use **Get Models** with `type=realtime`, `mode=realtime` and `realtime_variant=full_duplex`, then **Get Voices** with the selected model to find a compatible voice. Check the returned catalog again before changing a saved assistant.
+
+When offered, Fish Audio Transcribe Stream 2 is a Pipeline speech-recognition model. Fish Audio Realtime 1 Mini is a Standard Realtime model that answers in the assistant's language with a Fish Audio conversation voice. It needs interruptions on and does not ask for consent. Read the applicable model and voice catalogs for the workspace and confirm the resolved model in a test call.
+
 ### Configure assistant LLM backups
 
 Read the assistant and its fallback settings before changing them. Use

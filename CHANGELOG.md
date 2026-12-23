@@ -13,6 +13,7 @@
 - Connect an application via a direct custom channel or a signed reply webhook. Use stable user and conversation IDs for follow-ups.
 - Block anonymous inbound calls for a workspace and verify the setting.
 - Review knowledge base excerpts, confirm FAQ drafts and ask for missing details within the selected knowledge base.
+- Set up Gemini Live Duplex 1 and the Fish Audio models where the workspace offers them.
 - Refresh the catalog to 670 tools and 674 operations.
 
 ## 2.8.37 · 2026-12-14
