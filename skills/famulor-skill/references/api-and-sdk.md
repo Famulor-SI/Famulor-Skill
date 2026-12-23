@@ -4,7 +4,7 @@ Use the interface already connected to the user's workspace. MCP fits interactiv
 
 ## Find any endpoint
 
-The [complete operation index](api/index.md) covers **642 public REST operations across 42 areas**, reviewed on 2026-12-13. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
+The [complete operation index](api/index.md) covers **674 public REST operations across 43 areas**, reviewed on 2026-12-23. Every entry maps the public operation ID to its HTTP method/path, actual generated CLI command and `client.api` SDK method. The [MCP references](toolsets/assistants.md) separately cover the MCP tools; counts and names differ because some capabilities use several tools or an action selector.
 
 For exact request shapes without loading the entire catalog:
 
@@ -149,6 +149,15 @@ Use returned error codes and recovery guidance: reconnect on authentication fail
 ## Verify plan credits after a paid change
 
 After a paid change to a plan with more included credits, inspect the workspace's **Plan credits** and transactions. The plan balance receives the prorated increase for the remaining credit period. A move to a plan with fewer credits uses the lower allowance at the next reset. Review the current balance with MCP `get_balance`, REST `GET /api/v1/balance`, CLI `famulor get-balance` or TypeScript `client.api.getBalance()`. Use `list_transactions` to verify the plan credit entry and distinguish it from a purchased top-up. [How usage is billed](https://docs.famulor.io/billing/minutes#the-prepaid-model)
+
+## Stop or resume an add-on renewal
+
+Use `list_addon_subscriptions` (`famulor list-addon-subscriptions`, `billing:read`) to see add-ons with their own subscription, trials included, and the date each one renews or ends. Add-ons billed inside the plan are not listed; they renew with the plan.
+
+- **Stop:** `cancel_addon_subscription` with the listed ID. The add-on keeps working until its period ends. Nothing is refunded.
+- **Resume before that date:** `resume_addon_subscription`. Nothing is charged now, but the add-on renews at its price on the saved card. For a trial, use `resume_addon_trial` with the `service` while `list_addon_trials` shows `can_resume`. Both are refused when the plan already includes the service.
+
+Name the add-on, the date and the price, and get confirmation before either action. Both need `billing:write` and a user credential with the role owner, admin or billing. Read the list again afterwards. [Manage add-on renewals](https://docs.famulor.io/billing/plans-and-addons#manage-add-on-renewals)
 
 ## Contribute a connector or automation template
 
@@ -313,13 +322,25 @@ Send `null` to reset a field. The title falls back to the workspace app name and
 
 Resolve the requested native booking IDs in the active workspace. Confirm the exact selection before deleting. Call `delete_bookings` or `POST /api/v1/bookings/delete` with `booking_ids` (1–200 UUIDs). Only ended or terminal bookings are eligible. Cancel an upcoming confirmed appointment first. Report `deleted_ids` and `skipped_ids` separately. Copies in connected calendars, email and other systems require separate handling.
 
+## Upload hold music
+
+A workspace has one hold music library for Famulor Loop and for the warm transfer tools of its assistants. Workspace owners and admins can manage it. The plan sets how many tracks fit. Files are MP3 or WAV, up to 10 MB and 3 seconds to 5 minutes long.
+
+1. Read the library with `list_hold_music` or `GET /hold-music`.
+2. Ask the user whether they may play this recording to callers, for example with a licence from their collecting society. Only then call `create_hold_music_upload` or `POST /hold-music` with `name`, `content_type`, `size_bytes` and `rights_confirmed: true`. Never confirm the rights yourself.
+3. Send the file with PUT to `upload_url` with the returned `upload_headers` within one hour. The link accepts one file.
+4. Call `complete_hold_music_upload` or `POST /hold-music/{id}/complete`. If the file does not fit, it is deleted and the error says why.
+5. Use the returned `value` (`custom:<id>`) as `hold_music` in `update_loop_settings` for the whole workspace, or in one `warm_call_transfer` tool. Read the setting back and listen to it in an authorized test call.
+
+`hold_music` also accepts an included track or `none`. With `none`, a caller on hold hears nothing, while a call queue keeps ringing. Deleting a track that is in use brings back the default music, so check its use and ask first. CLI 0.1.30 and SDK 0.2.29 do not include the hold music commands yet; use MCP or REST, or a newer client version. [Hold music guide](https://docs.famulor.io/telephony/famulor-loop#choose-the-hold-music)
+
 ## Permanently delete Audience contacts
 
 For permanent Audience contact deletion, list the matching contacts and ask the user to confirm the exact workspace and IDs. Use `deleteAudienceContacts` with up to 100 explicit IDs and `confirmed: true` only after that confirmation. A user-owned workspace owner or admin credential with `leads:write` is required. Report `active_ids` separately because contacts with active campaign attempts remain.
 
 ## Import Audience contacts in the background
 
-Use a user credential with lead write access. Submit up to 200 rows per request with `submitLeadImportChunk` in the SDK or `famulor submit-lead-import-chunk`. Each chunk uses the same client-generated UUID and total chunk count. Send zero-based indices in order. If a response is lost, repeat the same ID and index. The final chunk queues the job. Read the import with `getLeadImport` or `famulor get-lead-import`. Check the final result before retrying rows after a conflict. Contacts committed before the conflict are already in Audience.
+Use a user credential with lead write access. Submit up to 200 rows per request with `submitLeadImportChunk` in the SDK or `famulor submit-lead-import-chunk`. Each chunk uses the same client-generated UUID and total chunk count. Send zero-based indices in order. If a response is lost, repeat the same ID and index. The final chunk queues the job. A phone number that already belongs to a contact updates that contact, and empty values never erase existing ones. Tell the user that known contacts are updated, and remove repeated numbers from the source before you import. Read the import with `getLeadImport` or `famulor get-lead-import`. Check the final result before retrying rows after a conflict. Contacts committed before the conflict are already in Audience.
 
 ### Connect an additional inbound phone number
 
