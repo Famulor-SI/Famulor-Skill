@@ -40,7 +40,7 @@ Read the entry again after saving, as in [Loop history and triage](loop-history.
 
 ## Why an entry is in the Inbox
 
-On a list entry, `triage.inbox_reason` is one of `team_requested`, `handoff_failed`, `loop_missed`, `outside_hours`, `no_ai_reply`, `not_successful`, `callback_requested`, `negative_sentiment`, `mention` or `manual`. `mention` and `manual` always apply. `team_requested` means a website visitor is waiting for a person in the chat; it comes with the widget's [helpdesk handoff](messaging-and-channels.md#team-chat-and-ratings). The other seven are rules a workspace can switch, and not every rule applies to every source: Loop calls know only `loop_missed` and `callback_requested`, and `no_ai_reply` applies to email and messaging. `callback_requested` follows the workspace's triage switch unless a layer sets it.
+On a list entry, `triage.inbox_reason` is one of `team_requested`, `handoff_failed`, `loop_missed`, `outside_hours`, `no_ai_reply`, `not_successful`, `callback_requested`, `negative_sentiment`, `mention` or `manual`. `mention` and `manual` always apply. `team_requested` means a customer is waiting for a person: a website visitor through the widget's [helpdesk handoff](messaging-and-channels.md#team-chat-and-ratings), or a messaging or email customer after a [guardrail question](assistant-design.md#guardrails-and-your-own-questions) with the action `transfer`. The other seven are rules a workspace can switch, and not every rule applies to every source: Loop calls know only `loop_missed` and `callback_requested`, and `no_ai_reply` applies to email and messaging. `callback_requested` follows the workspace's triage switch unless a layer sets it.
 
 ## Change the rules
 

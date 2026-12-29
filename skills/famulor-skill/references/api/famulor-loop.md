@@ -1,6 +1,6 @@
 # Famulor Loop API operations
 
-Reviewed 2026-12-23. 48 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
+Reviewed 2026-12-29. 49 public operations. [All areas](index.md) · [Execution guide](../api-and-sdk.md)
 
 Paths are relative to `https://app.famulor.io/api/v1`. Each operation ID is also the typed SDK method `client.api.<operationId>`. Look up its exact request contract with the bundled `find-operation.py`; CLI help reflects the installed version.
 
@@ -17,6 +17,7 @@ Hidden CLI operations require an interactive/browser flow or `famulor api` where
 | `deleteLoopRingGroup` | `DELETE /loop/ring-groups/{id}` | `famulor delete-loop-ring-group` | [Delete a Loop ring group](https://docs.famulor.io/api-reference/famulor-loop/delete-a-loop-ring-group) |
 | `deleteLoopRoutingRule` | `DELETE /loop/routing-rules/{id}` | `famulor delete-loop-routing-rule` | [Delete a Loop routing rule](https://docs.famulor.io/api-reference/famulor-loop/delete-a-loop-routing-rule) |
 | `getLoop` | `GET /loop` | `famulor get-loop` | [Get Famulor Loop access and settings](https://docs.famulor.io/api-reference/famulor-loop/get-famulor-loop-access-and-settings) |
+| `getLoopAnalytics` | `GET /loop/analytics` | `famulor get-loop-analytics` | [Get Loop queue analytics](https://docs.famulor.io/api-reference/famulor-loop/get-loop-queue-analytics) |
 | `getLoopAvailability` | `GET /loop/availability` | `famulor get-loop-availability` | [Get personal Loop availability](https://docs.famulor.io/api-reference/famulor-loop/get-personal-loop-availability) |
 | `getLoopCall` | `GET /loop/calls/{id}` | `famulor get-loop-call` | [Get a Loop call](https://docs.famulor.io/api-reference/famulor-loop/get-a-loop-call) |
 | `getLoopCallTranscription` | `GET /loop/calls/{id}/transcription` | `famulor get-loop-call-transcription` | [Get Loop call transcription status](https://docs.famulor.io/api-reference/famulor-loop/get-loop-call-transcription-status) |

@@ -16,6 +16,7 @@ A prompt describes decisions and behavior. It does not connect a calendar, assig
 | Live availability or an external action | Assigned tools and connected integrations | Trigger, missing inputs, confirmation conditions and outcome handling |
 | Caller-specific values | Variables and selected contact attributes | Meaning of each value, empty-value behavior and which values need confirmation |
 | Voice, languages, timing and interruptions | Assistant settings | Conversational style and supported language-switching policy |
+| A rule that must be checked outside the prompt | [Guardrails](#guardrails-and-your-own-questions) | The normal behavior; do not repeat the check |
 | Required recording or memory consent | Privacy / Consent settings | Business behavior after consent; do not attempt to replace the configured consent flow |
 | Structured results after the conversation | Analysis / extraction settings | What to collect during the conversation, without making the agent speak JSON |
 | Reusing permitted information across conversations | Caller memory settings | When remembered information is relevant and when to reconfirm it |
@@ -162,6 +163,53 @@ A playbook is the workspace's own instruction for one process, such as a return 
 4. Test one conversation that fits **When to use** and one that does not. Check that the steps ran in order and that each tool result is real.
 
 For a Mission, set `playbooks` in the version `spec` to up to three `skill_id` values such as `ws-callback-handling`. Every run starts with the active version. The Mission needs Read access, and every attached playbook must be active before you publish. [Playbook guide](https://docs.famulor.io/assistants/playbooks)
+
+### Guardrails and your own questions
+
+Guardrails are safety rules on top of the prompt, in the assistant's `guardrails` object. Protection against prompt injection (`input.jailbreak`) is on by default in every plan. Blocked topics, escalation keywords and your own questions need the **AI Safety & Control** add-on.
+
+With `guardrails.questions`, the workspace writes a yes/no question and chooses what happens on a yes. An AI model answers it during the conversation and understands the meaning, so "Can I sue my landlord?" counts as a request for legal advice. Questions also need **Global** AI processing. If either requirement is missing, say so instead of promising the check.
+
+| `when` | What is checked | `action` |
+| --- | --- | --- |
+| `before_reply` | The customer's latest message | `say` a fixed text, `steer` the assistant with a hint, or `transfer` |
+| `after_reply` | Calls and website chat: each sentence of the reply. Messages and email: the whole reply once, before it is sent | `say` a fixed text instead |
+| `before_transfer` | The conversation before a call transfer | `require` (transfer only on yes) or `block` (no transfer on yes) |
+
+- **Channels:** calls, website chat, messaging and email. `before_transfer` applies to calls only. In calls, `before_reply` and `after_reply` need Pipeline mode.
+- **`transfer`:** a call goes to `guardrails.escalation_number`. In messages and email, the customer gets a short note, the conversation goes to the [Inbox](history-inbox.md#why-an-entry-is-in-the-inbox) as `team_requested`, and the assistant pauses in that conversation until [someone resumes it](messaging-and-channels.md#human-takeover-and-coexistence). Without a number, or with the Inbox off, the assistant answers as usual. Check both before you choose this action.
+- **Fields:** `question` has 3 to 300 characters. Write it so that yes means the rule applies. `text` has up to 500 characters and is required for `steer`. Without it, `say` uses the assistant's refusal text. `threshold` is how sure the answer must be, from 0.5 to 0.99, 0.8 by default. Up to five questions per moment.
+- **Cost:** calls cost extra credits per minute while the assistant has an active question. Messages and email cost the same amount once per checked reply, on top of the message price. Website text chat has no surcharge. Tell the user before you add the first question.
+- **Limit of the check:** if the model does not answer in time, the conversation continues without it. For calls that must always reach a person, use escalation keywords. Escalation keywords and blocked topics do not run in messages and email.
+
+```json
+{
+  "guardrails": {
+    "escalation_number": "+4930123456",
+    "questions": [
+      {
+        "when": "before_reply",
+        "question": "Does the customer want legal advice?",
+        "action": "say",
+        "text": "I can't give legal advice. I can arrange a call back from our team."
+      },
+      {
+        "when": "before_transfer",
+        "question": "Has the caller given their name?",
+        "action": "require",
+        "text": "Before I transfer you, may I have your name?"
+      }
+    ]
+  }
+}
+```
+
+1. Read the assistant. `guardrails` is saved as a whole, so send the complete object with the existing rules and questions, including their `id`. A partial object removes the rest.
+2. Save it with `update_assistant`, or with `save_assistant_draft` to [test it first](#save-a-draft-and-publish-it-later). REST uses `PATCH /assistants/{id}`, the CLI uses `--guardrails`. A `403` that names AI Safety & Control means the add-on is missing.
+3. Read the assistant back and compare every rule.
+4. In the editor, open **Settings → Privacy → Guardrails** and use **Test** below a question with one sentence that should match and one that should not. Raise the threshold after a false alarm, lower it after a miss. Then check one real conversation on each channel in use.
+
+[Guardrails guide](https://docs.famulor.io/assistants/conversation-quality#guardrails)
 
 ## Variables, memory and extraction
 

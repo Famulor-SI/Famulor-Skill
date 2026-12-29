@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-29",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "37da81a530f98ed1dba7144077dc4f8ef101cd8bc2ac844553e8083ad3d86753",
+  "openapiSha256": "4c98b3f2cc2bef50aa3ccb62f406162a4255896299b99b687fda6c15a1082ee3",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
@@ -2088,6 +2088,68 @@
       "binaryResponse": false
     },
     {
+      "operationId": "cancelTestSuiteRun",
+      "method": "POST",
+      "path": "/test-suite/runs/{runId}/cancel",
+      "group": "Simulations",
+      "summary": "Stop a test run",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/stop-a-test-run",
+      "cli": {
+        "command": "cancel-test-suite-run",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "flag": "run-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.cancelTestSuiteRun",
+      "parameters": [
+        {
+          "name": "runId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "checkEmailAddressAvailability",
       "method": "GET",
       "path": "/email/availability",
@@ -4161,6 +4223,20 @@
             "nullable": true
           },
           {
+            "name": "individual_greetings",
+            "flag": "--individual-greetings",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
+            "name": "consent_rules",
+            "flag": "--consent-rules",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
             "name": "outbound_ringing_timeout_sec",
             "flag": "--outbound-ringing-timeout-sec",
             "required": false,
@@ -4337,6 +4413,16 @@
             "enum": [
               "full",
               "recent"
+            ]
+          },
+          {
+            "name": "ai_caller_mode",
+            "flag": "--ai-caller-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard"
             ]
           },
           {
@@ -4981,6 +5067,37 @@
             "type": "integer"
           },
           {
+            "name": "test_mode",
+            "flag": "--test-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          {
+            "name": "sim_voice_id",
+            "flag": "--sim-voice-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "expected_tools",
+            "flag": "--expected-tools",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "tags",
+            "flag": "--tags",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
             "name": "is_active",
             "flag": "--is-active",
             "required": false,
@@ -5009,6 +5126,13 @@
             ],
             "type": "object",
             "properties": {
+              "expected_tools": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "is_active": {
                 "type": "boolean"
               },
@@ -5028,19 +5152,28 @@
                 "nullable": true,
                 "type": "string"
               },
+              "sim_voice_id": {
+                "nullable": true,
+                "type": "string"
+              },
               "success_criteria": {
                 "type": "array",
                 "items": {
-                  "type": "object",
-                  "properties": {
-                    "description": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/SimulationCriterion"
                 }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_mode": {
+                "enum": [
+                  "chat",
+                  "voice"
+                ],
+                "type": "string"
               }
             }
           }
@@ -5892,6 +6025,12 @@
             "type": "boolean"
           },
           {
+            "name": "ai_browser_tools",
+            "flag": "--ai-browser-tools",
+            "required": false,
+            "type": "boolean"
+          },
+          {
             "name": "hour_cycle",
             "flag": "--hour-cycle",
             "required": false,
@@ -6682,6 +6821,16 @@
             "flag": "--root-url",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "crawler",
+            "flag": "--crawler",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "standard",
+              "pro"
+            ]
           },
           {
             "name": "include_paths",
@@ -9307,6 +9456,71 @@
       "binaryResponse": false
     },
     {
+      "operationId": "createPhonebook",
+      "method": "POST",
+      "path": "/phonebooks",
+      "group": "Phonebooks",
+      "summary": "Create a phonebook",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/create-a-phonebook",
+      "cli": {
+        "command": "create-phonebook",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "segment_id",
+            "flag": "--segment-id",
+            "required": true,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.createPhonebook",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/PhonebookCreateInput"
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "createPlatformCustomPayment",
       "method": "POST",
       "path": "/platform/users/{user_id}/custom-payments",
@@ -9682,8 +9896,21 @@
             "required": false,
             "type": "string",
             "enum": [
-              "missed-call-callback",
+              "book-appointment",
+              "change-appointment",
               "appointment-confirm-remind",
+              "take-a-message",
+              "urgent-request",
+              "verify-caller",
+              "missed-call-callback",
+              "qualify-inquiry",
+              "price-questions",
+              "follow-up-quote",
+              "handle-return",
+              "upset-customer",
+              "report-damage",
+              "accept-cancellation",
+              "prepare-campaign",
               "weekly-owner-brief"
             ]
           },
@@ -9722,6 +9949,160 @@
           "application/json"
         ],
         "403": [
+          "application/json"
+        ],
+        "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "createQaPlan",
+      "method": "POST",
+      "path": "/qa/plans",
+      "group": "QA",
+      "summary": "Create a recurring check",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "create-qa-plan",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pack",
+            "flag": "--pack",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "full",
+              "language_hallucinations",
+              "resolution_sentiment",
+              "performance_trends"
+            ]
+          },
+          {
+            "name": "assistant_ids",
+            "flag": "--assistant-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "frequency",
+            "flag": "--frequency",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          {
+            "name": "hour",
+            "flag": "--hour",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "weekday",
+            "flag": "--weekday",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "month_day",
+            "flag": "--month-day",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "sample_size",
+            "flag": "--sample-size",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "audio_check",
+            "flag": "--audio-check",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "resolution_criteria",
+            "flag": "--resolution-criteria",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "min_score",
+            "flag": "--min-score",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "max_score_drop",
+            "flag": "--max-score-drop",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "min_resolution_rate",
+            "flag": "--min-resolution-rate",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.createQaPlan",
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/QaPlanCreate"
+          }
+        }
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ],
         "409": [
@@ -9792,6 +10173,12 @@
             "type": "object"
           },
           {
+            "name": "audio_check",
+            "flag": "--audio-check",
+            "required": false,
+            "type": "boolean"
+          },
+          {
             "name": "resolution_criteria",
             "flag": "--resolution-criteria",
             "required": false,
@@ -9818,6 +10205,9 @@
                   "format": "uuid",
                   "type": "string"
                 }
+              },
+              "audio_check": {
+                "type": "boolean"
               },
               "filters": {
                 "type": "object",
@@ -10677,6 +11067,12 @@
             "flag": "--use-fixed-outbound-ip",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "registration",
+            "flag": "--registration",
+            "required": false,
+            "type": "object"
           }
         ]
       },
@@ -14124,6 +14520,124 @@
       "binaryResponse": false
     },
     {
+      "operationId": "deletePhonebook",
+      "method": "DELETE",
+      "path": "/phonebooks/{id}",
+      "group": "Phonebooks",
+      "summary": "Delete a phonebook",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/delete-a-phonebook",
+      "cli": {
+        "command": "delete-phonebook",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.deletePhonebook",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "deleteQaPlan",
+      "method": "DELETE",
+      "path": "/qa/plans/{id}",
+      "group": "QA",
+      "summary": "Delete a recurring check",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "delete-qa-plan",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.deleteQaPlan",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "deleteRoutine",
       "method": "DELETE",
       "path": "/routines/{id}",
@@ -15051,6 +15565,16 @@
             "flag": "--root-url",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "crawler",
+            "flag": "--crawler",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "standard",
+              "pro"
+            ]
           },
           {
             "name": "max_pages",
@@ -20452,6 +20976,81 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getLoopAnalytics",
+      "method": "GET",
+      "path": "/loop/analytics",
+      "group": "Famulor Loop",
+      "summary": "Get Loop queue analytics",
+      "documentation": "https://docs.famulor.io/api-reference/famulor-loop/get-loop-queue-analytics",
+      "cli": {
+        "command": "get-loop-analytics",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "flag": "--date-from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "flag": "--date-to",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getLoopAnalytics",
+      "parameters": [
+        {
+          "name": "date_from",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        {
+          "name": "date_to",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "date",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getLoopAvailability",
       "method": "GET",
       "path": "/loop/availability",
@@ -21956,6 +22555,65 @@
       "binaryResponse": false
     },
     {
+      "operationId": "getPhonebook",
+      "method": "GET",
+      "path": "/phonebooks/{id}",
+      "group": "Phonebooks",
+      "summary": "Get a phonebook",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/get-a-phonebook",
+      "cli": {
+        "command": "get-phonebook",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getPhonebook",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "getPlanUsage",
       "method": "GET",
       "path": "/plan-usage",
@@ -22374,6 +23032,65 @@
         "bodyFields": []
       },
       "sdkMethod": "client.api.getPlaybook",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getQaPlan",
+      "method": "GET",
+      "path": "/qa/plans/{id}",
+      "group": "QA",
+      "summary": "Get a recurring check",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "get-qa-plan",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getQaPlan",
       "parameters": [
         {
           "name": "id",
@@ -23738,6 +24455,147 @@
           "application/json"
         ],
         "503": []
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getTestSuiteAnalytics",
+      "method": "GET",
+      "path": "/test-suite/analytics",
+      "group": "Simulations",
+      "summary": "Get test analytics",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/get-test-analytics",
+      "cli": {
+        "command": "get-test-suite-analytics",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "flag": "--days",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "assistant_id",
+            "in": "query",
+            "flag": "--assistant-id",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getTestSuiteAnalytics",
+      "parameters": [
+        {
+          "name": "days",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 365,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "assistant_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "getTestSuiteRun",
+      "method": "GET",
+      "path": "/test-suite/runs/{runId}",
+      "group": "Simulations",
+      "summary": "Get a test run",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/get-a-test-run",
+      "cli": {
+        "command": "get-test-suite-run",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "flag": "run-id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.getTestSuiteRun",
+      "parameters": [
+        {
+          "name": "runId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
       },
       "binaryResponse": false
     },
@@ -33706,6 +34564,44 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listPhonebooks",
+      "method": "GET",
+      "path": "/phonebooks",
+      "group": "Phonebooks",
+      "summary": "List phonebooks",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/list-phonebooks",
+      "cli": {
+        "command": "list-phonebooks",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listPhonebooks",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listPlanInvoices",
       "method": "GET",
       "path": "/billing/plan/invoices",
@@ -34390,6 +35286,44 @@
           }
         }
       ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listQaPlans",
+      "method": "GET",
+      "path": "/qa/plans",
+      "group": "QA",
+      "summary": "List recurring checks",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "list-qa-plans",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listQaPlans",
+      "parameters": [],
       "requestBody": {
         "required": false,
         "content": {}
@@ -35769,6 +36703,123 @@
       "binaryResponse": false
     },
     {
+      "operationId": "listTestSuiteRuns",
+      "method": "GET",
+      "path": "/test-suite/runs",
+      "group": "Simulations",
+      "summary": "List test runs",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/list-test-runs",
+      "cli": {
+        "command": "list-test-suite-runs",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "flag": "--limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "flag": "--offset",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listTestSuiteRuns",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "listTestSuiteTests",
+      "method": "GET",
+      "path": "/test-suite/tests",
+      "group": "Simulations",
+      "summary": "List tests of all assistants",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/list-tests-of-all-assistants",
+      "cli": {
+        "command": "list-test-suite-tests",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.listTestSuiteTests",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "listToolRuns",
       "method": "GET",
       "path": "/tools/{id}/runs",
@@ -36508,7 +37559,8 @@
             "required": false,
             "type": "string",
             "enum": [
-              "library"
+              "library",
+              "starter"
             ]
           },
           {
@@ -36559,7 +37611,8 @@
           "required": false,
           "schema": {
             "enum": [
-              "library"
+              "library",
+              "starter"
             ],
             "type": "string"
           }
@@ -39772,6 +40825,65 @@
       "binaryResponse": false
     },
     {
+      "operationId": "renewPhonebookPassword",
+      "method": "POST",
+      "path": "/phonebooks/{id}/password",
+      "group": "Phonebooks",
+      "summary": "Renew a phonebook password",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/renew-a-phonebook-password",
+      "cli": {
+        "command": "renew-phonebook-password",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.renewPhonebookPassword",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "reorderHistoryRoutingRules",
       "method": "PUT",
       "path": "/history/routing-rules/order",
@@ -40341,6 +41453,20 @@
             "nullable": true
           },
           {
+            "name": "individual_greetings",
+            "flag": "--individual-greetings",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
+            "name": "consent_rules",
+            "flag": "--consent-rules",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
             "name": "outbound_ringing_timeout_sec",
             "flag": "--outbound-ringing-timeout-sec",
             "required": false,
@@ -40517,6 +41643,16 @@
             "enum": [
               "full",
               "recent"
+            ]
+          },
+          {
+            "name": "ai_caller_mode",
+            "flag": "--ai-caller-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard"
             ]
           },
           {
@@ -43498,6 +44634,68 @@
       "binaryResponse": false
     },
     {
+      "operationId": "runQaPlan",
+      "method": "POST",
+      "path": "/qa/plans/{id}/run",
+      "group": "QA",
+      "summary": "Run a recurring check now",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "run-qa-plan",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": []
+      },
+      "sdkMethod": "client.api.runQaPlan",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": false,
+        "content": {}
+      },
+      "responses": {
+        "201": [
+          "application/json"
+        ],
+        "400": [],
+        "401": [
+          "application/json"
+        ],
+        "402": [],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "409": [],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "runRoutine",
       "method": "POST",
       "path": "/routines/{id}/run",
@@ -44058,6 +45256,20 @@
             "nullable": true
           },
           {
+            "name": "individual_greetings",
+            "flag": "--individual-greetings",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
+            "name": "consent_rules",
+            "flag": "--consent-rules",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
             "name": "outbound_ringing_timeout_sec",
             "flag": "--outbound-ringing-timeout-sec",
             "required": false,
@@ -44234,6 +45446,16 @@
             "enum": [
               "full",
               "recent"
+            ]
+          },
+          {
+            "name": "ai_caller_mode",
+            "flag": "--ai-caller-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard"
             ]
           },
           {
@@ -47213,6 +48435,148 @@
       "binaryResponse": false
     },
     {
+      "operationId": "startTestSuiteRun",
+      "method": "POST",
+      "path": "/test-suite/runs",
+      "group": "Simulations",
+      "summary": "Run several tests",
+      "documentation": "https://docs.famulor.io/api-reference/simulations/run-several-tests",
+      "cli": {
+        "command": "start-test-suite-run",
+        "hidden": false,
+        "parameters": [],
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "test_ids",
+            "flag": "--test-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "assistant_ids",
+            "flag": "--assistant-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "tags",
+            "flag": "--tags",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "mode",
+            "flag": "--mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ],
+            "nullable": true
+          },
+          {
+            "name": "use_draft",
+            "flag": "--use-draft",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "repetitions",
+            "flag": "--repetitions",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.startTestSuiteRun",
+      "parameters": [],
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "type": "object",
+            "properties": {
+              "assistant_ids": {
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "mode": {
+                "enum": [
+                  "chat",
+                  "voice"
+                ],
+                "nullable": true,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 120,
+                "type": "string"
+              },
+              "repetitions": {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_ids": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                }
+              },
+              "use_draft": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "202": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "402": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "startTranslationSession",
       "method": "POST",
       "path": "/translation-sessions/{id}/start",
@@ -49994,6 +51358,20 @@
             "nullable": true
           },
           {
+            "name": "individual_greetings",
+            "flag": "--individual-greetings",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
+            "name": "consent_rules",
+            "flag": "--consent-rules",
+            "required": false,
+            "type": "object",
+            "nullable": true
+          },
+          {
             "name": "outbound_ringing_timeout_sec",
             "flag": "--outbound-ringing-timeout-sec",
             "required": false,
@@ -50170,6 +51548,16 @@
             "enum": [
               "full",
               "recent"
+            ]
+          },
+          {
+            "name": "ai_caller_mode",
+            "flag": "--ai-caller-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "brief",
+              "standard"
             ]
           },
           {
@@ -50762,7 +52150,78 @@
             "type": "string"
           }
         ],
-        "bodyFields": []
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "persona",
+            "flag": "--persona",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "script",
+            "flag": "--script",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "success_criteria",
+            "flag": "--success-criteria",
+            "required": false,
+            "type": "array",
+            "itemType": "object"
+          },
+          {
+            "name": "max_turns",
+            "flag": "--max-turns",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "test_mode",
+            "flag": "--test-mode",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ]
+          },
+          {
+            "name": "sim_voice_id",
+            "flag": "--sim-voice-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "expected_tools",
+            "flag": "--expected-tools",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "tags",
+            "flag": "--tags",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "is_active",
+            "flag": "--is-active",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
       },
       "sdkMethod": "client.api.updateAssistantTest",
       "parameters": [
@@ -50789,7 +52248,58 @@
         "required": false,
         "content": {
           "application/json": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "expected_tools": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "is_active": {
+                "type": "boolean"
+              },
+              "max_turns": {
+                "maximum": 20,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "persona": {
+                "nullable": true,
+                "type": "string"
+              },
+              "script": {
+                "nullable": true,
+                "type": "string"
+              },
+              "sim_voice_id": {
+                "nullable": true,
+                "type": "string"
+              },
+              "success_criteria": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SimulationCriterion"
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_mode": {
+                "enum": [
+                  "chat",
+                  "voice"
+                ],
+                "type": "string"
+              }
+            }
           }
         }
       },
@@ -51465,6 +52975,12 @@
           {
             "name": "guest_emails_enabled",
             "flag": "--guest-emails-enabled",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "ai_browser_tools",
+            "flag": "--ai-browser-tools",
             "required": false,
             "type": "boolean"
           },
@@ -52151,6 +53667,16 @@
             "flag": "--root-url",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "crawler",
+            "flag": "--crawler",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "standard",
+              "pro"
+            ]
           },
           {
             "name": "include_paths",
@@ -56654,6 +58180,86 @@
       "binaryResponse": false
     },
     {
+      "operationId": "updatePhonebook",
+      "method": "PATCH",
+      "path": "/phonebooks/{id}",
+      "group": "Phonebooks",
+      "summary": "Update a phonebook",
+      "documentation": "https://docs.famulor.io/api-reference/phonebooks/update-a-phonebook",
+      "cli": {
+        "command": "update-phonebook",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "segment_id",
+            "flag": "--segment-id",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updatePhonebook",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/PhonebookUpdateInput"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
       "operationId": "updatePlatformDefaultLimits",
       "method": "PATCH",
       "path": "/platform/default-limits",
@@ -56898,6 +58504,175 @@
           "application/json"
         ],
         "409": [
+          "application/json"
+        ],
+        "429": [
+          "application/json"
+        ],
+        "503": [
+          "application/json"
+        ]
+      },
+      "binaryResponse": false
+    },
+    {
+      "operationId": "updateQaPlan",
+      "method": "PATCH",
+      "path": "/qa/plans/{id}",
+      "group": "QA",
+      "summary": "Update a recurring check",
+      "documentation": "https://docs.famulor.io/api-reference/introduction",
+      "cli": {
+        "command": "update-qa-plan",
+        "hidden": false,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "flag": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "bodyFields": [
+          {
+            "name": "name",
+            "flag": "--name",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "pack",
+            "flag": "--pack",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "full",
+              "language_hallucinations",
+              "resolution_sentiment",
+              "performance_trends"
+            ]
+          },
+          {
+            "name": "assistant_ids",
+            "flag": "--assistant-ids",
+            "required": false,
+            "type": "array",
+            "itemType": "string"
+          },
+          {
+            "name": "frequency",
+            "flag": "--frequency",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          {
+            "name": "hour",
+            "flag": "--hour",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "weekday",
+            "flag": "--weekday",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "month_day",
+            "flag": "--month-day",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "sample_size",
+            "flag": "--sample-size",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "audio_check",
+            "flag": "--audio-check",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "resolution_criteria",
+            "flag": "--resolution-criteria",
+            "required": false,
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "min_score",
+            "flag": "--min-score",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "max_score_drop",
+            "flag": "--max-score-drop",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "min_resolution_rate",
+            "flag": "--min-resolution-rate",
+            "required": false,
+            "type": "number",
+            "nullable": true
+          },
+          {
+            "name": "enabled",
+            "flag": "--enabled",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sdkMethod": "client.api.updateQaPlan",
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "format": "uuid",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "$ref": "#/components/schemas/QaPlanUpdate"
+          }
+        }
+      },
+      "responses": {
+        "200": [
+          "application/json"
+        ],
+        "400": [
+          "application/json"
+        ],
+        "401": [
+          "application/json"
+        ],
+        "403": [
+          "application/json"
+        ],
+        "404": [
           "application/json"
         ],
         "429": [
@@ -57549,6 +59324,13 @@
             "nullable": true
           },
           {
+            "name": "qa_months",
+            "flag": "--qa-months",
+            "required": false,
+            "type": "integer",
+            "nullable": true
+          },
+          {
             "name": "custom_months",
             "flag": "--custom-months",
             "required": false,
@@ -58126,6 +59908,12 @@
             "flag": "--use-fixed-outbound-ip",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "name": "registration",
+            "flag": "--registration",
+            "required": false,
+            "type": "object"
           }
         ]
       },
@@ -58162,6 +59950,13 @@
                   "auth_username"
                 ],
                 "type": "string"
+              },
+              "registration": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SipRegistrationSettings"
+                  }
+                ]
               },
               "use_fixed_outbound_ip": {
                 "type": "boolean"
@@ -60110,6 +61905,18 @@
             "type": "string"
           },
           {
+            "name": "starter_template",
+            "flag": "--starter-template",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "starter_values",
+            "flag": "--starter-values",
+            "required": false,
+            "type": "object"
+          },
+          {
             "name": "library_template_name",
             "flag": "--library-template-name",
             "required": false,
@@ -60249,6 +62056,22 @@
                 "type": "object",
                 "additionalProperties": {
                   "type": "string"
+                }
+              },
+              "starter_template": {
+                "type": "string"
+              },
+              "starter_values": {
+                "type": "object",
+                "properties": {
+                  "business_name": {
+                    "maxLength": 60,
+                    "type": "string"
+                  },
+                  "link": {
+                    "format": "uri",
+                    "type": "string"
+                  }
                 }
               },
               "template_id": {
@@ -60591,6 +62414,13 @@
         "affective_dialog": {
           "type": "boolean"
         },
+        "ai_caller_mode": {
+          "enum": [
+            "brief",
+            "standard"
+          ],
+          "type": "string"
+        },
         "ai_entry_timeout_sec": {
           "maximum": 20,
           "minimum": 1,
@@ -60713,6 +62543,53 @@
         "consent_mode": {
           "type": "string"
         },
+        "consent_rules": {
+          "required": [
+            "enabled",
+            "items"
+          ],
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "items": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "required": [
+                  "conditions",
+                  "message"
+                ],
+                "type": "object",
+                "properties": {
+                  "conditions": {
+                    "maxItems": 5,
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RuleCondition"
+                    }
+                  },
+                  "language": {
+                    "pattern": "^[a-z]{2,3}$",
+                    "type": "string"
+                  },
+                  "message": {
+                    "maxLength": 1000,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "consent_text": {
           "type": [
             "string",
@@ -60780,6 +62657,15 @@
         },
         "guardrails": {
           "type": "object",
+          "properties": {
+            "questions": {
+              "maxItems": 15,
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/GuardrailQuestion"
+              }
+            }
+          },
           "additionalProperties": true
         },
         "half_cascade_model": {
@@ -60812,6 +62698,49 @@
           "maximum": 120,
           "minimum": 30,
           "type": "integer"
+        },
+        "individual_greetings": {
+          "required": [
+            "enabled",
+            "items"
+          ],
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "items": {
+              "maxItems": 12,
+              "type": "array",
+              "items": {
+                "required": [
+                  "conditions",
+                  "message"
+                ],
+                "type": "object",
+                "properties": {
+                  "conditions": {
+                    "maxItems": 5,
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/RuleCondition"
+                    }
+                  },
+                  "message": {
+                    "maxLength": 1000,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
         },
         "interactive_responses": {
           "$ref": "#/components/schemas/InteractiveResponses"
@@ -61557,6 +63486,9 @@
       ],
       "type": "object",
       "properties": {
+        "ai_browser_tools": {
+          "type": "boolean"
+        },
         "ask_location": {
           "type": "boolean"
         },
@@ -61738,6 +63670,9 @@
           "type": "string"
         }
       }
+    },
+    "#/components/schemas/BookingEventTypeInput/properties/ai_browser_tools": {
+      "type": "boolean"
     },
     "#/components/schemas/BookingEventTypeInput/properties/availability": {
       "type": "object"
@@ -61946,6 +63881,9 @@
     "#/components/schemas/BookingEventTypeUpdateInput": {
       "type": "object",
       "properties": {
+        "ai_browser_tools": {
+          "$ref": "#/components/schemas/BookingEventTypeInput/properties/ai_browser_tools"
+        },
         "ask_location": {
           "type": "boolean"
         },
@@ -62550,6 +64488,9 @@
           ],
           "type": "string"
         },
+        "confidential": {
+          "type": "boolean"
+        },
         "context_last_n_messages": {
           "maximum": 100,
           "minimum": 1,
@@ -62659,6 +64600,79 @@
               "type": "null"
             }
           ]
+        },
+        "form_fields": {
+          "maxItems": 15,
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "required": [
+              "id",
+              "type",
+              "label"
+            ],
+            "type": "object",
+            "properties": {
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "type": "string"
+              },
+              "label": {
+                "maxLength": 120,
+                "type": "string"
+              },
+              "options": {
+                "maxItems": 50,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "maxLength": 80,
+                  "type": "string"
+                }
+              },
+              "placeholder": {
+                "maxLength": 120,
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "type": {
+                "enum": [
+                  "short_text",
+                  "long_text",
+                  "email",
+                  "phone",
+                  "number",
+                  "address",
+                  "url",
+                  "date",
+                  "select",
+                  "multiselect",
+                  "radio_group",
+                  "checkbox_group",
+                  "checkbox",
+                  "multiple_emails"
+                ],
+                "type": "string"
+              }
+            }
+          }
+        },
+        "form_link_channel": {
+          "enum": [
+            "sms",
+            "whatsapp"
+          ],
+          "type": "string"
+        },
+        "form_submit_label": {
+          "maxLength": 40,
+          "type": "string"
+        },
+        "form_title": {
+          "maxLength": 80,
+          "type": "string"
         },
         "include_team_tasks": {
           "type": "boolean"
@@ -62839,6 +64853,7 @@
             "check_business_hours",
             "schedule_callback",
             "create_recall_request",
+            "form",
             "tasks",
             "collect_payment_card",
             "set_variable",
@@ -64393,6 +66408,13 @@
       ],
       "type": "object",
       "properties": {
+        "crawler": {
+          "enum": [
+            "standard",
+            "pro"
+          ],
+          "type": "string"
+        },
         "max_pages": {
           "maximum": 500,
           "minimum": 1,
@@ -64412,6 +66434,13 @@
       "properties": {
         "auto_sync": {
           "type": "boolean"
+        },
+        "crawler": {
+          "enum": [
+            "standard",
+            "pro"
+          ],
+          "type": "string"
         },
         "exclude_paths": {
           "type": "array",
@@ -64449,6 +66478,13 @@
       "properties": {
         "auto_sync": {
           "type": "boolean"
+        },
+        "crawler": {
+          "enum": [
+            "standard",
+            "pro"
+          ],
+          "type": "string"
         },
         "exclude_paths": {
           "type": "array",
@@ -65390,6 +67426,52 @@
           "type": "string"
         }
       }
+    },
+    "#/components/schemas/GuardrailQuestion": {
+      "required": [
+        "when",
+        "question",
+        "action"
+      ],
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "say",
+            "steer",
+            "transfer",
+            "require",
+            "block"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 300,
+          "minLength": 3,
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 500,
+          "type": "string"
+        },
+        "threshold": {
+          "maximum": 0.99,
+          "minimum": 0.5,
+          "type": "number"
+        },
+        "when": {
+          "enum": [
+            "before_reply",
+            "after_reply",
+            "before_transfer"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "#/components/schemas/HistoryCategoryInput": {
       "required": [
@@ -66558,6 +68640,30 @@
       ],
       "type": "object",
       "properties": {
+        "booking": {
+          "required": [
+            "enabled"
+          ],
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "callback": {
+          "required": [
+            "enabled"
+          ],
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
         "cards": {
           "required": [
             "enabled"
@@ -68973,6 +71079,45 @@
         }
       }
     },
+    "#/components/schemas/PhonebookCreateInput": {
+      "required": [
+        "name",
+        "segment_id"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "segment_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "#/components/schemas/PhonebookUpdateInput": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "segment_id": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
     "#/components/schemas/PlatformBalanceTransferInput": {
       "required": [
         "credits"
@@ -69166,8 +71311,21 @@
         },
         "template_id": {
           "enum": [
-            "missed-call-callback",
+            "book-appointment",
+            "change-appointment",
             "appointment-confirm-remind",
+            "take-a-message",
+            "urgent-request",
+            "verify-caller",
+            "missed-call-callback",
+            "qualify-inquiry",
+            "price-questions",
+            "follow-up-quote",
+            "handle-return",
+            "upset-customer",
+            "report-damage",
+            "accept-cancellation",
+            "prepare-campaign",
             "weekly-owner-brief"
           ],
           "type": "string"
@@ -69459,6 +71617,210 @@
         }
       }
     },
+    "#/components/schemas/QaPlanCreate": {
+      "required": [
+        "name",
+        "frequency",
+        "hour"
+      ],
+      "type": "object",
+      "properties": {
+        "assistant_ids": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "audio_check": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "frequency": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly"
+          ],
+          "type": "string"
+        },
+        "hour": {
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_score_drop": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_resolution_rate": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "month_day": {
+          "maximum": 28,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "pack": {
+          "enum": [
+            "full",
+            "language_hallucinations",
+            "resolution_sentiment",
+            "performance_trends"
+          ],
+          "type": "string"
+        },
+        "resolution_criteria": {
+          "maxLength": 4000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_size": {
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weekday": {
+          "maximum": 6,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "#/components/schemas/QaPlanUpdate": {
+      "minProperties": 1,
+      "type": "object",
+      "properties": {
+        "assistant_ids": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "audio_check": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "frequency": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly"
+          ],
+          "type": "string"
+        },
+        "hour": {
+          "maximum": 23,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_score_drop": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_resolution_rate": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "month_day": {
+          "maximum": 28,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "pack": {
+          "enum": [
+            "full",
+            "language_hallucinations",
+            "resolution_sentiment",
+            "performance_trends"
+          ],
+          "type": "string"
+        },
+        "resolution_criteria": {
+          "maxLength": 4000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_size": {
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "weekday": {
+          "maximum": 6,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "#/components/schemas/QaScorecardConfig": {
       "type": "object",
       "properties": {
@@ -69619,6 +71981,10 @@
           "type": "integer"
         },
         "outlook_months": {
+          "nullable": true,
+          "type": "integer"
+        },
+        "qa_months": {
           "nullable": true,
           "type": "integer"
         },
@@ -69923,6 +72289,179 @@
         }
       },
       "additionalProperties": false
+    },
+    "#/components/schemas/RuleCondition": {
+      "oneOf": [
+        {
+          "required": [
+            "type",
+            "start_date",
+            "end_date"
+          ],
+          "type": "object",
+          "properties": {
+            "end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "repeats_yearly": {
+              "type": "boolean"
+            },
+            "start_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "dates"
+              ],
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "type",
+            "start_time",
+            "end_time"
+          ],
+          "type": "object",
+          "properties": {
+            "end_time": {
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            "start_time": {
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "time"
+              ],
+              "type": "string"
+            },
+            "weekdays": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "type",
+            "state"
+          ],
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": [
+                "open",
+                "closed"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "business_hours"
+              ],
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "type",
+            "variable",
+            "op"
+          ],
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "starts_with",
+                "equals",
+                "not_equals",
+                "contains",
+                "is_set",
+                "is_empty"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "variable"
+              ],
+              "type": "string"
+            },
+            "values": {
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "maxLength": 120,
+                "type": "string"
+              }
+            },
+            "variable": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "type"
+          ],
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "returning_contact"
+              ],
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "required": [
+            "type",
+            "channels"
+          ],
+          "type": "object",
+          "properties": {
+            "channels": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "type": {
+              "enum": [
+                "channel"
+              ],
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
     },
     "#/components/schemas/SegmentContactFieldCondition": {
       "oneOf": [
@@ -70265,6 +72804,54 @@
         }
       }
     },
+    "#/components/schemas/SimulationCriterion": {
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "latency_p50",
+            "latency_p95",
+            "latency_max",
+            "llm_ttft_p50",
+            "tts_ttfb_p50",
+            "caller_wait_p50",
+            "assistant_turns",
+            "tool_calls",
+            "tool_errors"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "eq"
+          ],
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "metric"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "minimum": 0,
+          "type": "number"
+        }
+      }
+    },
     "#/components/schemas/SipRegion": {
       "enum": [
         "global",
@@ -70277,6 +72864,31 @@
         "sa"
       ],
       "type": "string"
+    },
+    "#/components/schemas/SipRegistrationSettings": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "login_name": {
+          "type": "string"
+        },
+        "transport": {
+          "enum": [
+            "udp",
+            "tcp",
+            "tls",
+            "ws",
+            "wss"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "#/components/schemas/SipTrunkCreate": {
       "required": [
@@ -70419,6 +73031,13 @@
             "custom"
           ],
           "type": "string"
+        },
+        "registration": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/SipRegistrationSettings"
+            }
+          ]
         },
         "ringing_timeout_sec": {
           "maximum": 600,
@@ -71924,6 +74543,9 @@
         "accent_text_color": {
           "pattern": "^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$",
           "type": "string"
+        },
+        "ai_browser_tools": {
+          "type": "boolean"
         },
         "attribution_consent_required": {
           "type": "boolean"
