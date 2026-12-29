@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-29",
   "source": "Famulor public OpenAPI, CLI command catalog and TypeScript SDK operation descriptors",
-  "openapiSha256": "5b23c335048a20c1b15b8939dc03e41fd29eadcc9031dc148c6ceefbc554d863",
+  "openapiSha256": "4c98b3f2cc2bef50aa3ccb62f406162a4255896299b99b687fda6c15a1082ee3",
   "baseUrl": "https://app.famulor.io/api/v1",
   "notice": "Dated navigation and request-shape snapshot, not a runtime validator. Check the live public schema and installed client before execution. Descriptions, examples, default values and response properties are intentionally omitted.",
   "operations": [
