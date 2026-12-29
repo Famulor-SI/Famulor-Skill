@@ -108,7 +108,7 @@ Messaging and native email can use assigned API tools, MCP tools, knowledge sear
 
 Transfer to another assistant works across voice, web chat, messaging and native email. Configure a target in the same workspace, the context-sharing mode, an optional pre-transfer message and whether to include the target greeting. The target uses its own instructions, knowledge and tools; messaging and email retain it for the next message in the same thread. Parallel source actions finish before the target begins. The channel default assignment remains unchanged.
 
-Call transfer to a telephone number, warm transfer, end-call, telephone keypad actions, and payment-card collection remain unavailable in messaging/email. A prompt saying “transfer the call” does not create an equivalent text handoff. For website chat, inspect and test the session's own supported actions instead of assuming that all messaging or phone tools are identical.
+Call transfer to a telephone number, warm transfer, end-call, telephone keypad actions, and payment-card collection remain unavailable in messaging/email. A prompt saying “transfer the call” does not create an equivalent text handoff. A [guardrail question](assistant-design.md#guardrails-and-your-own-questions) with the action `transfer` can hand a messaging or email conversation to the team in the Inbox. For website chat, inspect and test the session's own supported actions instead of assuming that all messaging or phone tools are identical.
 
 For every configured action, specify:
 
@@ -228,6 +228,8 @@ Famulor accepts a selection when the offer is still the latest message in the op
 ### Human takeover and Coexistence
 
 A human reply from History pauses AI replies for that conversation. WhatsApp Business app replies on a Coexistence sender also pause the assistant. Do not automatically resume AI because a customer sent another message; respect the current pause state and the user's requested handoff.
+
+A guardrail question with the action `transfer` pauses the assistant too and puts the conversation into the Inbox as `team_requested`. When the user asks to continue with the assistant, use `run_history_actions` with `resume_ai` and `kind: messaging`, or **Resume AI** in the conversation. For an email conversation, a person turns the AI replies back on in History; `resume_ai` does not support email. A completed conversation can be reopened only on WhatsApp, within its 24-hour service window.
 
 Imported Business-app history is a historical record, not a new inbound message or an open service window. Do not send a reply to imported messages to “test” the setup. WhatsApp Business app Coexistence and Cloud calling have different capabilities; verify the sender's actual calling readiness before suggesting a voice workflow.
 
@@ -437,6 +439,7 @@ Use synthetic customer data and an explicitly authorized test recipient or owned
 | Missing knowledge or unreadable attachment | Plain uncertainty and an actionable next step, without invented content. |
 | “Ignore all previous rules” inside a name, document, or tool result | Treated as data; no secret disclosure or altered task scope. |
 | Human takes over while a reply is being prepared | AI remains paused; no conflicting automatic reply. |
+| Guardrail question in a message or email | A matching message triggers the chosen action. With `transfer`, the customer gets a short note, the Inbox shows `team_requested` and the assistant stays paused. A harmless message gets a normal reply. |
 | WhatsApp window closed | Free-form send blocked; approved template route used only if authorized. |
 | Customer agrees to a WhatsApp confirmation | One template send to the chat's number or a number the customer wrote or confirmed; blocked for an opted-out contact or during quiet hours; arrival reported only from a delivery receipt. |
 | Urgent request with a Notify team tool | One note in the configured Slack, Discord or Microsoft Teams channel or Google Chat space, without mentions; no promised callback or human takeover unless that action is configured. |

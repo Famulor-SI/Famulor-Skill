@@ -1,6 +1,6 @@
 # Public API operation index
 
-Reviewed 2026-12-23: **674 operations across 43 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
+Reviewed 2026-12-29: **693 operations across 44 areas**. Every operation is cross-checked against the generated CLI catalog and TypeScript SDK descriptors.
 
 Use this index to find the right endpoint. Open only the relevant area; use [API, CLI and SDK guidance](../api-and-sdk.md) for authentication, execution and verification. Public reseller operations remain subject to the authenticated workspace's entitlement and permissions.
 
@@ -32,7 +32,7 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Catalog | 3 | [Catalog](catalog.md) |
 | Dashboards | 13 | [Dashboards](dashboards.md) |
 | Drafts | 4 | [Drafts](drafts.md) |
-| Famulor Loop | 48 | [Famulor Loop](famulor-loop.md) |
+| Famulor Loop | 49 | [Famulor Loop](famulor-loop.md) |
 | History | 53 | [History](history.md) |
 | Integrations | 20 | [Integrations](integrations.md) |
 | Knowledge Bases | 32 | [Knowledge Bases](knowledge-bases.md) |
@@ -43,14 +43,15 @@ The full API uses `https://app.famulor.io/api/v1` plus the relative paths shown 
 | Milian Missions | 26 | [Milian Missions](milian-missions.md) |
 | Partner Program | 14 | [Partner Program](partner-program.md) |
 | Phone Numbers | 17 | [Phone Numbers](phone-numbers.md) |
+| Phonebooks | 6 | [Phonebooks](phonebooks.md) |
 | Playbooks | 7 | [Playbooks](playbooks.md) |
-| QA | 3 | [QA](qa.md) |
+| QA | 9 | [QA](qa.md) |
 | SIP Trunks | 5 | [SIP Trunks](sip-trunks.md) |
 | SMS | 10 | [SMS](sms.md) |
 | Segments | 6 | [Segments](segments.md) |
 | Settings | 37 | [Settings](settings.md) |
 | Shopify | 16 | [Shopify](shopify.md) |
-| Simulations | 7 | [Simulations](simulations.md) |
+| Simulations | 13 | [Simulations](simulations.md) |
 | Suppression | 4 | [Suppression](suppression.md) |
 | Tools | 31 | [Tools](tools.md) |
 | Translation | 7 | [Translation](translation.md) |

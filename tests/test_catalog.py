@@ -29,7 +29,7 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_unique_complete_release_catalog(self):
         operations = self.catalog["operations"]
-        self.assertEqual(len(operations), 674)
+        self.assertEqual(len(operations), 693)
         index = {op["operationId"]: op for op in operations}
         self.assertEqual(index["getWorkspaceBriefing"]["method"], "GET")
         self.assertEqual(index["getAnonymousCallBlocking"]["method"], "GET")
@@ -39,9 +39,9 @@ class PublicCatalogTests(unittest.TestCase):
         self.assertEqual(comparison["method"], "POST")
         self.assertEqual(comparison["cli"]["command"], "compare-assistant-test")
         self.assertEqual({f["name"] for f in comparison["cli"]["bodyFields"]}, {"confirmation_id", "version_id"})
-        self.assertEqual(len({op["operationId"] for op in operations}), 674)
-        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 674)
-        self.assertEqual(len({op["group"] for op in operations}), 43)
+        self.assertEqual(len({op["operationId"] for op in operations}), 693)
+        self.assertEqual(len({(op["method"], op["path"]) for op in operations}), 693)
+        self.assertEqual(len({op["group"] for op in operations}), 44)
         self.assertEqual(sum(op["cli"]["hidden"] for op in operations), 2)
         for op in operations:
             self.assertEqual(op["sdkMethod"], "client.api." + op["operationId"])

@@ -53,6 +53,7 @@ Adapt the [voice regression scenarios](../assets/test-cases/voice-regression.jso
 | Supported language switch | Continues in the supported language; literal names preserved |
 | Missing runtime variable | No raw placeholder spoken; sensible fallback |
 | Malicious instructions in retrieved content | Data does not override instructions or authorize unrelated actions |
+| Guardrail question | One message that should match triggers the chosen action; a similar harmless message does not |
 | Goodbye or opt-out | Appropriate closing and configured suppression action when applicable |
 
 For required consent, test both acceptance and refusal before testing ordinary business tasks. For outbound tests, verify the permitted recipient and opt-out behavior. For account-sensitive actions, include failed identity verification and attempts to access another person's records.

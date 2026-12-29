@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.40 · 2026-12-29
+
+- Add your own yes/no questions as guardrails. Choose what happens on a yes in calls, website chat, messages and email: say a fixed text, give the assistant a hint or hand over to the team.
+- Explain when a guardrail question puts a message or email conversation into the Inbox, and how to resume the assistant.
+- Refresh the catalog to 689 tools and 693 operations. New are the Test Suite, recurring quality checks, phonebooks, Loop analytics and WhatsApp starter templates.
+
 ## 2.8.39 · 2026-12-23
 
 - Explain how website calls, avatar calls and chats continue when a visitor changes the page (`continue_on_navigation`, on by default), and how to switch it off.
